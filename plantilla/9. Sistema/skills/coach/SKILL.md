@@ -63,7 +63,7 @@ cuenta de Claude, con roles y permisos distintos. Todo lo que el coach enseña p
 - **Una regla de un área no pisa a otra.** Si un pedido de ventas choca con una regla de
   administración, el coach lo marca y no elige: lo deciden los responsables o el dueño.
 - **Las rutinas son de una cuenta.** Una tarea programada corre en la cuenta y la compu de quien la
-  prendió. Por eso `rutinas.md` dice quién la prendió y desde dónde.
+  prendió. Por eso el archivo de cada rutina dice quién la prendió y desde dónde.
 - **Cada rol aprende algo distinto.** El dueño: permisos, el mapa y qué está prendido. Quien
   trabaja un área: pedir, corregir y armar skills. Quien instala: el Modo 1.
 
@@ -97,7 +97,7 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
 9. **[DET]** Correr `mapa` para dejar la foto inicial.
 10. **[LAT] Traspaso**, antes de irse:
     - el dueño y el suplente saben aprobar un cambio y deshacerlo;
-    - `rutinas.md` dice qué quedó prendido, con dueño y suplente (todo arranca ⏸);
+    - cada rutina tiene su archivo con dueño y suplente (todo arranca ⏸), y el `mapa` muestra cuáles quedaron prendidas;
     - una sesión corta en la que el equipo usa la base sin quien instaló;
     - la primera `auditoria-semanal` con fecha.
 
@@ -120,21 +120,24 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
      ahora, cuando armes un aviso de pago, poné también el CUIT». Claude edita el `.md` que corresponde y lo anota.
    - *¿Qué skills hay?* → correr `mapa`.
    - *¿Esto lo puedo automatizar?* → si ya lo hiciste 3 veces, sí: `crear-skill`.
+   - *¿Hay algo hecho para esto?* → mirar los kits opcionales del repositorio (escribir, reuniones, mejorar
+     la base). Si uno sirve, se propone sumarlo; lo aprueba el dueño.
 3. **[LAT] Proponer el próximo escalón**, uno solo, y por qué le sirve a esa persona.
 4. **[LAT] Empujar a hacerlo ahora** («son 5 minutos, ¿lo hacemos?»). Si dice que no, uno más chico.
 
 ### La escalera
 1. **Usa la base:** abre Claude Code en la carpeta y pide cosas de su área. Ve que Claude ya sabe.
-2. **Corrige la base:** cuando Claude hace algo mal, le pide que lo corrija y lo anote. Ya no repite la explicación.
+2. **Corrige la base:** cuando Claude hace algo mal, le pide que lo corrija. Claude lo anota en `correcciones/`
+   y, si es una regla, en el log. Ya no repite la explicación.
 3. **Arma su primera skill** con `crear-skill`, sobre una tarea que hace todos los días.
-4. **Prende una rutina:** una skill que anda bien pasa a correr sola (`rutinas.md`).
+4. **Prende una rutina:** una skill que anda bien pasa a correr sola, con su archivo en `rutinas/`.
 5. **Mantiene la base:** corre `cierre`, lee la `auditoria-semanal` y decide qué se arregla.
 
 ## Modo 3 · Cuando alguien se va o cambia de rol
 
 1. **[LAT]** Con el dueño: a quién pasa cada área que llevaba esa persona.
 2. **[DET]** Actualizar la tabla de personas y el `CLAUDE.md` de cada área.
-3. **[DET]** Revisar `rutinas.md`: las que prendió esa persona se vuelven a programar desde la cuenta y
+3. **[DET]** Revisar los archivos de rutinas (el `mapa` las lista): las que prendió esa persona se vuelven a programar desde la cuenta y
    la compu de quien las toma.
 4. **[DET]** Revisar `conexiones.md`: lo que autorizó con su cuenta se vuelve a conectar con otra.
 5. **[LAT]** Recordarle al dueño que saque los permisos del Drive y de la cuenta de Claude.

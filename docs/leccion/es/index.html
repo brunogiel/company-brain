@@ -239,7 +239,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 </g>
 <text x="408" y="278" font-size="12" font-weight="700" fill="#1c2427">Sirve para consultar, no para mantener.</text>
 </svg>
-<div class="box"><p><b>La recomendación para arrancar:</b> trabajar la base desde Claude Code en las compus del equipo, y dejar una compu prendida en la oficina para las rutinas. Una rutina corre en la cuenta y en la compu de quien la programó: por eso <code>rutinas.md</code> dice quién la prendió y dónde. Desde el celu se consulta, pero los cambios a la base se hacen en la compu.</p></div>
+<div class="box"><p><b>La recomendación para arrancar:</b> trabajar la base desde Claude Code en las compus del equipo, y dejar una compu prendida en la oficina para las rutinas. Una rutina corre en la cuenta y en la compu de quien la programó: por eso el archivo de cada rutina dice quién la prendió y dónde. Desde el celu se consulta, pero los cambios a la base se hacen en la compu.</p></div>
 </section>
 
 <section id="carpetas">
@@ -275,7 +275,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <tr><td><code>9. Sistema/skills/</code></td><td>Las que mantienen la base</td><td>coach, mapa, crear-skill</td></tr>
 </table>
 <p>Toda skill nace <b>a prueba</b>: sube de <code>0/N</code> a <code>N/N</code> con usos reales y se aprueba recién ahí. Si en 30 días no se usó tres veces, sale de la tabla: una skill que nadie usa estorba.</p>
-<p>Una <b>rutina</b> es una skill que ya anda bien y pasa a correr sola, programada en Claude. Todas quedan listadas en <code>9. Sistema/rutinas.md</code>, para que cualquiera vea qué está prendido.</p>
+<p>Cada vez que una skill termina, Claude deja una línea en el <b>registro de corridas</b> (<code>9. Sistema/corridas/</code>): quién la corrió, cuándo, cómo salió y qué problemas encontró. Así cualquiera puede contestar «¿corrió anoche?» o «¿quién cambió esto?» sin preguntar.</p>
+<p>Y cuando algo sale mal, o alguien corrige a Claude, se anota en las <b>correcciones</b> de esa skill: qué falló y cuántas veces pasó. A la tercera vez queda marcada como reincidente y el dueño la ve primero en la auditoría del viernes.</p>
+<p>Una <b>rutina</b> es una skill que ya anda bien y pasa a correr sola, programada en Claude. Cada una tiene su propio archivo, con su horario, su dueño y si está prendida; la skill <code>mapa</code> las muestra todas juntas.</p>
 <h3>Las ocho skills que trae le enseñan al equipo a armar las suyas</h3>
 <p>La base no trae skills de un rubro: esas las arma cada organización. Trae las que hacen que el equipo pueda armarlas solo y que la base no se desordene.</p>
 <table>

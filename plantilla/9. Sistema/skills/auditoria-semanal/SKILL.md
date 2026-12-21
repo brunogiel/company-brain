@@ -17,7 +17,7 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 
 ## Qué lee y escribe
 - **Lee:** el árbol de la base (nombres, extensiones, fechas), las tablas del `CLAUDE.md` raíz y de
-  cada área, `2. Recursos/enlaces.md`, `9. Sistema/rutinas.md`, `0. Inbox/`.
+  cada área, `2. Recursos/enlaces.md`, los archivos de `rutinas/` (de cada área y de `9. Sistema/`), `0. Inbox/`.
 - **Escribe:** nada durante la corrida. Después del OK, aplica solo lo aprobado, ítem por ítem.
 
 ## Regla dura
@@ -30,17 +30,23 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 3. **[DET] Skills:** cada carpeta de `skills/` tiene fila en el `CLAUDE.md` raíz, y cada fila apunta a
    una carpeta que existe. Skills a prueba con más de 30 días y menos de 3 usos.
 4. **[DET] Áreas:** `STATUS.md` sin tocar hace más de 14 días; áreas con `<...>` sin completar.
-5. **[DET] Rutinas:** cada rutina de `rutinas.md` tiene ficha, dueño y suplente; las marcadas ❌; las que no
-   corrieron cuando debían (última corrida vieja); las de un dueño que ya no está en la tabla de personas.
+5. **[DET] Rutinas:** cada archivo de rutina tiene dueño, suplente y estado; las marcadas ❌; las que no
+   corrieron cuando debían (sin línea reciente en `9. Sistema/corridas/`); las de un dueño que ya no está en la tabla de personas.
 6. **[DET] Inbox:** ítems con más de 14 días.
 7. **[DET] Copias en conflicto:** archivos `(1).md` o con «conflict» en el nombre que deja el Drive cuando
    dos personas editan a la vez. Se propone cuál queda.
 8. **[DET] Cambios de la semana:** qué reglas, skills y archivos de `9. Sistema/` cambiaron y quién los pidió.
    Va primero en el reporte, para el dueño.
-9. **[DET] Inbox pendiente del dueño:** propuestas de cambio a `9. Sistema/`, raíz o Recursos que esperan su OK.
-10. **[DET] Peso del `CLAUDE.md` raíz** en caracteres: hasta 30.000 sano; más, proponer mover secciones
+9. **[DET] Correcciones:** `registrar.py --listar-todo` de `9. Sistema/correcciones/`. Las ⚠ reincidentes van
+   primero en el reporte, con su propuesta, para que el responsable decida aplicarla.
+10. **[DET] Inbox pendiente del dueño:** propuestas de cambio a `9. Sistema/`, raíz o Recursos que esperan su OK.
+11. **[DET] Tablero de uso:** desde `9. Sistema/corridas/`: cuántas corridas hubo esta semana, de qué skills y
+    quién; cuáles salieron con problemas o fallaron (van arriba del reporte); cuántas correcciones se anotaron
+    en los logs; qué skills no se usaron, y qué STATUS tiene más de
+    14 días. Se suma una fila a `9. Sistema/uso.md` (fecha y los cuatro números) para ver la tendencia.
+12. **[DET] Peso del `CLAUDE.md` raíz** en caracteres: hasta 30.000 sano; más, proponer mover secciones
    al `CLAUDE.md` del área (mover, nunca borrar).
-11. **[LAT]** Armar el reporte con el formato de abajo: 3 a 5 arreglos concretos, de a uno.
+13. **[LAT]** Armar el reporte con el formato de abajo: 3 a 5 arreglos concretos, de a uno.
 
 ## Cómo se ve un buen resultado
 ```

@@ -5,8 +5,11 @@ __pycache__/
 # Generados por la skill mapa
 plantilla/9. Sistema/mapa.md
 plantilla/9. Sistema/mapa.html
+plantilla/9. Sistema/corridas/*.jsonl
 
 # Locales, nunca se commitean
 .brain
 CLAUDE.local.md
 .claude/settings.local.json
+plantilla/9. Sistema/correcciones/*.md
+!plantilla/9. Sistema/correcciones/LEEME.md

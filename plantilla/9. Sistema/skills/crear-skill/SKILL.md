@@ -35,7 +35,9 @@ carpeta. El último paso siempre es sumar la fila.
    Contar, sumar o cruzar muchas filas es DET: va en un script, no se le pide al modelo.
 5. **[LAT] Qué lee y qué escribe**, con el link de cada archivo de trabajo (de `enlaces.md`).
    Lo que genera al correr se guarda **afuera** de la base.
-6. **[LAT] Qué nunca hace sin OK** (mandar, pagar, cargar en un sistema).
+6. **[LAT] Qué nunca hace sin OK** (mandar, pagar, cargar en un sistema). **Si la skill escribe en un sistema
+   o en una planilla compartida:** primero muestra lo que va a escribir (prueba en seco), escribe solo con OK
+   y deja una línea en el `STATUS.md` del área con qué escribió, dónde y cómo se deshace.
 7. **[LAT] 2 o 3 casos de prueba** con su resultado esperado («si digo X, tiene que pasar Y»).
 8. **[LAT] Cómo se ve un buen resultado** y 2 o 3 señales binarias de que salió bien.
 9. **[DET] Escribir el `SKILL.md`** con la plantilla de abajo, `estado: prueba` y `prueba: 0/N`
@@ -56,6 +58,8 @@ prueba: 0/<N>
 
 # <nombre> · <qué resuelve>
 
+> Correcciones abiertas: `python3 "9. Sistema/correcciones/registrar.py" --listar <nombre>`. Leelas antes de cambiar esta skill.
+
 ## Qué lee y escribe
 - Lee: <archivo y link>
 - Escribe: <archivo y link>  (lo que genera, afuera de la base)
@@ -70,6 +74,10 @@ prueba: 0/<N>
 ## Cómo se ve un buen resultado
 <ejemplo corto de lo que devuelve>
 
+## Al terminar
+[DET] Registrar la corrida: `python3 "9. Sistema/corridas/registrar.py" --skill <nombre> --quien <persona>
+--resultado ok|con-problemas|fallo [--problema "..."] [--escribio "<archivo>"]`
+
 ## Señales de que salió bien
 - [ ] <señal binaria>
 
@@ -82,10 +90,10 @@ Corridas: (una línea por uso real: fecha, qué salió, qué se corrigió)
 ```
 
 ## Período de prueba (cómo se mueve)
-- Cada uso real suma uno (`1/N`, `2/N`…). Lo obvio se corrige solo; lo demás se pregunta.
+- Cada uso real suma uno (`1/N`, `2/N`…); las corridas se ven en `9. Sistema/corridas/`. Lo obvio se corrige solo; lo demás se pregunta.
 - Llega a `N/N` sin sorpresas en las dos últimas → `estado: aprobado`, con el OK de quien la usa.
 - Si en 30 días no llegó a 3 usos, no se usa: sale de la tabla del `CLAUDE.md` (la carpeta queda).
-- Recién aprobada, puede pasar a rutina (ver `9. Sistema/rutinas.md`).
+- Recién aprobada, puede pasar a rutina: su propio archivo en `rutinas/` del área (ver el `LEEME.md` de esa carpeta).
 
 ## Errores que evita
 - Clonar una skill cambiando un dato: mejor una sola que reciba el dato.

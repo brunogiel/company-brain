@@ -36,8 +36,10 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 | Una decisión con su porqué | ✅ `log-decisiones.md` del área | Es historia |
 | Reglas de una tarea, casos raros, cómo se hace en un sistema | ✅ `conocimiento/` del área | Es saber |
 | Una skill y su script | ✅ `skills/<skill>/` | Es motor |
-| Qué corre solo y cuándo | ✅ `rutinas/` del área + `9. Sistema/rutinas.md` | Es motor |
+| Qué corre solo y cuándo | ✅ un archivo por rutina en `rutinas/` del área o de `9. Sistema/` | Es motor |
 | Dónde está cada planilla o carpeta de trabajo | ✅ `2. Recursos/enlaces.md` | Es puntero |
+| Quién corrió qué skill, cuándo y cómo salió | ✅ `9. Sistema/corridas/` (una línea por corrida) | Es trazabilidad |
+| Qué salió mal y cuántas veces | ✅ `9. Sistema/correcciones/` (un archivo por skill o área) | Es aprendizaje |
 | Planilla, factura, presupuesto, PDF, export | 🚫 Drive de la empresa | Es resultado |
 | Una planilla nueva que crea una skill | 🚫 Drive de la empresa (+ su link en `enlaces.md`) | Es resultado |
 | Un chat viejo exportado | ✅ `3. Archivo/` | Es historia de cómo se trabajaba |
@@ -50,6 +52,15 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 | Un archivo que una skill lee siempre | Si es regla, adentro en `conocimiento/`; si cambia todos los días, afuera con link | Una tabla de códigos de cuenta (adentro); la lista de saldos del día (afuera) |
 | Lo que genera una skill al correr | Afuera, en una carpeta de trabajo que la skill declara en su `SKILL.md`; adentro, solo el resumen en el `STATUS.md` | Un CSV intermedio, un log de la corrida |
 | Un caso que no entra en ninguna fila | Se anota en el `log-decisiones.md` del área con la decisión; si se repite, se suma una fila acá | Un PDF modelo que usa una skill para armar un documento |
+
+## Cuando la base es grande
+- **Permisos por área en el Drive:** cada carpeta de `1. Áreas/` se comparte con quienes trabajan esa área.
+  Los demás no la ven o solo la leen. `9. Sistema/` y `2. Recursos/` los edita solo el dueño.
+- **Un responsable por área** aprueba lo de su área; el dueño queda para lo común.
+- **Logs por año:** cuando un `log-decisiones.md` pasa las 300 líneas, lo viejo se mueve a
+  `log-decisiones-<año>.md` en la misma área y el log nuevo arranca con un puntero.
+- **Índice de conocimiento:** si `conocimiento/` pasa los 15 archivos, se suma un `INDICE.md` con una línea
+  por archivo, para que Claude encuentre rápido.
 
 ## Cómo se mantiene ordenado
 
