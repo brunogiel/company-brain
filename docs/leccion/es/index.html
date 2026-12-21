@@ -40,13 +40,16 @@ summary{cursor:pointer;font-weight:600}
 details p{margin-top:6px}
 .destilado{border-left:5px solid var(--acc);background:var(--card);padding:16px 20px;margin-top:18px;border-radius:0 12px 12px 0}
 .destilado p:first-child{font-size:21px;font-weight:700;line-height:1.35}
+.nuevo{display:inline-block;font-size:12px;font-weight:700;color:var(--amb);background:var(--ambf);border:1px solid #e5c98c;border-radius:999px;padding:1px 9px;vertical-align:middle;margin-left:6px;line-height:1.5}
+.prop{background:var(--ambf);border:1px solid #e5c98c;border-radius:12px;padding:14px 18px;margin-top:16px}
+.prop p{max-width:none}
 footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:var(--soft);font-size:13px}
 @media (max-width:640px){h1{font-size:27px}body{font-size:16px}table{font-size:14px}}
 @media print{@page{size:A4;margin:15mm}body{background:#fff}.toc{display:none}section,.box,svg,pre,table,.destilado,.glos div{break-inside:avoid}}
 </style></head>
 <body><div class="wrap">
 
-<p class="meta">Lección · Company Brain · ~15 min · para cualquier organización que use Claude</p>
+<p class="meta">Lección · Company Brain · ~25 min · para cualquier organización que use Claude</p>
 <h1>Una organización que trabaja con Claude necesita una base compartida</h1>
 <p>Muchas organizaciones ya usan Claude todos los días: para responder una consulta, preparar un informe, revisar una planilla o redactar un mail. Al principio rinde. Con los meses aparecen problemas que se repiten en casi todas:</p>
 <ul>
@@ -59,8 +62,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 </ul>
 <p><b>Lo que Claude aprende trabajando es de la organización, pero queda repartido entre conversaciones y personas.</b> Company Brain lo junta en una carpeta compartida que cualquier conversación lee antes de empezar: reglas, decisiones, recetas y lo que corre solo, cada cosa en un solo lugar.</p>
 <ul class="toc">
-<li><a href="#que-es">Qué es</a></li><li><a href="#palabras">Cinco palabras</a></li><li><a href="#muralla">Adentro y afuera</a></li><li><a href="#arquitectura">Cómo funciona</a></li><li><a href="#carpetas">Las carpetas</a></li><li><a href="#skills">Las skills</a></li><li><a href="#dia">Un día</a></li><li><a href="#instalar">Instalar</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#repaso">Repaso</a></li>
+<li><a href="#que-es">Qué es</a></li><li><a href="#palabras">Cinco palabras</a></li><li><a href="#principios">Los principios</a></li><li><a href="#muralla">Adentro y afuera</a></li><li><a href="#arquitectura">Cómo funciona</a></li><li><a href="#carpetas">Las carpetas</a></li><li><a href="#skills">Las skills</a></li><li><a href="#permisos">Permisos</a></li><li><a href="#confianza">Confianza</a></li><li><a href="#dia">Un día</a></li><li><a href="#instalar">Instalar</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#repaso">Repaso</a></li>
 </ul>
+<div class="prop"><p><b>Cómo leer esta versión.</b> Lo marcado <span class="nuevo">0.3.0 · en diseño</span> es la próxima versión de la plantilla: está diseñado pero todavía no está construido. Todo lo demás ya funciona en la versión 0.2.0.</p></div>
 
 <section id="que-es">
 <h2>Company Brain es una carpeta que Claude lee antes de cada tarea</h2>
@@ -102,6 +106,24 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <div><b>Skill</b>Una receta escrita para una tarea que se repite. Dice qué hace, con qué frases se pide, qué pasos sigue y qué lee y escribe. Se dispara cuando alguien dice esas frases.</div>
 <div><b>Rutina</b>Una skill que ya anda bien y pasa a correr sola, en un horario, sin que nadie la pida. Todas quedan anotadas en una lista.</div>
 </div>
+</section>
+
+<section id="principios">
+<h2>Nueve principios explican cada decisión del diseño</h2>
+<p>Cada pieza de Company Brain existe para resolver un problema concreto. Si se entiende el problema, se entiende la pieza, y se puede adaptar sin romperla. Estos son los nueve principios, con su porqué.</p>
+<table>
+<tr><th>Principio</th><th>Por qué</th><th>Cómo se ve en la base</th></tr>
+<tr><td><b>1. Cada cosa tiene un solo lugar</b></td><td>Si un dato vive en dos archivos, con el tiempo se contradicen y Claude no sabe cuál vale.</td><td>El mapa del <code>CLAUDE.md</code>, <code>enlaces.md</code>, y actualizar en vez de copiar.</td></tr>
+<tr><td><b>2. El motor adentro, el trabajo afuera</b></td><td>El equipo no cambia cómo trabaja, los permisos de cada archivo siguen valiendo y la base queda chica.</td><td>La muralla: las planillas y documentos quedan en el Drive de siempre, con su link.</td></tr>
+<tr><td><b>3. Todo dice de dónde salió</b></td><td>Lo que no tiene origen no se puede verificar ni corregir. Cuando algo sale mal, hay que poder seguir el hilo hasta la fuente.</td><td>Cada regla firma quién la pidió. Cada nota dice su fuente. Cada corrida anota qué leyó. <span class="nuevo">0.3.0 · en diseño</span></td></tr>
+<tr><td><b>4. Lo que se sabe tiene fecha</b></td><td>Una base vieja es peor que no tener base: Claude la lee como verdad.</td><td>El <code>STATUS.md</code> con fecha y, si el área quiere, la fecha en que se validó cada nota. <span class="nuevo">0.3.0 · en diseño</span></td></tr>
+<tr><td><b>5. Cada cosa tiene dueño</b></td><td>Lo que es de todos no lo actualiza nadie.</td><td>Dueño de la base, suplente, responsable por área y dueño por rutina.</td></tr>
+<tr><td><b>6. Una persona aprueba lo que sale y lo que cambia reglas</b></td><td>Claude puede equivocarse con total seguridad, y un mail mandado no se des-manda.</td><td>Claude arma borradores. Una rutina no cambia reglas. <code>9. Sistema</code> lo cambia solo el dueño.</td></tr>
+<tr><td><b>7. Toda corrida deja rastro</b></td><td>Sin registro, «¿corrió anoche?» no tiene respuesta y un error que se repite pasa desapercibido.</td><td>El registro de corridas y el de correcciones.</td></tr>
+<tr><td><b>8. Los permisos los pone el Drive</b></td><td>Una regla escrita se puede ignorar; un permiso del Drive, no.</td><td>Roles por área y una carpeta de sistema que solo edita el dueño. <span class="nuevo">0.3.0 · en diseño</span></td></tr>
+<tr><td><b>9. Se arranca chico y se suma de a poco</b></td><td>Una base que pide todo el primer día no se termina de instalar.</td><td>Se empieza con un área. Lo demás es opcional: el coach lo propone cuando hace falta.</td></tr>
+</table>
+<p>Los principios 3, 4 y 8 son los que suma la próxima versión. Vienen de mirar cómo resuelven lo mismo las plataformas grandes de conocimiento empresarial: el conocimiento tiene que ser trazable, tener fecha y respetar quién puede ver qué. La diferencia es que acá se hace con archivos y con los permisos del Drive, sin un servidor aparte.</p>
 </section>
 
 <section id="muralla">
@@ -261,6 +283,29 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 ├── 3. Archivo/              chats viejos, recetas retiradas
 └── 9. Sistema/              no se toca a mano</pre>
 <p>Las áreas las elige cada organización. Se arranca con una sola, la que más usa Claude hoy, y se suman otras cuando hace falta: la carpeta <code>_nueva-area</code> es el molde.</p>
+<h3>Cómo es una nota de conocimiento <span class="nuevo">0.3.0 · en diseño</span></h3>
+<p>Una nota de <code>conocimiento/</code> explica cómo se hace algo. Arriba lleva dos o tres datos sobre la nota misma:</p>
+<pre>---
+fuente: reunión de administración del 12-mar · la pidió Ana
+validado: 2026-03-12        ← opcional
+revisar cada: 90 días       ← opcional
+---
+# Cheques rechazados
+Se le avisa al cliente el mismo día. El mail sale con la plantilla «cheque rechazado»...</pre>
+<ul>
+<li><b>La fuente siempre va.</b> Puede ser una reunión, una persona, un documento (con su link) o un chat que se mudó. Sin fuente, una nota no se puede verificar.</li>
+<li><b>La fecha es opcional.</b> Sirve para lo que cambia: precios, plazos, proveedores. Si una nota la tiene y se vence, la auditoría del viernes la lista. Si no la tiene, nadie la persigue.</li>
+</ul>
+<h3>Lo que el área puede escribir de sí misma <span class="nuevo">0.3.0 · en diseño</span></h3>
+<p>El <code>CLAUDE.md</code> de cada área suma dos secciones optativas. El coach las propone cuando el área ya anda, no el primer día:</p>
+<pre>## Objetivos del área            ← opcional
+- Que ninguna factura quede sin cargar más de 3 días.
+
+## Quién tiene acceso             ← opcional
+| Persona | Puede          |
+| Ana     | editar         |
+| Pedro   | leer           |</pre>
+<p>La tabla de acceso es un reflejo de lo que dice el Drive, para que cualquiera sepa quién trabaja en el área sin abrir la configuración. El permiso real lo pone el Drive.</p>
 <h3>Por qué «9. Sistema» y no una carpeta oculta</h3>
 <p>Lo que hace andar la base (cómo trabaja Claude con el equipo, qué va adentro y qué afuera, las skills de mantenimiento) no lo tiene que tocar el equipo. Ocultar la carpeta con un punto adelante funciona en la Mac, pero no en Windows ni en la web de Drive. Numerada al final se ve igual en todos lados y queda al fondo. Un <code>LEEME.md</code> y una regla del <code>CLAUDE.md</code> frenan a quien quiera tocarla: los cambios se le piden a Claude.</p>
 </section>
@@ -276,8 +321,20 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 </table>
 <p>Toda skill nace <b>a prueba</b>: sube de <code>0/N</code> a <code>N/N</code> con usos reales y se aprueba recién ahí. Si en 30 días no se usó tres veces, sale de la tabla: una skill que nadie usa estorba.</p>
 <p>Cada vez que una skill termina, Claude deja una línea en el <b>registro de corridas</b> (<code>9. Sistema/corridas/</code>): quién la corrió, cuándo, cómo salió y qué problemas encontró. Así cualquiera puede contestar «¿corrió anoche?» o «¿quién cambió esto?» sin preguntar.</p>
+<p>En la próxima versión, cada línea anota también <b>con qué versión de la skill corrió</b> y <b>qué archivos leyó</b>. Así, ante una respuesta rara, se puede ver si usó una nota vencida o una versión vieja de la receta. <span class="nuevo">0.3.0 · en diseño</span></p>
+<pre>{"cuando": "2026-03-12T18:40", "skill": "responder-consulta", "version": "1.3",
+ "quien": "Ana", "resultado": "ok",
+ "leyo": ["Atención/conocimiento/plazos.md (validado 2026-02-01)", "2. Recursos/enlaces.md"],
+ "problemas": []}</pre>
 <p>Y cuando algo sale mal, o alguien corrige a Claude, se anota en las <b>correcciones</b> de esa skill: qué falló y cuántas veces pasó. A la tercera vez queda marcada como reincidente y el dueño la ve primero en la auditoría del viernes.</p>
 <p>Una <b>rutina</b> es una skill que ya anda bien y pasa a correr sola, programada en Claude. Cada una tiene su propio archivo, con su horario, su dueño y si está prendida; la skill <code>mapa</code> las muestra todas juntas.</p>
+<h3>Cada skill lleva su versión y, si se quiere, sus preguntas de prueba <span class="nuevo">0.3.0 · en diseño</span></h3>
+<p><b>La versión</b> va arriba del <code>SKILL.md</code> (<code>version: 1.3</code>) y sube cada vez que la skill cambia. El registro de corridas la anota, así se sabe qué versión hizo cada cosa.</p>
+<p><b>Las preguntas de prueba</b> son opcionales. Son de 3 a 10 casos reales con la respuesta que se espera, dentro de la misma skill. Sirven para saber si un cambio mejoró o empeoró la receta: se corren después de cambiarla y el resultado («9 de 10 bien») queda en el registro de corridas.</p>
+<pre>## Preguntas de prueba
+1. «¿Cuándo vence la factura de un proveedor nuevo?» → a 30 días, salvo que el contrato diga otro plazo.
+2. «¿Le prometemos entrega en 24 horas?» → no; se dice «entre 2 y 3 días hábiles».</pre>
+<p>Nadie está obligado a escribirlas. El coach las sugiere cuando una skill se usa mucho o cuando se corrigió varias veces.</p>
 <h3>Las ocho skills que trae le enseñan al equipo a armar las suyas</h3>
 <p>La base no trae skills de un rubro: esas las arma cada organización. Trae las que hacen que el equipo pueda armarlas solo y que la base no se desordene.</p>
 <table>
@@ -286,11 +343,80 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <tr><td><code>crear-skill</code></td><td>Convierte una tarea que se hizo tres veces en una skill, partiendo de cómo se hace hoy.</td></tr>
 <tr><td><code>cierre</code></td><td>Manda cada decisión y cada aprendizaje a su archivo.</td></tr>
 <tr><td><code>mapa</code></td><td>Escribe <code>mapa.md</code> y una página para ver la base de un vistazo.</td></tr>
-<tr><td><code>auditoria-semanal</code></td><td>Busca desorden y archivos fuera de lugar. Propone, no toca.</td></tr>
+<tr><td><code>auditoria-semanal</code></td><td>Busca desorden y archivos fuera de lugar. En la próxima versión, también notas vencidas, reglas que se contradicen y preguntas sin respuesta. Propone, no toca.</td></tr>
 <tr><td><code>ordenar</code></td><td>Propone limpiar una carpeta puntual. Nunca borra.</td></tr>
 <tr><td><code>verificar</code></td><td>Revisa un entregable dato por dato contra su fuente antes de mandarlo.</td></tr>
 <tr><td><code>whatsapp</code></td><td>Conecta un WhatsApp por QR para leer y mandar a mano, siempre con OK.</td></tr>
 </table>
+</section>
+
+<section id="permisos">
+<h2>Quién ve y quién cambia qué lo decide el Drive, no la prosa <span class="nuevo">0.3.0 · en diseño</span></h2>
+<p>Una base compartida necesita tipos de usuario: no todos tienen que poder cambiar todo. Company Brain no inventa un sistema de permisos. Usa los de Google Drive, que ya cumplen lo que se le pide. Lo que cambia es cuánto ofrece el Drive según el plan de la organización.</p>
+<table>
+<tr><th></th><th>Cuentas de Gmail (Drive personal)</th><th>Google Workspace (unidad compartida)</th></tr>
+<tr><td>Roles</td><td>Lector, Comentador, Editor</td><td>Lector, Comentador, Colaborador, Administrador de contenido, Administrador</td></tr>
+<tr><td>¿Alguien puede editar sin poder borrar ni mover?</td><td>No: un Editor borra y mueve</td><td>Sí: el Colaborador edita y sube, pero no borra ni mueve</td></tr>
+<tr><td>¿Una subcarpeta con menos acceso que la de arriba?</td><td>Sí: «acceso limitado», desde febrero de 2025</td><td>Sí, si el Administrador lo habilita</td></tr>
+<tr><td>Historial de versiones</td><td>Sí, por archivo</td><td>Sí, por archivo</td></tr>
+</table>
+<h3>Cuatro tipos de usuario</h3>
+<table>
+<tr><th>Tipo</th><th>Con Gmail</th><th>Con Workspace</th><th>Qué le puede pedir a Claude</th></tr>
+<tr><td>Dueño de la base</td><td>Dueño de la carpeta</td><td>Administrador</td><td>Todo, incluido <code>9. Sistema</code></td></tr>
+<tr><td>Responsable de un área</td><td>Editor en su área, Lector en el resto</td><td>Administrador de contenido en su área</td><td>Cambios en su área</td></tr>
+<tr><td>Integrante</td><td>Editor en su área, Lector en el resto</td><td>Colaborador en su área</td><td>Pedir y proponer</td></tr>
+<tr><td>Solo consulta</td><td>Lector</td><td>Lector</td><td>Preguntar</td></tr>
+</table>
+<p><code>9. Sistema</code> va con acceso limitado: la edita solo el dueño y el resto la lee. Así la regla «el sistema lo cambia el dueño» la hace cumplir el Drive.</p>
+<h3>Todo esto es opcional, y se arma de a poco</h3>
+<p>Al instalar, lo normal es que todos tengan edición en todo. El coach lo dice así: «Por ahora tenés acceso de escritura en toda la base.» Cuando la organización quiere ordenar los permisos, el coach propone el diseño de arriba, ayuda a escribir la tabla «Quién tiene acceso» de cada área y explica qué tocar en el Drive. La tabla escrita sirve para que cualquiera sepa quién trabaja dónde; el permiso real lo pone el Drive.</p>
+<h3>La vista de personas y permisos es solo para el dueño</h3>
+<p>La skill <code>mapa</code> arma una página con la base de un vistazo. La parte de personas (quién es quién, qué rol tiene en cada área y qué rutinas tiene a cargo) no la ve todo el equipo. Va en una carpeta del sistema con acceso limitado que solo abre el dueño:</p>
+<pre>9. Sistema/
+├── ...
+└── solo-dueño/              acceso limitado: solo el dueño la abre
+    ├── personas.md          quién es quién y qué puede hacer
+    └── personas.html        la vista, que arma mapa</pre>
+<svg viewBox="0 0 760 230" role="img" aria-label="Vista de personas: una fila por persona, con su rol en cada área y las rutinas que tiene a cargo. Solo la ve el dueño.">
+<rect x="8" y="8" width="744" height="214" rx="12" fill="#fff" stroke="#d5dad6"/>
+<text x="26" y="36" font-size="15" font-weight="700" fill="#1c2427">Personas y permisos</text>
+<text x="734" y="36" text-anchor="end" font-size="12" fill="#8a5a00">solo la ve el dueño</text>
+<g font-size="12.5">
+<text x="26" y="66" font-weight="700" fill="#56626a">Persona</text><text x="200" y="66" font-weight="700" fill="#56626a">Administración</text><text x="360" y="66" font-weight="700" fill="#56626a">Atención</text><text x="500" y="66" font-weight="700" fill="#56626a">9. Sistema</text><text x="620" y="66" font-weight="700" fill="#56626a">Rutinas</text>
+<path d="M26 76h708" stroke="#d5dad6"/>
+<text x="26" y="102" fill="#1c2427">Laura · dueña</text><rect x="196" y="88" width="80" height="22" rx="11" fill="#e1efed"/><text x="236" y="103" text-anchor="middle" fill="#0b4f4c">edita</text><rect x="356" y="88" width="80" height="22" rx="11" fill="#e1efed"/><text x="396" y="103" text-anchor="middle" fill="#0b4f4c">edita</text><rect x="496" y="88" width="80" height="22" rx="11" fill="#0f6e6a"/><text x="536" y="103" text-anchor="middle" fill="#fff">edita</text><text x="620" y="103" fill="#1c2427">auditoría</text>
+<text x="26" y="142" fill="#1c2427">Ana · responsable</text><rect x="196" y="128" width="80" height="22" rx="11" fill="#e1efed"/><text x="236" y="143" text-anchor="middle" fill="#0b4f4c">edita</text><rect x="356" y="128" width="80" height="22" rx="11" fill="#eceeeb"/><text x="396" y="143" text-anchor="middle" fill="#56626a">lee</text><rect x="496" y="128" width="80" height="22" rx="11" fill="#eceeeb"/><text x="536" y="143" text-anchor="middle" fill="#56626a">lee</text><text x="620" y="143" fill="#1c2427">cierre</text>
+<text x="26" y="182" fill="#1c2427">Pedro · integrante</text><rect x="196" y="168" width="80" height="22" rx="11" fill="#eceeeb"/><text x="236" y="183" text-anchor="middle" fill="#56626a">lee</text><rect x="356" y="168" width="80" height="22" rx="11" fill="#e1efed"/><text x="396" y="183" text-anchor="middle" fill="#0b4f4c">edita</text><rect x="496" y="168" width="80" height="22" rx="11" fill="#eceeeb"/><text x="536" y="183" text-anchor="middle" fill="#56626a">lee</text><text x="620" y="183" fill="#56626a">ninguna</text>
+</g>
+</svg>
+<p class="small">Los nombres son de ejemplo. La vista sale de la tabla de personas y de las tablas «Quién tiene acceso» de cada área.</p>
+<div class="box"><p><b>Dos avisos técnicos.</b> En una unidad compartida, Drive para escritorio trae los archivos a pedido; para que Claude los lea siempre, la carpeta de la base se marca como disponible sin conexión. Y conviene probar con una cuenta de Lector que un archivo de solo lectura en el Drive quede también de solo lectura en la compu, antes de confiar en eso.</p></div>
+</section>
+
+<section id="confianza">
+<h2>Una base vale lo que se puede confiar en ella <span class="nuevo">0.3.0 · en diseño</span></h2>
+<p>Una base grande pero vieja, o llena de reglas que se contradicen, hace que Claude responda mal con total seguridad. Por eso la próxima versión suma cuatro piezas que no agregan saber: lo mantienen confiable. Todas son opcionales y se suman de a una.</p>
+<h3>1. Las notas que vencen</h3>
+<p>Una nota con <code>validado</code> y <code>revisar cada</code> que pasó su plazo aparece en la auditoría del viernes, con su responsable. El mapa la muestra en amarillo. La revisa una persona: Claude no decide si una regla sigue valiendo.</p>
+<p class="small">Las otras pasadas no cubren esto. La pasada nocturna (kit <code>dreaming</code>) resume lo que cambió en el día. Hoy la auditoría mira si un <code>STATUS.md</code> quedó viejo, pero no las notas.</p>
+<h3>2. Las preguntas de prueba</h3>
+<p>Viven en cada skill (ver arriba). Se corren después de un cambio, y el resultado queda en el registro de corridas. Con el tiempo muestran si la base responde mejor o peor.</p>
+<h3>3. Contradicciones y preguntas sin respuesta</h3>
+<p>La auditoría semanal suma una pasada que lee las reglas de las áreas y marca dos cosas: reglas que dicen lo contrario (un área dice «a 30 días», otra «a 15») y preguntas que alguien hizo y la base no pudo contestar. Las deja en el Inbox, con su origen, para que decida el responsable.</p>
+<h3>4. Cuando algo de un área sirve a todos</h3>
+<p>Lo nuevo siempre nace en el <code>conocimiento/</code> de su área. Si después sirve a toda la organización (una regla de facturación que usan tres áreas), se <b>promueve</b> a <code>2. Recursos/</code>. El formato todavía está en prueba:</p>
+<svg viewBox="0 0 760 200" role="img" aria-label="Flujo de promoción en cuatro pasos: una nota nace en el área; alguien o la auditoría ve que la usan otras áreas y propone promoverla al Inbox; el dueño la aprueba; la nota pasa a Recursos y en el área queda una línea que apunta al nuevo lugar.">
+<g font-size="12.5" text-anchor="middle">
+<rect x="6" y="20" width="170" height="96" rx="10" fill="#e1efed" stroke="#9fcac4"/><text x="91" y="48" font-weight="700" fill="#0b4f4c">1. Nace en el área</text><text x="91" y="70" fill="#0b4f4c">Administración/</text><text x="91" y="88" fill="#0b4f4c">conocimiento/</text>
+<rect x="196" y="20" width="170" height="96" rx="10" fill="#fff" stroke="#d5dad6"/><text x="281" y="48" font-weight="700" fill="#1c2427">2. Se propone</text><text x="281" y="70" fill="#56626a">otras áreas la usan:</text><text x="281" y="88" fill="#56626a">propuesta al Inbox</text>
+<rect x="386" y="20" width="170" height="96" rx="10" fill="#fbf1dc" stroke="#e5c98c"/><text x="471" y="48" font-weight="700" fill="#6b4600">3. El dueño aprueba</text><text x="471" y="70" fill="#6b4600">Recursos es</text><text x="471" y="88" fill="#6b4600">de toda la base</text>
+<rect x="576" y="20" width="178" height="96" rx="10" fill="#e1efed" stroke="#9fcac4"/><text x="665" y="48" font-weight="700" fill="#0b4f4c">4. Se muda</text><text x="665" y="70" fill="#0b4f4c">a 2. Recursos/, y en</text><text x="665" y="88" fill="#0b4f4c">el área queda un puntero</text>
+</g>
+<g stroke="#0f6e6a" stroke-width="1.6" fill="none"><path d="M176 68h18M366 68h18M556 68h18"/></g>
+<text x="380" y="150" text-anchor="middle" font-size="12.5" fill="#56626a">La nota mudada guarda su fuente original y suma «promovida desde Administración, el 2026-04-02».</text>
+<text x="380" y="172" text-anchor="middle" font-size="12.5" fill="#56626a">El puntero evita que alguien la vuelva a escribir en el área.</text>
+</svg>
 </section>
 
 <section id="dia">
@@ -354,12 +480,15 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <li>El <code>CLAUDE.md</code> es el mapa: Claude no adivina dónde está nada.</li>
 <li>Una skill es una receta legible; nace a prueba y se gana su lugar con uso.</li>
 <li>Lo que hace andar la base está en <code>9. Sistema/</code> y se cambia pidiéndoselo a Claude.</li>
+<li>Todo dice de dónde salió, lo que cambia tiene fecha y los permisos los pone el Drive.</li>
+<li>Todo lo que no es el núcleo es opcional: el coach lo propone cuando hace falta.</li>
 </ul>
 <div class="destilado">
 <p>Lo que Claude aprende trabajando para la organización queda escrito en la organización.</p>
 <p>Un chat se llena y se va con quien lo abrió; un archivo en la carpeta compartida lo lee cualquier conversación.</p>
 </div>
 <details><summary>¿Dónde va una planilla nueva que generó una skill?</summary><p>Afuera, en la carpeta de trabajo, con su link en <code>enlaces.md</code>. Adentro solo queda el resumen en el <code>STATUS.md</code>.</p></details>
+<details><summary>¿Quién revisa una nota vencida?</summary><p>Su responsable, cuando la auditoría del viernes la lista. Claude no decide si una regla sigue valiendo.</p></details>
 <details><summary>¿Cómo se cambia lo que hace una skill?</summary><p>Se le pide a Claude en una conversación. Claude edita el <code>SKILL.md</code> y anota el cambio en el log del área.</p></details>
 </section>
 
@@ -370,6 +499,8 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <li><a href="https://fortelabs.com/blog/para/">The PARA Method</a>, de Tiago Forte: el origen de la estructura de carpetas. Sirve para entender por qué áreas y no temas.</li>
 <li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills</a>, documentación de Anthropic: el formato de <code>SKILL.md</code> y cómo Claude decide cuándo usar una skill.</li>
 <li><a href="https://code.claude.com/docs/en/memory">Memoria de Claude Code</a>: cómo se lee <code>CLAUDE.md</code> al arrancar, que es lo que hace funcionar el mapa.</li>
+<li><a href="https://support.google.com/drive/answer/14254362">Acceso limitado a carpetas</a> y <a href="https://support.google.com/drive/answer/7286514">roles en unidades compartidas</a>, ayuda de Google Drive: la base del diseño de permisos.</li>
+<li><a href="https://docs.glean.com/connectors/about">Conectores de Glean</a>: un buscador empresarial que hereda los permisos del origen. Es la idea detrás de «los permisos los pone el Drive».</li>
 <li><a href="https://github.com/brunogiel/agentic-second-brain">Agentic Second Brain</a>: la versión personal del mismo método, con un coach que arma la base de una persona.</li>
 </ul>
 </section>
