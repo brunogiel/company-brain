@@ -67,10 +67,10 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <div class="prop"><p><b>Cómo leer esta versión.</b> Lo marcado <span class="nuevo">0.3.0 · en diseño</span> es la próxima versión de la plantilla: está diseñado pero todavía no está construido. Todo lo demás ya funciona en la versión 0.2.0.</p></div>
 
 <section id="que-es">
-<h2>Company Brain es una carpeta que Claude lee antes de cada tarea</h2>
+<h2>Company Brain es una memoria compartida, con manos y con registro</h2>
 <p>Es una carpeta con archivos de texto, en el Drive compartido de la organización. Adentro está escrito cómo trabaja cada área, qué está pendiente, qué se decidió y por qué, y las recetas de las tareas que se repiten. Cuando alguien abre Claude en esa carpeta, Claude lee primero el mapa y arranca sabiendo.</p>
 <p><b>Sirve para cualquier organización</b>: una empresa, un estudio, una ONG, una escuela o un equipo dentro de una organización grande. No importa el rubro ni el tamaño. Tampoco hace falta saber programar para usarla: todo se le pide a Claude en castellano.</p>
-<svg viewBox="0 0 760 300" role="img" aria-label="A la izquierda, un chat largo por tarea, que se llena. A la derecha, la base en el centro, como la cabeza de un pulpo: tiene la memoria, las reglas y las skills. De ella salen brazos hacia el mail, las planillas, el sistema de gestión y WhatsApp: son los conectores. Abajo, el registro donde cada brazo anota qué leyó y qué hizo.">
+<svg viewBox="0 0 760 300" role="img" aria-label="A la izquierda, un chat largo por tarea, que se llena. A la derecha, la base en tres partes: la memoria (la carpeta con reglas, estado y skills), las manos (los conectores y MCP hacia el mail, las planillas, el sistema de gestión y WhatsApp) y el registro de qué se corrió, qué se leyó y qué salió.">
 <rect x="8" y="8" width="352" height="284" rx="12" fill="#fff" stroke="#d5dad6"/>
 <text x="26" y="36" font-size="15" font-weight="700" fill="#1c2427">Hoy: un chat por tarea</text>
 <rect x="30" y="56" width="150" height="214" rx="10" fill="#eceeeb"/>
@@ -84,26 +84,24 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <text x="198" y="192" font-size="13" fill="#56626a">No toca nada afuera.</text>
 <text x="198" y="224" font-size="13" fill="#56626a">No deja rastro.</text>
 <rect x="400" y="8" width="352" height="284" rx="12" fill="#fff" stroke="#d5dad6"/>
-<text x="418" y="36" font-size="15" font-weight="700" fill="#0f6e6a">Con la base: memoria, manos y registro</text>
-<g stroke="#0f6e6a" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55">
-<path d="M548 118C530 100 520 96 500 88S478 80 470 76"/>
-<path d="M604 118C622 100 632 96 652 88S674 80 682 76"/>
-<path d="M540 150C522 166 512 170 496 178S478 188 470 194"/>
-<path d="M612 150C630 166 640 170 656 178S674 188 682 194"/>
+<text x="418" y="36" font-size="15" font-weight="700" fill="#0f6e6a">Con la base: tres partes</text>
+<rect x="418" y="50" width="316" height="68" rx="10" fill="#e1efed" stroke="#9fcac4"/>
+<text x="434" y="72" font-size="13" font-weight="700" fill="#0b4f4c">Memoria · la carpeta</text>
+<text x="434" y="92" font-size="11.5" fill="#0b4f4c">reglas, estado, decisiones y skills.</text>
+<text x="434" y="108" font-size="11.5" fill="#0b4f4c">Dice qué hacer y cómo.</text>
+<rect x="418" y="128" width="316" height="76" rx="10" fill="#fff" stroke="#0f6e6a" stroke-width="1.4"/>
+<text x="434" y="150" font-size="13" font-weight="700" fill="#1c2427">Manos · conectores y MCP</text>
+<text x="434" y="168" font-size="11.5" fill="#56626a">Lo hacen en las herramientas de siempre.</text>
+<g font-size="11" text-anchor="middle">
+<rect x="434" y="176" width="58" height="20" rx="10" fill="#eceeeb"/><text x="463" y="190" fill="#1c2427">mail</text>
+<rect x="498" y="176" width="70" height="20" rx="10" fill="#eceeeb"/><text x="533" y="190" fill="#1c2427">planillas</text>
+<rect x="574" y="176" width="70" height="20" rx="10" fill="#eceeeb"/><text x="609" y="190" fill="#1c2427">ERP o CRM</text>
+<rect x="650" y="176" width="70" height="20" rx="10" fill="#eceeeb"/><text x="685" y="190" fill="#1c2427">WhatsApp</text>
 </g>
-<ellipse cx="576" cy="134" rx="62" ry="40" fill="#e1efed" stroke="#0f6e6a" stroke-width="1.6"/>
-<text x="576" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#0f6e6a">La base</text>
-<text x="576" y="146" text-anchor="middle" font-size="11" fill="#0b4f4c">memoria · reglas · skills</text>
-<g font-size="12" text-anchor="middle">
-<rect x="414" y="52" width="104" height="28" rx="14" fill="#eceeeb"/><text x="466" y="70" fill="#1c2427">mail</text>
-<rect x="634" y="52" width="104" height="28" rx="14" fill="#eceeeb"/><text x="686" y="70" fill="#1c2427">planillas</text>
-<rect x="414" y="186" width="104" height="28" rx="14" fill="#eceeeb"/><text x="466" y="204" fill="#1c2427">ERP o CRM</text>
-<rect x="634" y="186" width="104" height="28" rx="14" fill="#eceeeb"/><text x="686" y="204" fill="#1c2427">WhatsApp</text>
-</g>
-<text x="576" y="226" text-anchor="middle" font-size="11.5" fill="#56626a">los brazos: conectores y MCP</text>
-<rect x="414" y="240" width="324" height="38" rx="8" fill="#fbf1dc" stroke="#e5c98c"/>
-<text x="576" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b4600">el registro</text>
-<text x="576" y="272" text-anchor="middle" font-size="11" fill="#6b4600">qué leyó y qué hizo cada brazo, y quién lo pidió</text>
+<rect x="418" y="214" width="316" height="64" rx="10" fill="#fbf1dc" stroke="#e5c98c"/>
+<text x="434" y="236" font-size="13" font-weight="700" fill="#6b4600">Registro</text>
+<text x="434" y="254" font-size="11.5" fill="#6b4600">qué se corrió, qué se leyó, qué salió</text>
+<text x="434" y="270" font-size="11.5" fill="#6b4600">y quién lo pidió. Deja ver qué pasó.</text>
 </svg>
 <p>La carpeta es la memoria, pero no trabaja sola. Tiene tres partes: <b>la memoria</b> (reglas, estado, decisiones y skills), <b>las manos</b> (los conectores y MCP con que Claude lee el mail, abre una planilla o consulta el sistema de gestión) y <b>el registro</b> (qué se corrió, qué se leyó y qué salió). La memoria dice qué hacer; las manos lo hacen en las herramientas de siempre; el registro deja ver qué pasó.</p>
 <p>Un chat arranca bien porque tiene todo el contexto adelante. Con los meses se llena de información repetida, el modelo empieza a resumir lo viejo y se pierden justo las reglas raras. Una carpeta con archivos ordenados no se compacta: cada conversación nueva lee el mapa y el área que toca, y arranca sabiendo.</p>
