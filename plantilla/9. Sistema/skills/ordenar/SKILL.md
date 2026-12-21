@@ -5,6 +5,7 @@ description: >
   archivos de trabajo que se colaron en la base y cosas sin lugar, y arma un plan. Nunca borra y
   no mueve nada sin OK. Usalo cuando alguien diga "ordená esta carpeta", "limpiá X", "hay un lío
   en la carpeta de facturas", "qué sobra acá", o cuando la auditoria-semanal marque desorden.
+version: 1.0
 estado: prueba
 prueba: 0/4
 ---
@@ -20,7 +21,7 @@ los movimientos. La parte mecánica la hace Claude; lo dudoso lo decide una pers
   y `9. Sistema/arquitectura.md` para saber qué va en la base y qué afuera.
 - **Escribe:** después del OK, mueve archivos **dentro de esa misma carpeta** a `_revisar/` y `_borrar/`,
   y anota en el `log-decisiones.md` del área qué se movió. Si un archivo de trabajo estaba en la base,
-  propone su lugar afuera y su fila en `2. Recursos/enlaces.md`.
+  propone su lugar afuera y su fila en el `enlaces.md` del área.
 
 ## Reglas duras
 1. **Nunca borra.** Lo que parece basura va a `_borrar/` y lo borra una persona.
@@ -54,7 +55,7 @@ Carpeta: Facturas proveedores 2026 · 214 archivos
 ```
 
 ## Cuándo NO usar
-- Para reorganizar todo el Drive de la empresa de una: se va de a una carpeta.
+- Para reorganizar todo el Drive de la organización de una: se va de a una carpeta.
 - Para borrar: eso lo hace una persona desde `_borrar/`.
 
 ## Señales de que salió bien

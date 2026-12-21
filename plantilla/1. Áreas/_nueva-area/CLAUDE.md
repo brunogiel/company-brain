@@ -9,12 +9,23 @@
 ## Quién hace qué
 - `<nombre>` · `<rol>` · `<qué decide, qué pide a Claude>`
 
-## Con qué trabaja (todo vive afuera; los links están en `2. Recursos/enlaces.md`)
+## Con qué trabaja (todo vive afuera; los links están en `enlaces.md` de esta área)
 - `<planilla o sistema>` · `<para qué>`
 
 ## Reglas del área
 - `<lo que se hace distinto a como dice el sistema, y por qué>`
 - `<qué no se toca nunca>`
+
+## Objetivos del área (opcional: el coach la propone cuando el área ya anda)
+- `<un objetivo que se pueda comprobar, por ejemplo: ninguna factura queda sin cargar más de 3 días>`
+
+## Quién tiene acceso (opcional: el coach la propone cuando el área ya anda)
+Es un reflejo del permiso del Drive, para saber quién trabaja en el área sin abrir la configuración.
+El permiso real lo pone el Drive, no esta tabla.
+
+| Persona | Puede |
+|---|---|
+| `<nombre>` | `<editar o leer>` |
 
 ## Skills del área
 | Si alguien dice… | Skill | Estado |
@@ -27,4 +38,6 @@ Un archivo por rutina en `rutinas/`. La vista de todas las rutinas de la base la
 ## Entradas
 - Estado de hoy: `STATUS.md`
 - Decisiones con su porqué: `log-decisiones.md`
-- Cómo se hace cada cosa: `conocimiento/`
+- Cómo se hace cada cosa: `conocimiento/` (cada nota lleva `fuente:` y `validado:`)
+- Dónde está cada archivo de trabajo: `enlaces.md`
+- Minutas de reuniones (opcional): `reuniones/`

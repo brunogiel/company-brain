@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="A la izquierda, un chat largo por tarea, que se llena. A la derecha, la base en tres partes: la memoria (la carpeta con reglas, estado y skills), las manos (los conectores hacia el mail, las planillas, el sistema de gestión y WhatsApp) y el registro de qué se corrió, qué se leyó y qué salió."><rect width="100%" height="100%" fill="#f5f6f3"/><style>text{font-family:"Helvetica Neue",Arial,sans-serif}</style>
+<rect x="8" y="8" width="352" height="284" rx="12" fill="#fff" stroke="#d5dad6"/>
+<text x="26" y="36" font-size="15" font-weight="700" fill="#1c2427">Hoy: un chat por tarea</text>
+<rect x="30" y="56" width="150" height="214" rx="10" fill="#eceeeb"/>
+<rect x="42" y="70" width="96" height="14" rx="7" fill="#c9cfcb"/><rect x="72" y="94" width="96" height="14" rx="7" fill="#b7bfba"/>
+<rect x="42" y="118" width="110" height="14" rx="7" fill="#c9cfcb"/><rect x="62" y="142" width="106" height="14" rx="7" fill="#b7bfba"/>
+<rect x="42" y="166" width="90" height="14" rx="7" fill="#c9cfcb"/><rect x="72" y="190" width="96" height="14" rx="7" fill="#b7bfba"/>
+<rect x="42" y="214" width="116" height="14" rx="7" fill="#c9cfcb"/><rect x="62" y="238" width="90" height="14" rx="7" fill="#b7bfba"/>
+<text x="198" y="110" font-size="13" fill="#1c2427">Meses de mensajes.</text>
+<text x="198" y="142" font-size="13" fill="#56626a">Se llena, compacta</text>
+<text x="198" y="160" font-size="13" fill="#56626a">y olvida reglas.</text>
+<text x="198" y="192" font-size="13" fill="#56626a">No toca nada afuera.</text>
+<text x="198" y="224" font-size="13" fill="#56626a">No deja rastro.</text>
+<rect x="400" y="8" width="352" height="284" rx="12" fill="#fff" stroke="#d5dad6"/>
+<text x="418" y="36" font-size="15" font-weight="700" fill="#0f6e6a">Con la base: tres partes</text>
+<rect x="418" y="50" width="316" height="68" rx="10" fill="#e1efed" stroke="#9fcac4"/>
+<text x="434" y="72" font-size="13" font-weight="700" fill="#0b4f4c">Memoria · la carpeta</text>
+<text x="434" y="92" font-size="11.5" fill="#0b4f4c">reglas, estado, decisiones y skills.</text>
+<text x="434" y="108" font-size="11.5" fill="#0b4f4c">Dice qué hacer y cómo.</text>
+<rect x="418" y="128" width="316" height="76" rx="10" fill="#fff" stroke="#0f6e6a" stroke-width="1.4"/>
+<text x="434" y="150" font-size="13" font-weight="700" fill="#1c2427">Manos · los conectores</text>
+<text x="434" y="168" font-size="11.5" fill="#56626a">Lo hacen en las herramientas de siempre.</text>
+<g font-size="11" text-anchor="middle">
+<rect x="434" y="176" width="58" height="20" rx="10" fill="#eceeeb"/><text x="463" y="190" fill="#1c2427">mail</text>
+<rect x="498" y="176" width="70" height="20" rx="10" fill="#eceeeb"/><text x="533" y="190" fill="#1c2427">planillas</text>
+<rect x="574" y="176" width="70" height="20" rx="10" fill="#eceeeb"/><text x="609" y="190" fill="#1c2427">ERP o CRM</text>
+<rect x="650" y="176" width="70" height="20" rx="10" fill="#eceeeb"/><text x="685" y="190" fill="#1c2427">WhatsApp</text>
+</g>
+<rect x="418" y="214" width="316" height="64" rx="10" fill="#fbf1dc" stroke="#e5c98c"/>
+<text x="434" y="236" font-size="13" font-weight="700" fill="#6b4600">Registro</text>
+<text x="434" y="254" font-size="11.5" fill="#6b4600">qué se corrió, qué se leyó, qué salió</text>
+<text x="434" y="270" font-size="11.5" fill="#6b4600">y quién lo pidió. Deja ver qué pasó.</text>
+</svg>

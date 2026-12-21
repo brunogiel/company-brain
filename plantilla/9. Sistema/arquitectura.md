@@ -2,21 +2,22 @@
 
 > La guía que decide dónde vive cada cosa. La leen Claude y el coach cuando aparece un archivo
 > nuevo o un caso dudoso. La regla corta: **la base guarda cómo se trabaja; el resultado del
-> trabajo vive donde la empresa ya lo guarda.**
+> trabajo vive donde la organización ya lo guarda.**
 
 ## Los dos lugares
 
 ```
-Drive de la empresa
-├── <Empresa> Brain/        ← EL MOTOR (esta carpeta)
+Drive de la organización
+├── <Organización> Brain/   ← CÓMO SE TRABAJA (esta carpeta)
 │   reglas, estado, decisiones, skills, rutinas, punteros
 │
-└── <Empresa>/              ← DONDE SE TRABAJA (como está hoy, no se reordena)
+└── <Organización>/         ← DONDE SE TRABAJA (como está hoy, no se reordena)
     planillas, facturas, presupuestos, PDFs, lo que generan las skills
 ```
 
 Entre los dos hay una **muralla**: ningún archivo de trabajo entra a la base. La base sabe dónde
-está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué sirve, link).
+está cada uno porque lo anota en el `enlaces.md` de cada área (nombre, para qué sirve, link). Lo que usan
+todas las áreas va en `2. Recursos/enlaces.md`.
 
 ## Por qué separarlos
 
@@ -35,13 +36,14 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 | Qué está pendiente hoy | ✅ `STATUS.md` del área | Es estado |
 | Una decisión con su porqué | ✅ `log-decisiones.md` del área | Es historia |
 | Reglas de una tarea, casos raros, cómo se hace en un sistema | ✅ `conocimiento/` del área | Es saber |
-| Una skill y su script | ✅ `skills/<skill>/` | Es motor |
-| Qué corre solo y cuándo | ✅ un archivo por rutina en `rutinas/` del área o de `9. Sistema/` | Es motor |
-| Dónde está cada planilla o carpeta de trabajo | ✅ `2. Recursos/enlaces.md` | Es puntero |
+| Una skill y su script | ✅ `skills/<skill>/` | Es cómo se trabaja |
+| Qué corre solo y cuándo | ✅ un archivo por rutina en `rutinas/` del área o de `9. Sistema/` | Es cómo se trabaja |
+| Dónde está cada planilla o carpeta de trabajo | ✅ `enlaces.md` del área (lo común, en `2. Recursos/enlaces.md`) | Es puntero |
+| La minuta de una reunión del área | ✅ `reuniones/` del área (la grabación y la transcripción, afuera con link) | Es fuente |
 | Quién corrió qué skill, cuándo y cómo salió | ✅ `9. Sistema/corridas/` (una línea por corrida) | Es trazabilidad |
 | Qué salió mal y cuántas veces | ✅ `9. Sistema/correcciones/` (un archivo por skill o área) | Es aprendizaje |
-| Planilla, factura, presupuesto, PDF, export | 🚫 Drive de la empresa | Es resultado |
-| Una planilla nueva que crea una skill | 🚫 Drive de la empresa (+ su link en `enlaces.md`) | Es resultado |
+| Planilla, factura, presupuesto, PDF, export | 🚫 Drive de la organización | Es resultado |
+| Una planilla nueva que crea una skill | 🚫 Drive de la organización (+ su link en el `enlaces.md` del área) | Es resultado |
 | Un chat viejo exportado | ✅ `3. Archivo/` | Es historia de cómo se trabajaba |
 | Datos personales, claves, tokens | 🚫 nunca, ni adentro ni en un `.md` | Seguridad |
 
@@ -55,7 +57,8 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 
 ## Cuando la base es grande
 - **Permisos por área en el Drive:** cada carpeta de `1. Áreas/` se comparte con quienes trabajan esa área.
-  Los demás no la ven o solo la leen. `9. Sistema/` y `2. Recursos/` los edita solo el dueño.
+  Los demás no la ven o solo la leen. `9. Sistema/` y `2. Recursos/` los edita solo el dueño. El diseño
+  completo, según el plan del Drive, está en `9. Sistema/permisos.md`.
 - **Un responsable por área** aprueba lo de su área; el dueño queda para lo común.
 - **Logs por año:** cuando un `log-decisiones.md` pasa las 300 líneas, lo viejo se mueve a
   `log-decisiones-<año>.md` en la misma área y el log nuevo arranca con un puntero.
@@ -64,6 +67,6 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 
 ## Cómo se mantiene ordenado
 
-- `auditoria-semanal` busca archivos de trabajo que se colaron adentro y links rotos en `enlaces.md`.
+- `auditoria-semanal` busca archivos de trabajo que se colaron adentro y links rotos en los `enlaces.md`.
 - `cierre` escribe lo aprendido en su lugar y deja el `STATUS.md` y el mapa al día.
 - Nadie mueve ni renombra carpetas de trabajo desde la base. Si una se mueve, se actualiza el link.

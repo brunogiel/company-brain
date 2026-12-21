@@ -5,6 +5,7 @@ description: >
   con cada área, sus skills, rutinas y cuándo cambió cada cosa. Usalo cuando alguien diga "mapa",
   "mostrame la base", "qué skills hay", "qué tenemos armado", "actualizá el mapa". Lo corre también
   `cierre`.
+version: 1.0
 estado: prueba
 prueba: 0/4
 ---
@@ -17,8 +18,21 @@ cambió y qué está a prueba. `mapa.md` es la fuente de verdad (lo lee Claude);
 para mirar.
 
 ## Qué lee y escribe
-- **Lee:** nombres, fechas y el encabezado de cada `SKILL.md`. Nunca abre archivos de trabajo.
-- **Escribe:** `9. Sistema/mapa.md` y `9. Sistema/mapa.html`. Nada más.
+- **Lee:** nombres, fechas y el encabezado de cada `SKILL.md` (con su `version:`); los `enlaces.md` de cada
+  área y `2. Recursos/enlaces.md`; el encabezado (`fuente`, `validado`, `revisar cada`) de las notas de
+  `conocimiento/`. Nunca abre archivos de trabajo.
+- **Escribe:** `9. Sistema/mapa.md` y `9. Sistema/mapa.html`. Con `--personas`, también
+  `9. Sistema/solo-dueño/personas.md` y `personas.html`. Nada más.
+
+## Qué muestra
+- **Skills:** una tabla por área con la versión de cada skill (`—` si no la tiene), estado, último cambio y última corrida.
+- **Mapa de enlaces:** por área, los enlaces agrupados por subtítulo, con quién los mantiene. Marca en ámbar las
+  filas sin link o con un `<...>` sin completar.
+- **Notas vencidas:** las notas con `validado` y `revisar cada` que pasaron su plazo, en amarillo, y cuántas
+  notas no tienen `fuente:`.
+- **Personas y permisos:** solo con `--personas`, y solo para el dueño. Junta la tabla de personas de
+  `working-preferences.md`, las tablas «Quién tiene acceso» de cada área y las rutinas que tiene a cargo cada
+  persona. El mapa común no incluye personas.
 
 ## Regla dura
 **El mapa no se edita a mano.** Si algo está mal en el mapa, se arregla la fuente (el `SKILL.md`, la
@@ -27,7 +41,8 @@ carpeta) y se vuelve a correr.
 ## Flujo
 1. **[DET]** Correr el script desde la base:
    `python3 "9. Sistema/skills/mapa/mapa.py"`
-   Escribe los dos archivos e imprime un resumen (áreas, skills, archivos de trabajo colados, Inbox).
+   Escribe los dos archivos e imprime un resumen (áreas, skills, archivos de trabajo colados, Inbox, notas
+   vencidas y sin fuente). Si el dueño pidió la vista de personas: agregar `--personas`.
 2. **[LAT]** Si pidieron verlo, mostrar la página: abrir `9. Sistema/mapa.html` o, en Claude, publicarla
    como artefacto para compartir el link con el dueño. Si ya existe ese artefacto, se actualiza el mismo.
 3. **[LAT]** Si el resumen marca archivos de trabajo adentro de la base, decirlo y proponer moverlos
@@ -35,7 +50,7 @@ carpeta) y se vuelve a correr.
 
 ## Cómo se ve un buen resultado
 ```
-mapa: 2 áreas · 10 skills · 0 archivos de trabajo adentro · 3 en el Inbox
+mapa: 2 áreas · 10 skills · 0 archivos de trabajo adentro · 3 en el Inbox · 1 notas vencidas · 0 sin fuente
 escrito: .../9. Sistema/mapa.md y mapa.html
 ```
 

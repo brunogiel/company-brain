@@ -20,6 +20,7 @@ Sin datos personales: se describe la falla, no el caso.
 import argparse
 import datetime as dt
 import re
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -33,7 +34,11 @@ def limpiar(t):
 
 
 def archivo(dueno):
-    return AQUI / f"{re.sub(r'[^a-z0-9-]+', '-', dueno.lower()).strip('-')}.md"
+    t = unicodedata.normalize("NFKD", dueno).encode("ascii", "ignore").decode().lower()
+    nombre = re.sub(r"[^a-z0-9]+", "-", t).strip("-") or "sin-nombre"
+    if nombre in ("leeme", "registrar"):
+        sys.exit(f"«{dueno}» no puede ser dueño: ese nombre es de un archivo del sistema.")
+    return AQUI / f"{nombre}.md"
 
 
 def leer(dueno):
@@ -83,6 +88,8 @@ def main():
         if not objetivo or not x.estado:
             sys.exit("No encontré esa fila abierta o falta --estado.")
         c = celdas(objetivo)
+        if not c[6].startswith("abierta"):
+            sys.exit(f"La fila #{x.cerrar} ya está cerrada ({c[6]}). No se pisa.")
         c[6] = f"{x.estado} {HOY}" + (f" ({limpiar(x.motivo)})" if x.motivo else "")
         p.write_text(texto.replace(objetivo, "| " + " | ".join(c) + " |"), encoding="utf-8")
         print(f"cerrada {x.dueno} #{x.cerrar}: {x.estado}")

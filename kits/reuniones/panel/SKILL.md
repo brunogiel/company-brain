@@ -5,6 +5,7 @@ description: >
   una propuesta, un documento, un aviso). Muestra dónde coinciden y dónde se contradicen, propone
   qué cambiar y devuelve la decisión a la persona. Usalo cuando alguien diga "paneá esto", "pasalo
   por el panel", "miralo desde varios ángulos", "qué le falta a este mail", "ojos frescos sobre esto".
+version: 1.0
 estado: prueba
 prueba: 0/3
 ---

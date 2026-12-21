@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-label="Dos carpetas: la base, con las reglas de trabajo, y la carpeta de trabajo de la organización. Entre las dos, una muralla. La base apunta a la carpeta de trabajo"><rect width="100%" height="100%" fill="#f5f6f3"/><style>text{font-family:"Helvetica Neue",Arial,sans-serif}</style>
+<text x="380" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#56626a">la muralla: ningún archivo de trabajo entra a la base</text>
+<path d="M20 36h90l12 12h218v226H20z" fill="#e1efed" stroke="#0f6e6a" stroke-width="1.5"/>
+<text x="40" y="78" font-size="16" font-weight="700" fill="#0f6e6a">La base · cómo se trabaja</text>
+<g font-size="13" fill="#0b4f4c"><text x="40" y="108">CLAUDE.md · reglas y mapa</text><text x="40" y="132">STATUS y log de decisiones</text><text x="40" y="156">skills de cada área</text><text x="40" y="180">rutinas: qué corre solo</text><text x="40" y="204">enlaces.md: dónde está cada cosa</text></g>
+<rect x="366" y="36" width="28" height="238" fill="#eceeeb" stroke="#b7bfba"/>
+<g stroke="#b7bfba"><path d="M366 66h28M366 96h28M366 126h28M366 156h28M366 186h28M366 216h28M366 246h28"/><path d="M380 36v30M373 66v30M387 96v30M380 126v30M373 156v30M387 186v30M380 216v30"/></g>
+<path d="M420 36h90l12 12h218v226H420z" fill="#fff" stroke="#56626a" stroke-width="1.3"/>
+<text x="440" y="78" font-size="16" font-weight="700" fill="#1c2427">La organización · el trabajo</text>
+<g font-size="13" fill="#56626a"><text x="440" y="108">planillas y tableros</text><text x="440" y="132">documentos y contratos</text><text x="440" y="156">informes y presentaciones</text><text x="440" y="180">lo que generan las skills</text><text x="440" y="204">ordenado como hoy</text></g>
+<path d="M300 200C340 200 340 146 436 146" stroke="#0f6e6a" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+<path d="M430 141l8 5-8 5" stroke="#0f6e6a" stroke-width="1.6" fill="none"/>
+</svg>

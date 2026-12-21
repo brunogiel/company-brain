@@ -3,7 +3,7 @@
 Esta carpeta hace andar la base: cómo trabaja Claude con el equipo, qué va adentro y qué afuera,
 qué corre solo y las skills que mantienen todo ordenado.
 
-**No la edites a mano.** Si algo de acá tiene que cambiar, pedíselo a Claude («cambiá cómo
+**No la edites a mano.** La edita solo el dueño, salvo `corridas/` y `correcciones/`, donde cada persona anota lo suyo. Si algo de acá tiene que cambiar, pedíselo a Claude («cambiá cómo
 confirmás antes de mandar un mail»). Claude lo cambia, si quien lo pide tiene permiso, y lo anota.
 
 | Archivo | Qué es |
@@ -17,6 +17,8 @@ confirmás antes de mandar un mail»). Claude lo cambia, si quien lo pide tiene 
 | `uso.md` | Si la base se usa: una fila por semana |
 | `corridas/` | El registro de corridas: quién corrió qué, cuándo y cómo salió |
 | `correcciones/` | Lo que salió mal, por skill o área, y cuántas veces pasó |
+| `permisos.md` | Quién ve y quién cambia qué, según el plan del Drive |
+| `solo-dueño/` | La vista de personas y permisos. Acceso limitado: solo la abre el dueño |
 
 ## Copia de seguridad
 - La base es una carpeta del Drive: el Drive guarda el historial de versiones de cada archivo.

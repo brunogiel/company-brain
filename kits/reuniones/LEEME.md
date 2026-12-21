@@ -1,8 +1,9 @@
 # Kit reuniones
 
 Para el equipo que graba o anota reuniones y quiere que lo acordado no se pierda: pasar el audio a
-texto, sacar las tareas y decisiones, y revisar una pieza antes de mandarla. Los archivos de trabajo
-(transcripciones, minutas) quedan **afuera** de la base; adentro solo va lo que se decidió y el estado.
+texto, sacar las tareas y decisiones, y revisar una pieza antes de mandarla. Las transcripciones y
+grabaciones quedan **afuera** de la base, con su link. Adentro va la minuta (texto corto) en
+`1. Áreas/<área>/reuniones/AAAA-MM-DD-tema.md`, lo decidido en el log del área y el estado.
 
 ## Las skills
 
@@ -19,7 +20,7 @@ Orden típico: `transcribir`, después `minutas`; `panel` aparte, antes de manda
    (o a `1. Áreas/<área>/skills/` si solo las usa un área).
 2. Sumá una fila por skill en la tabla **Skills** del `CLAUDE.md` raíz. Sin fila, no se disparan.
 3. Ese `CLAUDE.md` y `2. Recursos/` los cambia solo el dueño: pedile el OK, o dejá la propuesta en `0. Inbox/`.
-4. Anotá en `2. Recursos/enlaces.md` la carpeta de trabajo donde van las transcripciones y minutas.
+4. Anotá en el `enlaces.md` del área la carpeta de trabajo donde van las transcripciones, y creá `reuniones/` en el área si va a guardar minutas.
 5. Cada skill nace con `estado: prueba`. Pasa a aprobada cuando llega a `N/N` usos sin sorpresas.
 
 `transcribir` instala `ffmpeg` y Whisper en la compu de quien lo usa: cada persona lo hace una vez.
