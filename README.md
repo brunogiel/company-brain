@@ -33,7 +33,8 @@ No hace falta saber programar para usarla. Para instalarla, ayuda alguien que se
     ├── working-preferences.md   cómo quiere trabajar el equipo
     ├── arquitectura.md          qué va adentro y qué afuera
     ├── rutinas.md               todo lo que corre solo
-    └── skills/                  coach · mapa · crear-skill · cierre-del-dia · auditoria-semanal
+    └── skills/                  coach · mapa · crear-skill · cierre-del-dia ·
+                                 auditoria-semanal · ordenar · verificar
 ```
 
 La idea central: **adentro, cómo se trabaja; afuera, el trabajo.** La explicación completa está en
@@ -70,6 +71,8 @@ mucha gente usando la misma configuración.
 | `crear-skill` | Convierte una tarea que se repite en una skill, con el equipo. |
 | `cierre-del-dia` | Guarda lo que se decidió y aprendió en su lugar. |
 | `auditoria-semanal` | Busca desorden y propone arreglos chicos, sin tocar nada. |
+| `ordenar` | Propone ordenar una carpeta: duplicados, archivos fuera de lugar. Nunca borra. |
+| `verificar` | Revisa un entregable antes de mandarlo: cada dato contra su fuente. |
 | `whatsapp` | Conecta un WhatsApp por QR para leer y mandar a mano, siempre con OK. |
 
 Toda skill nace **a prueba** y se aprueba después de usarse de verdad.

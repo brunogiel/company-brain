@@ -54,7 +54,7 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 
 ## Cuándo NO usar
 - Para crear cosas nuevas: eso es `coach` o `crear-skill`.
-- Como excusa para reordenar todo de una vez.
+- Como excusa para reordenar todo de una vez. Para limpiar una carpeta puntual: `ordenar`.
 
 ## Señales de que salió bien
 - [ ] El reporte tiene la sección «✅ Sano».
