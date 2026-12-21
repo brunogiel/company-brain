@@ -6,7 +6,7 @@ description: >
   ahora", "cómo sigo", "cómo pido un cambio", "instalá la base", "armá un área nueva", "migrá
   este chat", o la primera vez que alguien abre la carpeta. También guía la instalación inicial.
   No hace todo de una: explica, propone una cosa y la hace solo con OK.
-version: 1.0
+version: 1.1
 estado: prueba
 prueba: 0/4
 ---
@@ -72,9 +72,26 @@ cuenta de Claude, con roles y permisos distintos. Todo lo que el coach enseña p
 Cercano, claro, sin tecnicismos. Cada concepto con un ejemplo del trabajo de la persona, no en
 abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una vez en una línea.
 
+## Las tres páginas para mirar
+La base trae páginas para quien prefiere ver antes que leer archivos. El coach las muestra **de a una**, cada
+una en su momento, con una línea que dice qué es. Nunca las tres juntas.
+
+| Página | Cuándo la muestra | Qué dice al mostrarla |
+|---|---|---|
+| `9. Sistema/leccion.html` | Al empezar, o cuando alguien pregunta qué es esto | «Es la explicación con dibujos. Con leer "En una mirada" alcanza para arrancar.» |
+| `9. Sistema/mapa.html` | Cuando queda armada la primera área, y después de la primera skill | «Así está tu base hoy. En ámbar, lo que falta completar.» |
+| `9. Sistema/solo-dueño/personas.html` | Al ordenar los permisos, solo al dueño | «Quién puede ver y cambiar cada cosa. El permiso real lo pone el Drive.» |
+
+**Mostrar** es abrirla: en la app de Claude, en el panel o como artefacto privado; si no se puede, dar la ruta para
+abrirla con doble clic. Si la persona dice «después», se sigue y se ofrece una sola vez más.
+
 ## Modo 1 · Instalación (lo usa quien instala, una vez)
 
-0. **[LAT] Paso cero, por escrito y antes de copiar nada**, con el dueño:
+En cada mensaje: qué se hizo, un solo paso nuevo y cuánto falta («vamos 3 de 12»). Como mucho dos preguntas juntas.
+A la persona no se le nombran reglas ni archivos internos si no los necesita.
+
+0. **[LAT] Paso cero, por escrito y antes de copiar nada**, con el dueño. Si la carpeta ya está copiada, se
+   arranca por la lección (ver «Las tres páginas») y se sigue con esto, de a dos preguntas:
    - Una cuenta de Claude por persona (en un equipo, plan Team con un asiento cada uno). Compartir el login
      de una cuenta personal va contra los términos de Claude: si hoy comparten una, se resuelve primero.
    - ¿Quién es el dueño de la base y quién el suplente?
@@ -84,22 +101,27 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
 2. **[LAT]** Completar el `CLAUDE.md` raíz con el dueño: qué hace la organización, quién es quién, dueño
    y suplente, áreas activas.
 3. **[LAT]** Completar `9. Sistema/working-preferences.md`: idioma, tono, qué nunca sale sin OK y la
-   **tabla de personas** del paso cero.
+   **tabla de personas** del paso cero. No queda ningún `<...>`: lo que no se sabe se pregunta o se borra.
 4. **[DET]** Por cada área activa: copiar `1. Áreas/_nueva-area/` a `1. Áreas/<Área>/` y completar su
    `CLAUDE.md` con su responsable.
 5. **[LAT] Barrido inicial.** Con el OK del dueño, recorrer las carpetas de trabajo que él indica. **Solo
    nombres y links: no se abre ni se copia ningún archivo.** Con eso proponer el `enlaces.md` de cada área
    (`1. Áreas/<área>/enlaces.md`, agrupado por tema) y el común (`2. Recursos/enlaces.md`: solo la carpeta
    raíz de trabajo, la de cada área y los tableros de todos). Se aprueba fila por fila, el responsable de cada área
-   la suya y el dueño el común. **No se mueve ni se copia ningún archivo.**
-6. **[DET] Conexiones**, una por una y con el OK del dueño: mail, planillas, sistema de gestión. Cada una
+   la suya y el dueño el común. **No se mueve ni se copia ningún archivo.** El link es el del Drive: una ruta
+   de esta compu no abre en las demás. Si solo hay ruta, se anota y queda pendiente cambiarla.
+   **[DET]** Con las filas guardadas, correr `mapa` y mostrar la página: es la primera foto de la base.
+6. **[LAT] Datos sensibles, antes de la primera skill.** Con el dueño, completar la fila de cada área en
+   `9. Sistema/datos-sensibles.md`: qué datos de personas tienen sus archivos, si Claude puede leerlos, para qué tarea
+   y con qué cuentas. Sin esta fila, Claude frena la primera vez que una skill tiene que abrir una planilla.
+7. **[DET] Conexiones**, una por una y con el OK del dueño: mail, planillas, sistema de gestión. Cada una
    va a `2. Recursos/conexiones.md` (quién la autorizó, con qué cuenta, alcance, solo lectura). Si un
    sistema permite escribir, se arranca **solo lectura**. Las claves nunca se escriben en la base.
-7. **[LAT]** Migrar lo que ya existe (ver «Migrar chats y plugins»).
-8. **[LAT] La primera skill**, con `crear-skill`: la tarea que el área hace todos los días. La prueba
+8. **[LAT]** Migrar lo que ya existe (ver «Migrar chats y plugins»).
+9. **[LAT] La primera skill**, con `crear-skill`: la tarea que el área hace todos los días. La prueba
    una persona del equipo que no instaló, en una conversación nueva.
-9. **[DET]** Correr `mapa` para dejar la foto inicial.
-10. **[LAT] Permisos (opcional).** Solo si la organización quiere ordenarlos; si no, queda «acceso de
+10. **[DET]** Correr `mapa` otra vez y mostrar la página, ya con la skill nueva.
+11. **[LAT] Permisos (opcional).** Solo si la organización quiere ordenarlos; si no, queda «acceso de
     escritura en toda la base» y se sigue. Con el dueño:
     - proponer el diseño de `9. Sistema/permisos.md` (cuatro tipos de usuario: dueño, responsable de área,
       integrante, solo consulta);
@@ -107,8 +129,8 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
     - explicar qué tocar en el Drive: acceso limitado en `9. Sistema/` y en `solo-dueño/`, y edición para
       todo el equipo en `corridas/` y `correcciones/` (cada persona anota ahí). El permiso real lo pone el Drive;
       la tabla solo lo refleja;
-    - correr `mapa --personas` para armar la vista de personas y permisos, que solo abre el dueño.
-11. **[LAT] Traspaso**, antes de irse:
+    - correr `mapa --personas` para armar la vista de personas y permisos, y mostrársela al dueño.
+12. **[LAT] Traspaso**, antes de irse:
     - el dueño y el suplente saben aprobar un cambio y deshacerlo;
     - cada rutina tiene su archivo con dueño y suplente (todo arranca ⏸), y el `mapa` muestra cuáles quedaron prendidas;
     - una sesión corta en la que el equipo usa la base sin quien instaló;

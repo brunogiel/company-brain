@@ -5,7 +5,7 @@ description: >
   con cada área, sus skills, rutinas y cuándo cambió cada cosa. Usalo cuando alguien diga "mapa",
   "mostrame la base", "qué skills hay", "qué tenemos armado", "actualizá el mapa". Lo corre también
   `cierre`.
-version: 1.0
+version: 1.1
 estado: prueba
 prueba: 0/4
 ---
@@ -43,7 +43,7 @@ carpeta) y se vuelve a correr.
    `python3 "9. Sistema/skills/mapa/mapa.py"`
    Escribe los dos archivos e imprime un resumen (áreas, skills, archivos de trabajo colados, Inbox, notas
    vencidas y sin fuente). Si el dueño pidió la vista de personas: agregar `--personas`.
-2. **[LAT]** Si pidieron verlo, mostrar la página: abrir `9. Sistema/mapa.html` o, en Claude, publicarla
+2. **[LAT]** Si pidieron verlo, o si lo pide el coach en la instalación, mostrar la página: abrir `9. Sistema/mapa.html` o, en Claude, publicarla
    como artefacto para compartir el link con el dueño. Si ya existe ese artefacto, se actualiza el mismo.
 3. **[LAT]** Si el resumen marca archivos de trabajo adentro de la base, decirlo y proponer moverlos
    (no se mueven sin OK).

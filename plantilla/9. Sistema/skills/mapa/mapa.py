@@ -19,7 +19,8 @@ from pathlib import Path
 
 SISTEMA = "9. Sistema"
 ARCHIVOS_DE_TRABAJO = {".xlsx", ".xls", ".csv", ".pdf", ".docx", ".doc", ".png", ".jpg", ".jpeg",
-                      ".gsheet", ".gdoc", ".gslides", ".zip", ".pptx"}
+                      ".gsheet", ".gdoc", ".gslides", ".zip", ".pptx", ".heic", ".webp", ".tsv", ".ods", ".odt",
+                      ".sql", ".xml", ".rar", ".7z", ".eml", ".mp3", ".m4a", ".mp4", ".mov"}
 
 
 def encontrar_base(arg):
@@ -54,6 +55,7 @@ def frontmatter(skill_md):
         mm = re.search(r"^description:\s*(.+)$", bloque, re.M)
         if mm:
             datos["description"] = mm.group(1).strip()
+    datos["description"] = datos["description"].strip().strip("\"'")
     # La primera oración alcanza para el mapa.
     datos["description"] = re.split(r"(?<=\.)\s", datos["description"], maxsplit=1)[0]
     return datos
@@ -106,7 +108,7 @@ def rutinas_en(carpeta):
         skill = re.search(r"skills/([^/`]+)/", campo("Skill que corre") + "/")
         out.append({"nombre": titulo.group(1).strip() if titulo else f.stem, "estado": campo("Estado"),
                     "skill": skill.group(1) if skill else "",
-                    "dueno": campo("Dueño · compu"), "suplente": campo("Suplente"),
+                    "dueno": campo("Dueño · compu") if "Dueño · compu:" in texto else campo("Dueño"), "suplente": campo("Suplente"),
                     "ultima": campo("Última corrida"),
                     "ruta": str(f)})
     return out
@@ -163,7 +165,7 @@ def leer_enlaces(archivos):
                 if vacio and sin_completar:
                     estado = "sin completar"
                 grupos.setdefault(titulo or "General", []).append({
-                    "nombre": fila[0].replace("*(ejemplo)*", "(ejemplo)").strip("`* "),
+                    "nombre": fila[0].replace("*(ejemplo)*", "(ejemplo)").replace("`", "").strip("* "),
                     "link": link.strip("` "), "mantiene": (fila[iman].strip("` ") if iman is not None else ""),
                     "estado": estado})
     return [{"grupo": g, "filas": f} for g, f in grupos.items()]
@@ -231,6 +233,16 @@ def notas_en(carpeta, excluir=("LEEME.md",)):
     return sorted(f for f in carpeta.rglob("*.md") if f.name not in excluir)
 
 
+def contar_inbox(inbox):
+    """Un archivo por ítem, más las líneas de la lista de INBOX.md (sin la de ejemplo)."""
+    n = len([f for f in inbox.glob("*.md") if f.name != "INBOX.md"])
+    lista = inbox / "INBOX.md"
+    if lista.exists():
+        lineas = seccion_md(lista.read_text(encoding="utf-8", errors="replace"), "Lista").splitlines()
+        n += sum(l.startswith("- ") and "*(ejemplo)*" not in l for l in lineas)
+    return n
+
+
 def recorrer(base):
     areas = []
     hoy = dt.date.today()
@@ -267,7 +279,7 @@ def recorrer(base):
                if f.is_file() and f.suffix.lower() in ARCHIVOS_DE_TRABAJO
                and not str(f.relative_to(base)).startswith(("3.", ".git"))]
     inbox = next((c for c in base.iterdir() if c.is_dir() and c.name.startswith("0.")), None)
-    pendientes_inbox = len([f for f in inbox.glob("*.md") if f.name != "INBOX.md"]) if inbox else 0
+    pendientes_inbox = contar_inbox(inbox) if inbox else 0
     ultima, problemas = leer_corridas(base)
     for s in comunes + sistema + [s for a in areas for s in a["skills"]]:
         c = ultima.get(s["name"])
@@ -276,6 +288,8 @@ def recorrer(base):
         c = ultima.get(r["skill"])
         if c and c.get("disparo") == "rutina":
             r["ultima"] = f"{c['cuando'][:10]} · {c['resultado']}"
+        elif "registro de corridas" in r["ultima"]:
+            r["ultima"] = "sin corridas"
     return areas, comunes, sistema, colados, pendientes_inbox, rutinas_base, problemas, extra
 
 
@@ -418,7 +432,8 @@ def escribir_html(base, areas, comunes, sistema, colados, pendientes_inbox, ruti
         alerta_notas += f'<p class="am2">{len(sin_fuente)} nota(s) sin <code>fuente:</code>.</p>'
     alerta_corridas = (f'<p class="al">⚠ {len(problemas)} corrida(s) con problemas en los últimos 7 días.</p>'
                        if problemas else '')
-    alerta = alerta_notas + alerta_corridas + (f'<p class="al">⚠ {len(colados)} archivo(s) de trabajo adentro de la base. Van afuera, con link.</p>'
+    alerta = alerta_notas + alerta_corridas + (f'<p class="al">⚠ {len(colados)} archivo(s) de trabajo adentro de la base. Van afuera, con link.</p><ul class="col">'
+              + "".join(f"<li>{e(c)}</li>" for c in colados[:20]) + "</ul>"
               if colados else '<p class="ok">✓ Ningún archivo de trabajo adentro de la base.</p>')
     total = sum(len(a["skills"]) for a in areas) + len(comunes) + len(sistema)
     pagina = f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
@@ -433,9 +448,9 @@ h2{{font-size:20px;margin:0 0 6px}}section{{margin-top:30px}}.m{{color:#56626a;f
 .b.aprobado{{background:#e1efed;color:#0b4f4c}}.b.prueba{{background:#fbf1dc;color:#6b4600}}
 .am{{font-size:12px;border-radius:6px;padding:1px 7px;background:#fbf1dc;color:#6b4600}}.am2{{background:#fbf1dc;color:#6b4600;padding:10px 14px;border-radius:10px;margin:8px 0}}
 .am2 ul{{margin:6px 0 0;padding-left:18px}}.v{{font-size:12px;color:#56626a}}h3{{font-size:16px;margin:16px 0 6px}}
-.en{{margin:6px 0 0;padding-left:18px;font-size:14px}}.en small{{color:#56626a}}.fa{{background:#fbf1dc;border-radius:4px}}
-.al{{background:#fbe3e1;padding:10px 14px;border-radius:10px}}.ok{{color:#0f6e6a}}.vacio{{color:#56626a}}
-.r{{border-collapse:collapse;width:100%;background:#fff;font-size:14px}}.r td,.r th{{border:1px solid #d5dad6;padding:6px 8px;text-align:left}}
+.en{{margin:6px 0 0;padding-left:18px;font-size:14px;overflow-wrap:anywhere}}.en small{{color:#56626a}}.fa{{background:#fbf1dc;border-radius:4px}}
+.col{{font-size:14px;margin:6px 0 0;padding-left:22px;overflow-wrap:anywhere}}.al{{background:#fbe3e1;padding:10px 14px;border-radius:10px}}.ok{{color:#0f6e6a}}.vacio{{color:#56626a}}
+.r{{border-collapse:collapse;width:100%;background:#fff;font-size:14px}}.r td,.r th{{border:1px solid #d5dad6;padding:6px 8px;text-align:left}}@media (max-width:640px){{.r{{display:block;overflow-x:auto}}}}
 .k{{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px}}.k div{{font-size:14px;color:#56626a}}.k b{{display:block;font-size:28px;color:#0f6e6a}}
 </style></head><body><div class="w">
 <h1>Mapa de la base</h1><p class="m">Generado el {e(hoy)}. Cada tarjeta es una skill: qué hace y cuándo cambió.</p>
@@ -507,7 +522,7 @@ def escribir_personas(base, areas, rutinas_base, hoy):
 
     def htabla(cab, filas):
         return ('<table class="r"><tr>' + "".join(f"<th>{e(c)}</th>" for c in cab) + "</tr>"
-                + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in f) + "</tr>" for f in filas) + "</table>")
+                + "".join("<tr>" + "".join(f"<td>{e(c.replace(chr(96), ''))}</td>" for c in f) + "</tr>" for f in filas) + "</table>")
     cuerpo = "<h2>Personas</h2>" + (htabla(cab_p, filas_p) if filas_p else '<p class="vacio">Sin tabla de personas.</p>')
     cuerpo += "<h2>Quién tiene acceso, por área</h2>"
     cuerpo += "".join(f'<h3>{e(t["area"])}</h3>{htabla(t["cab"], t["filas"])}' for t in accesos) or \
@@ -521,7 +536,7 @@ body{{margin:0;background:#f5f6f3;color:#1c2427;font:16px/1.5 "Helvetica Neue",A
 .w{{max-width:1000px;margin:0 auto;padding:28px 18px 48px}}h1{{font-size:30px;margin:0 0 6px}}
 h2{{font-size:20px;margin:28px 0 6px}}h3{{font-size:16px;margin:16px 0 6px}}.m{{color:#56626a;font-size:14px}}
 .am2{{background:#fbf1dc;color:#6b4600;padding:10px 14px;border-radius:10px}}.vacio{{color:#56626a}}
-.r{{border-collapse:collapse;width:100%;background:#fff;font-size:14px}}.r td,.r th{{border:1px solid #d5dad6;padding:6px 8px;text-align:left}}
+.r{{border-collapse:collapse;width:100%;background:#fff;font-size:14px}}.r td,.r th{{border:1px solid #d5dad6;padding:6px 8px;text-align:left}}@media (max-width:640px){{.r{{display:block;overflow-x:auto}}}}
 </style></head><body><div class="w"><h1>Personas y permisos</h1>
 <p class="am2">Solo la ve el dueño. Va en una carpeta con acceso limitado. Generado el {e(hoy)}.</p>{cuerpo}</div></body></html>"""
     (carpeta / "personas.html").write_text(pagina, encoding="utf-8")
@@ -537,15 +552,20 @@ def main():
     base = encontrar_base(args.ruta)
     hoy = dt.date.today().isoformat()
     datos = recorrer(base)
-    escribir_md(base, *datos, hoy)
-    escribir_html(base, *datos, hoy)
+    try:
+        escribir_md(base, *datos, hoy)
+        escribir_html(base, *datos, hoy)
+        escrito = f"escrito: {base / SISTEMA / 'mapa.md'} y mapa.html"
+    except PermissionError:
+        escrito = ("mapa sin actualizar: en esta compu `9. Sistema/` es de solo lectura. Es lo esperado si no sos el "
+                   "dueño; lo actualiza el dueño con «mapa» o la rutina.")
     areas, comunes, sistema, colados, inbox, rutinas_base, _, extra = datos
     notas = todas_las_notas(areas, extra)
     print(f"mapa: {len(areas)} áreas · {sum(len(a['skills']) for a in areas) + len(comunes) + len(sistema)} skills · "
           f"{len(colados)} archivos de trabajo adentro · {inbox} en el Inbox · "
           f"{sum(n['vencida'] for n in notas)} notas vencidas · {sum(not n['fuente'] for n in notas)} sin fuente"
           + (f" · {sum(n['fecha_rara'] for n in notas)} con fecha que no se entiende (usar AAAA-MM-DD)" if any(n['fecha_rara'] for n in notas) else ""))
-    print(f"escrito: {base / SISTEMA / 'mapa.md'} y mapa.html")
+    print(escrito)
     if args.personas:
         c = escribir_personas(base, areas, rutinas_base, hoy)
         print(f"personas (solo para el dueño): {c / 'personas.md'} y personas.html")

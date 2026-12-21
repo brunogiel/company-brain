@@ -9,7 +9,7 @@ sabe dónde viven y apunta a ellos.
 ![Antes: un chat largo por tarea, que se llena y olvida. Después: la base en tres partes, memoria, manos y registro](docs/img/antes-y-despues.svg)
 
 **La lección completa**, con todos los diagramas: [`docs/leccion/es/index.html`](docs/leccion/es/index.html)
-(bajala y abrila en el navegador). Este README es el resumen.
+(bajala y abrila en el navegador; también viene adentro de la base, en `9. Sistema/leccion.html`). Este README es el resumen.
 
 ## En una mirada
 - **Qué hace:** el equipo trabaja con Claude desde una carpeta compartida con las reglas, el estado, las
@@ -67,6 +67,7 @@ de cada área. La guía completa: [`plantilla/9. Sistema/arquitectura.md`](plant
 ├── 3. Archivo/               chats viejos, plugins migrados
 └── 9. Sistema/               lo edita solo el dueño
     ├── working-preferences.md   cómo quiere trabajar el equipo
+    ├── leccion.html             la explicación con dibujos
     ├── arquitectura.md          qué va adentro y qué afuera
     ├── permisos.md              quién ve y quién cambia qué, según el plan del Drive
     ├── rutinas/                 una ficha por rutina de la base

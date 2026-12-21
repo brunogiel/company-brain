@@ -10,7 +10,7 @@
       "name": "company-brain",
       "source": "./",
       "description": "Company Brain: la base de conocimiento de una empresa para trabajar con Claude, con coach, mapa y rutinas.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "license": "MIT"
     }
   ]
