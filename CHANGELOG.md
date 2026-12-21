@@ -7,3 +7,4 @@ Primera versión.
 - `working-preferences.md`, `arquitectura.md` y `rutinas.md`.
 - Skills: `coach`, `mapa` (con `mapa.py`), `crear-skill`, `cierre-del-dia`, `auditoria-semanal`, `ordenar`, `verificar` y `whatsapp` (QR).
 - Manifiesto de plugin de Claude Code.
+- Lección en castellano con diagramas: `docs/leccion/es/index.html`.

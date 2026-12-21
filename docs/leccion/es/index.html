@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company Brain · la lección</title>
+<style>
+:root{--paper:#f5f6f3;--card:#fff;--ink:#1c2427;--soft:#56626a;--line:#d5dad6;--acc:#0f6e6a;--accf:#e1efed;--amb:#8a5a00;--ambf:#fbf1dc;--gray:#eceeeb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 "Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+.meta{color:var(--soft);font-size:14px}
+h1{font-size:34px;line-height:1.15;margin:8px 0 16px;max-width:22ch}
+h2{font-size:23px;line-height:1.3;margin-bottom:10px}
+h3{font-size:18px;margin:18px 0 4px}
+section{margin-top:46px}
+p,li{max-width:68ch}p+p{margin-top:10px}
+ul,ol{padding-left:22px}li+li{margin-top:6px}
+code{font:15px ui-monospace,Menlo,monospace;background:var(--gray);border-radius:4px;padding:0 4px}
+svg{width:100%;height:auto;display:block;margin-top:16px}
+svg text{font-family:"Helvetica Neue",Arial,sans-serif}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:16px}
+.dest{background:var(--accf);border-radius:12px;padding:18px 20px;margin-top:16px}
+.dest b{color:var(--acc)}
+pre{white-space:pre;overflow-x:auto;background:#1f2a2d;color:#eef3f1;border-radius:10px;padding:14px 16px;font:14px/1.5 ui-monospace,Menlo,monospace;margin-top:12px}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--gray)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+.destilado{border-left:5px solid var(--acc);background:var(--card);padding:16px 20px;margin-top:18px;border-radius:0 12px 12px 0}
+.destilado p:first-child{font-size:21px;font-weight:700;line-height:1.35}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:var(--soft);font-size:13px}
+@media (max-width:640px){h1{font-size:27px}body{font-size:16px}}
+@media print{@page{size:A4;margin:15mm}body{background:#fff}section,.box,.dest,svg,pre,table,.destilado{break-inside:avoid}}
+</style></head>
+<body><div class="wrap">
+
+<p class="meta">Lección · Company Brain · ~10 min</p>
+<h1>Una empresa que trabaja con Claude necesita un motor, no más chats</h1>
+<p>Muchas pymes ya usan Claude todos los días: para armar un aviso de pago, para preguntar cómo se carga algo en su sistema, para revisar una planilla. Cada tarea vive en un chat que alguien abrió hace meses. Funciona, hasta que deja de funcionar.</p>
+<p>La tensión es esta: <b>lo que Claude aprende en esos chats es de la empresa, pero vive atrapado en una conversación</b>. Si el chat se llena, se compacta y pierde detalles. Si la persona se va, se lleva el chat. Company Brain saca ese saber a una carpeta que cualquier conversación lee antes de empezar.</p>
+
+<section>
+<h2>Un chat largo olvida; una carpeta no</h2>
+<p>Un chat arranca bien porque tiene todo el contexto adelante. Con los meses se llena de información repetida, el modelo empieza a resumir lo viejo y se pierden justo las reglas raras: el proveedor que factura distinto, la cuenta que no se usa. Una carpeta con archivos ordenados no se compacta: cada conversación nueva la lee entera y arranca sabiendo.</p>
+<svg viewBox="0 0 760 250" role="img" aria-label="A la izquierda, un chat largo por tarea, que se llena. A la derecha, una carpeta que leen varias conversaciones cortas">
+<rect x="8" y="8" width="352" height="234" rx="12" fill="#fff" stroke="#d5dad6"/>
+<text x="26" y="36" font-size="15" font-weight="700" fill="#1c2427">Hoy: un chat por tarea</text>
+<rect x="30" y="52" width="150" height="176" rx="10" fill="#eceeeb"/>
+<rect x="42" y="64" width="96" height="14" rx="7" fill="#c9cfcb"/><rect x="72" y="86" width="96" height="14" rx="7" fill="#b7bfba"/>
+<rect x="42" y="108" width="110" height="14" rx="7" fill="#c9cfcb"/><rect x="62" y="130" width="106" height="14" rx="7" fill="#b7bfba"/>
+<rect x="42" y="152" width="90" height="14" rx="7" fill="#c9cfcb"/><rect x="72" y="174" width="96" height="14" rx="7" fill="#b7bfba"/>
+<rect x="42" y="196" width="116" height="14" rx="7" fill="#c9cfcb"/>
+<text x="198" y="100" font-size="13" fill="#1c2427">Meses de mensajes.</text>
+<text x="198" y="132" font-size="13" fill="#56626a">Se llena, compacta</text>
+<text x="198" y="150" font-size="13" fill="#56626a">y olvida reglas.</text>
+<text x="198" y="182" font-size="13" fill="#56626a">No sale de ahí.</text>
+<rect x="400" y="8" width="352" height="234" rx="12" fill="#fff" stroke="#d5dad6"/>
+<text x="418" y="36" font-size="15" font-weight="700" fill="#0f6e6a">Con la base</text>
+<path d="M424 70h44l10 10h80v100h-134z" fill="#e1efed" stroke="#0f6e6a" stroke-width="1.5"/>
+<text x="491" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#0f6e6a">Company Brain</text>
+<text x="491" y="142" text-anchor="middle" font-size="11" fill="#0b4f4c">reglas · estado</text>
+<text x="491" y="157" text-anchor="middle" font-size="11" fill="#0b4f4c">skills · historia</text>
+<rect x="622" y="54" width="112" height="34" rx="17" fill="#eceeeb"/><text x="678" y="76" text-anchor="middle" font-size="12" fill="#1c2427">aviso de pago</text>
+<rect x="622" y="108" width="112" height="34" rx="17" fill="#eceeeb"/><text x="678" y="130" text-anchor="middle" font-size="12" fill="#1c2427">vencimientos</text>
+<rect x="622" y="162" width="112" height="34" rx="17" fill="#eceeeb"/><text x="678" y="184" text-anchor="middle" font-size="12" fill="#1c2427">revisar carga</text>
+<path d="M620 71L560 104M620 125H560M620 179L560 152" stroke="#0f6e6a" stroke-width="1.5" fill="none"/>
+<text x="418" y="224" font-size="13" fill="#56626a">Conversaciones cortas que leen la carpeta.</text>
+</svg>
+</section>
+
+<section>
+<h2>La base guarda cómo se trabaja; el trabajo vive afuera</h2>
+<p>La decisión de fondo del diseño es qué <i>no</i> entra. Company Brain guarda el motor: reglas, estado, decisiones, skills y rutinas. Las planillas, facturas y presupuestos siguen en el Drive de la empresa, ordenados como siempre. La base solo sabe dónde están: lo anota en <code>2. Recursos/enlaces.md</code>.</p>
+<svg viewBox="0 0 760 290" role="img" aria-label="Dos carpetas: la base, con el motor, y la carpeta de trabajo de la empresa. Entre las dos, una muralla. La base apunta a la carpeta de trabajo">
+<text x="380" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#56626a">la muralla: ningún archivo de trabajo entra a la base</text>
+<path d="M20 36h90l12 12h218v226H20z" fill="#e1efed" stroke="#0f6e6a" stroke-width="1.5"/>
+<text x="40" y="78" font-size="16" font-weight="700" fill="#0f6e6a">La base · el motor</text>
+<g font-size="13" fill="#0b4f4c"><text x="40" y="108">CLAUDE.md · reglas y mapa</text><text x="40" y="132">STATUS y log de decisiones</text><text x="40" y="156">skills de cada área</text><text x="40" y="180">rutinas: qué corre solo</text><text x="40" y="204">enlaces.md: dónde está cada cosa</text></g>
+<rect x="366" y="36" width="28" height="238" fill="#eceeeb" stroke="#b7bfba"/>
+<g stroke="#b7bfba"><path d="M366 66h28M366 96h28M366 126h28M366 156h28M366 186h28M366 216h28M366 246h28"/><path d="M380 36v30M373 66v30M387 96v30M380 126v30M373 156v30M387 186v30M380 216v30"/></g>
+<path d="M420 36h90l12 12h218v226H420z" fill="#fff" stroke="#56626a" stroke-width="1.3"/>
+<text x="440" y="78" font-size="16" font-weight="700" fill="#1c2427">La empresa · el trabajo</text>
+<g font-size="13" fill="#56626a"><text x="440" y="108">planillas de pagos y saldos</text><text x="440" y="132">facturas y comprobantes</text><text x="440" y="156">presupuestos y contratos</text><text x="440" y="180">lo que generan las skills</text><text x="440" y="204">ordenado como hoy</text></g>
+<path d="M300 200C340 200 340 146 436 146" stroke="#0f6e6a" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+<path d="M430 141l8 5-8 5" stroke="#0f6e6a" stroke-width="1.6" fill="none"/>
+</svg>
+<p>Tres razones sostienen la muralla:</p>
+<ul>
+<li><b>El equipo no cambia cómo trabaja.</b> Nadie ve archivos <code>.md</code> mezclados con sus planillas, y nadie reordena carpetas.</li>
+<li><b>Los permisos siguen funcionando.</b> Cada archivo de trabajo conserva quién lo puede abrir. La base solo tiene el link.</li>
+<li><b>La base queda chica.</b> Claude la lee entera en cada conversación. Un depósito de documentos adentro la vuelve lenta y confusa.</li>
+</ul>
+<div class="box"><p><b>Los grises existen.</b> Una planilla nueva que crea una skill va afuera; el script que la skill ejecuta va adentro, con la skill. Un caso que no entra en ninguno se anota en el log y se decide. La guía completa está en <code>9. Sistema/arquitectura.md</code>.</p></div>
+</section>
+
+<section>
+<h2>Cada cosa tiene un solo lugar, y el primer archivo lo dice</h2>
+<p>La estructura toma el método PARA de Tiago Forte (proyectos, áreas, recursos, archivo) y lo recorta para una empresa: en vez de proyectos, áreas que no terminan, como administración o ventas. Claude no adivina dónde está algo: <code>CLAUDE.md</code> se lo dice al arrancar.</p>
+<pre>&lt;Empresa&gt; Brain/
+├── CLAUDE.md                el mapa y las reglas
+├── 0. Inbox/                lo que todavía no se decidió
+├── 1. Áreas/Administración/
+│   ├── CLAUDE.md            cómo trabaja el área
+│   ├── STATUS.md            el estado de hoy
+│   ├── log-decisiones.md    cada regla, con su porqué
+│   ├── conocimiento/        cómo se hace cada cosa
+│   ├── skills/              las recetas del área
+│   └── rutinas/             lo que corre solo
+├── 2. Recursos/             enlaces.md · glosario.md · skills comunes
+├── 3. Archivo/              chats viejos, plugins migrados
+└── 9. Sistema/              no se toca a mano</pre>
+<h3>Por qué «9. Sistema» y no una carpeta oculta</h3>
+<p>Lo que hace andar la base (cómo trabaja Claude, qué va adentro y qué afuera, las skills de mantenimiento) no lo tiene que tocar el equipo. Ocultar la carpeta con un punto adelante funciona en la Mac, pero no en Windows ni en la web de Drive. Numerada al final se ve igual en todos lados, queda al fondo y la frena un <code>LEEME.md</code> más una regla del <code>CLAUDE.md</code>: los cambios se le piden a Claude.</p>
+</section>
+
+<section>
+<h2>Una skill es una receta escrita que se dispara con una frase</h2>
+<p>Una skill es un archivo <code>SKILL.md</code>: qué tarea resuelve, con qué frases se pide, qué pasos sigue, qué lee y qué escribe. Es el formato de Agent Skills de Anthropic. Lo importante para una empresa: <b>la skill es legible</b>. Cualquiera del equipo la abre, entiende qué hace y pide un cambio.</p>
+<table>
+<tr><th>Dónde vive</th><th>Qué skills</th><th>Ejemplo</th></tr>
+<tr><td><code>1. Áreas/&lt;área&gt;/skills/</code></td><td>Las de un área</td><td>armar el aviso de pago</td></tr>
+<tr><td><code>2. Recursos/skills/</code></td><td>Las comunes</td><td>leer el sistema de gestión, WhatsApp por QR</td></tr>
+<tr><td><code>9. Sistema/skills/</code></td><td>Las que mantienen la base</td><td>coach, mapa, crear-skill</td></tr>
+</table>
+<p>Toda skill nace <b>a prueba</b>: sube de <code>0/N</code> a <code>N/N</code> con usos reales y se aprueba recién ahí. Si en 30 días no se usó tres veces, sale de la tabla: una skill que nadie usa estorba.</p>
+<p>Una <b>rutina</b> es una skill que ya anda bien y pasa a correr sola, programada en Claude. Todas quedan listadas en <code>9. Sistema/rutinas.md</code>, para que cualquiera vea qué está prendido.</p>
+</section>
+
+<section>
+<h2>Las ocho skills que trae vienen a enseñar, no a hacer el trabajo</h2>
+<p>La base no trae skills de negocio: esas las arma cada empresa. Trae las que hacen que el equipo pueda armarlas solo y que la base no se desordene.</p>
+<table>
+<tr><th>Skill</th><th>Qué hace</th></tr>
+<tr><td><code>coach</code></td><td>Guía la instalación y enseña a usar la base. Propone un paso por vez y espera el OK.</td></tr>
+<tr><td><code>crear-skill</code></td><td>Convierte una tarea que se hizo tres veces en una skill, partiendo de cómo se hace hoy.</td></tr>
+<tr><td><code>cierre-del-dia</code></td><td>Guarda cada decisión y aprendizaje en su archivo. No resume: rutea.</td></tr>
+<tr><td><code>mapa</code></td><td>Escribe <code>mapa.md</code> y una página para ver la base de un vistazo.</td></tr>
+<tr><td><code>auditoria-semanal</code></td><td>Busca desorden y archivos fuera de lugar. Propone, no toca.</td></tr>
+<tr><td><code>ordenar</code></td><td>Propone limpiar una carpeta puntual. Nunca borra.</td></tr>
+<tr><td><code>verificar</code></td><td>Revisa un entregable dato por dato contra su fuente antes de mandarlo.</td></tr>
+<tr><td><code>whatsapp</code></td><td>Conecta un WhatsApp por QR para leer y mandar a mano, siempre con OK.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Instalar es copiar una carpeta y dejar que el coach guíe</h2>
+<ol>
+<li>Copiar <code>plantilla/</code> al Drive de la empresa como <code>&lt;Empresa&gt; Brain</code>. El dueño decide quién la ve y quién la edita.</li>
+<li>En cada compu: Drive para escritorio y la app de Claude abriendo esa carpeta en la pestaña Code.</li>
+<li>Escribir «coach». Guía el resto: completar el <code>CLAUDE.md</code>, armar las áreas, anotar dónde están los archivos de trabajo y mudar los chats que ya se usan.</li>
+</ol>
+<h3>Mudar un chat sin perder lo que sabe</h3>
+<p>Al chat viejo se le pide que escriba todo lo que aprendió: qué tarea resuelve, los pasos, las reglas de la empresa, los casos raros y qué planillas usa. Una persona revisa el resultado y se guarda en <code>conocimiento/</code>. Después se pide lo mismo en una conversación nueva. Si sale igual o mejor, el chat va a Archivo.</p>
+<h3>Lo que nunca sale sin una persona</h3>
+<p>Un mail, un mensaje, un pago o una carga en un sistema de la empresa. Claude arma el borrador; lo manda alguien. Si un sistema permite escribir, se arranca solo lectura y la escritura se suma cuando todo está estable.</p>
+</section>
+
+<section>
+<h2>Repaso</h2>
+<p>Empezamos en una empresa que ya usa Claude, pero con el saber atrapado en chats. Company Brain lo saca a una carpeta con un mapa, separa el motor del trabajo con una muralla, guarda cada cosa en un solo lugar y le da al equipo las herramientas para sumar sus propias skills.</p>
+<ul>
+<li>La base guarda cómo se trabaja; el trabajo vive afuera, con link.</li>
+<li>El <code>CLAUDE.md</code> es el mapa: Claude no adivina dónde está nada.</li>
+<li>Una skill es una receta legible; nace a prueba y se gana su lugar con uso.</li>
+<li>Lo que hace andar la base está en <code>9. Sistema/</code> y se cambia pidiéndoselo a Claude.</li>
+</ul>
+<div class="destilado">
+<p>Lo que Claude aprende trabajando para la empresa tiene que quedar en la empresa, no en un chat.</p>
+<p>Por eso la base guarda el motor en archivos que cualquiera lee y nadie pierde.</p>
+</div>
+<details><summary>¿Dónde va una planilla nueva que generó una skill?</summary><p>Afuera, en la carpeta de trabajo, con su link en <code>enlaces.md</code>. Adentro solo queda el resumen en el <code>STATUS.md</code>.</p></details>
+<details><summary>¿Cómo se cambia lo que hace una skill?</summary><p>Se le pide a Claude en una conversación. Claude edita el <code>SKILL.md</code> y anota el cambio en el log del área.</p></details>
+</section>
+
+<section>
+<h2>Para seguir</h2>
+<ul>
+<li><a href="https://fortelabs.com/blog/para/">The PARA Method</a>, de Tiago Forte: el origen de la estructura de carpetas. Sirve para entender por qué áreas y no temas.</li>
+<li><a href="https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview">Agent Skills</a>, documentación de Anthropic: el formato de <code>SKILL.md</code> y cómo Claude decide cuándo usar una skill.</li>
+<li><a href="https://docs.claude.com/en/docs/claude-code/memory">Memoria de Claude Code</a>: cómo se lee <code>CLAUDE.md</code> al arrancar, que es lo que hace funcionar el mapa.</li>
+<li><a href="https://github.com/brunogiel/agentic-second-brain">Agentic Second Brain</a>: la versión personal del mismo método, con un coach que arma la base de una persona.</li>
+</ul>
+</section>
+
+<footer>Company Brain · lección en castellano · licencia MIT</footer>
+</div></body></html>

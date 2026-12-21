@@ -8,6 +8,9 @@ donde la empresa ya los tiene; la base sabe dónde están y apunta a ellos.
 Es la versión para equipos del [Agentic Second Brain](https://github.com/brunogiel/agentic-second-brain):
 menos piezas, una carpeta por área y un coach que le enseña al equipo a sumar sus propias skills.
 
+## La lección
+Una lección en castellano, con diagramas, que explica la idea y cómo se usa: [`docs/leccion/es/index.html`](docs/leccion/es/index.html). Bajala y abrila en el navegador.
+
 ## Para quién
 Una pyme o un equipo que ya usa Claude para tareas de todos los días (administración, pagos,
 proveedores, soporte) y quiere que eso deje de vivir en chats que se llenan y se olvidan.
