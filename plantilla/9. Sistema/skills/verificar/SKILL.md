@@ -5,6 +5,7 @@ description: >
   (montos, fechas, CUIT, nombres, referencias, "ya está cargado/mandado"), contra la fuente y no
   contra la memoria. No reescribe: da un veredicto. Usalo cuando alguien diga "verificá esto",
   "chequeá antes de mandar", "¿estos números están bien?", "revisá que hiciste lo que pedí".
+version: 1.0
 estado: prueba
 prueba: 0/4
 ---
@@ -18,7 +19,7 @@ pidió y que cada dato coincida con su fuente (la planilla, el sistema, el mail 
 
 ## Qué lee y escribe
 - **Lee:** el entregable (un borrador, un resumen, una planilla armada) y las fuentes de cada dato,
-  con los links de `2. Recursos/enlaces.md`.
+  con los links del `enlaces.md` del área (y de `2. Recursos/enlaces.md`).
 - **Escribe:** nada. Devuelve el veredicto en la conversación.
 
 ## Reglas duras

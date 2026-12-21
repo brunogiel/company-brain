@@ -6,6 +6,7 @@ description: >
   y mueve el contador prueba n/N. Usalo cuando alguien diga "retro de esta skill", "cerrá la
   prueba de X", "cómo salió la skill X", "sumá la corrida", o cuando una skill con estado
   prueba termina un uso real.
+version: 1.0
 estado: prueba
 prueba: 0/4
 ---

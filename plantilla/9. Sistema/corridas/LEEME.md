@@ -23,12 +23,27 @@ escriben el mismo archivo a la vez. Cada línea es un JSON:
 ```
 {"cuando": "2026-01-15T19:00:04-03:00", "skill": "cierre", "area": "Administración", "quien": "rutina:cierre",
  "disparo": "rutina", "resultado": "con-problemas", "problemas": ["el STATUS de Ventas cambió mientras escribía"],
- "escribio": ["1. Áreas/Administración/STATUS.md"], "nota": ""}
+ "escribio": ["1. Áreas/Administración/STATUS.md"], "nota": "", "version": "1.3",
+ "leyo": ["Administración/conocimiento/plazos.md (validado 2026-02-01)", "2. Recursos/enlaces.md"]}
 ```
 
+- `version` (opcional, recomendado): la versión de la skill que corrió, la del `version:` de su `SKILL.md`.
+- `leyo` (opcional): los archivos que leyó, cada uno con su fecha `validado` si la nota la tiene. Sirve para ver,
+  ante una respuesta rara, si usó una nota vencida o una versión vieja de la receta. Lo que sea de
+  `solo-dueño/` o esté listado en `datos-sensibles.md` no se anota: `registrar.py` lo cambia por
+  `(archivo reservado)`.
 - `resultado`: `ok`, `con-problemas` o `fallo`. Si no es `ok`, lleva al menos un problema.
 - `quien`: el nombre de la tabla de personas, o `rutina:<nombre>` si corrió sola.
 - Nunca datos personales de nadie: ni documentos, ni cuentas, ni contenido de mails.
+
+Cómo se anota:
+
+```
+python3 "9. Sistema/corridas/registrar.py" --skill cierre --quien Ana --resultado ok --version 1.3 \
+    --leyo "Administración/conocimiento/plazos.md (validado 2026-02-01)" --leyo "2. Recursos/enlaces.md"
+```
+
+Sin `--version` ni `--leyo` la línea sale como antes, sin esos dos campos.
 
 ## Reglas
 - Solo se agrega. Una línea vieja no se edita ni se borra.

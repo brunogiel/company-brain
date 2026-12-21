@@ -1,52 +1,87 @@
 # Company Brain
 
-Una base de conocimiento para que una empresa trabaje con Claude sin depender de chats largos.
-Es una carpeta en el Drive de la empresa que Claude lee antes de cada tarea: reglas, estado,
-decisiones, skills y rutinas. **Guarda solo el motor.** Las planillas, facturas y documentos siguen
-donde la empresa ya los tiene; la base sabe dónde están y apunta a ellos.
+Una base compartida para que una organización trabaje con agentes de IA (Claude Code) sin depender de
+chats largos. Es una carpeta en el Drive de la organización que Claude lee antes de cada tarea: reglas,
+estado, decisiones, skills y rutinas. Desde ahí, Claude usa los conectores (mail, planillas, el sistema de
+gestión) y deja un registro de lo que hizo. Las planillas y los documentos siguen donde ya están: la base
+sabe dónde viven y apunta a ellos.
 
-Es la versión para equipos del [Agentic Second Brain](https://github.com/brunogiel/agentic-second-brain):
-menos piezas, una carpeta por área y un coach que le enseña al equipo a sumar sus propias skills.
+![Antes: un chat largo por tarea, que se llena y olvida. Después: la base en tres partes, memoria, manos y registro](docs/img/antes-y-despues.svg)
 
-## La lección
-Una lección en castellano, con diagramas, que explica la idea y cómo se usa: [`docs/leccion/es/index.html`](docs/leccion/es/index.html). Bajala y abrila en el navegador.
+**La lección completa**, con todos los diagramas: [`docs/leccion/es/index.html`](docs/leccion/es/index.html)
+(bajala y abrila en el navegador). Este README es el resumen.
 
-## Para quién
-Una organización o un equipo que ya usa Claude para tareas de todos los días (administración, pagos,
-proveedores, soporte) y quiere que eso deje de vivir en chats que se llenan y se olvidan.
-Para usarla no hace falta programar: todo se le pide a Claude. Para instalarla hace falta alguien que se
-maneje con la app de Claude y con carpetas compartidas; conectar un sistema propio o WhatsApp sí pide a
-alguien técnico.
+## En una mirada
+- **Qué hace:** el equipo trabaja con Claude desde una carpeta compartida con las reglas, el estado, las
+  decisiones y las recetas de cada área. Claude lee el mail y las planillas, y prepara borradores. Lo que
+  sale hacia afuera lo aprueba una persona.
+- **Qué cuesta:** una cuenta de Claude de pago por persona que la use ([precios](https://claude.com/pricing)),
+  uno o dos días de quien la instala y unos minutos por semana del dueño. La plantilla es gratis (MIT).
+- **Qué decide el dueño:** quién es el dueño de la base y su suplente, con qué área se arranca, quién edita
+  y quién solo lee, y qué conexiones se habilitan.
+
+## Los problemas que resuelve
+- El saber queda atrapado en chats que se llenan, se compactan y se van con quien los abrió.
+- Cada persona le explica todo de cero, y el mismo pedido da respuestas distintas.
+- Lo que funciona no se comparte, y las reglas nuevas no llegan a los chats viejos.
+- Los archivos que arma Claude se desparraman, y nadie sabe qué corre solo ni quién lo revisa.
+
+## Los principios
+1. **Cada cosa tiene un solo lugar.** Si un dato vive en dos archivos, con el tiempo se contradicen.
+2. **Las reglas de trabajo adentro, los archivos de trabajo afuera.** El equipo no cambia cómo trabaja.
+3. **Todo dice de dónde salió.** Cada nota tiene fuente, cada regla quién la pidió, cada corrida qué leyó.
+4. **Lo que se sabe tiene fecha.** Una base vieja es peor que no tener base: Claude la lee como verdad.
+5. **Cada cosa tiene dueño.** Lo que es de todos no lo actualiza nadie.
+6. **Una persona aprueba lo que sale y lo que cambia reglas.** Claude arma borradores; una rutina no cambia reglas.
+7. **Toda corrida deja rastro.** Así «¿corrió anoche?» tiene respuesta.
+8. **Los permisos los pone el Drive.** Una regla escrita se puede ignorar; un permiso decide qué se sincroniza.
+9. **Se arranca chico y se suma de a poco.** Un área primero; lo demás es opcional y lo propone el coach.
+
+## La muralla: qué entra y qué no
+
+![La base guarda cómo se trabaja; los archivos de trabajo quedan en el Drive de la organización, y la base apunta a ellos](docs/img/muralla.svg)
+
+Adentro van las reglas de trabajo; los archivos de trabajo quedan afuera, con su link en el `enlaces.md`
+de cada área. La guía completa: [`plantilla/9. Sistema/arquitectura.md`](plantilla/9.%20Sistema/arquitectura.md).
 
 ## Cómo se ve
 
 ```
-<Empresa> Brain/
+<Organización> Brain/
 ├── CLAUDE.md                 el mapa y las reglas: Claude lo lee primero
 ├── 0. Inbox/                 lo que todavía no se decidió
 ├── 1. Áreas/
 │   └── Administración/       CLAUDE.md · STATUS.md · log-decisiones.md
-│       ├── conocimiento/     cómo se hace cada cosa
+│       ├── conocimiento/     cómo se hace cada cosa (cada nota con fuente y fecha)
+│       ├── enlaces.md        dónde están sus archivos de trabajo
+│       ├── reuniones/        las minutas del área (opcional)
 │       ├── skills/           las recetas del área
 │       └── rutinas/          lo que corre solo
 ├── 2. Recursos/
-│   ├── enlaces.md            dónde vive cada archivo de trabajo
+│   ├── enlaces.md            lo que usan todas las áreas
 │   ├── conexiones.md         con qué se conecta Claude y con qué permiso
 │   ├── glosario.md
 │   └── skills/               las comunes (hoy, WhatsApp por QR)
 ├── 3. Archivo/               chats viejos, plugins migrados
-└── 9. Sistema/               no se toca a mano
+└── 9. Sistema/               lo edita solo el dueño
     ├── working-preferences.md   cómo quiere trabajar el equipo
     ├── arquitectura.md          qué va adentro y qué afuera
+    ├── permisos.md              quién ve y quién cambia qué, según el plan del Drive
     ├── rutinas/                 una ficha por rutina de la base
-    ├── corridas/                quién corrió qué, cuándo y cómo salió
+    ├── corridas/                quién corrió qué, cuándo, con qué versión y qué leyó
     ├── correcciones/            qué salió mal, por skill, y cuántas veces
+    ├── solo-dueño/              personas y permisos: solo la abre el dueño
     └── skills/                  coach · mapa · crear-skill · cierre ·
                                  auditoria-semanal · ordenar · verificar
 ```
 
-La idea central: **adentro van las reglas de trabajo; los archivos de trabajo quedan afuera.** La explicación completa está en
-[`plantilla/9. Sistema/arquitectura.md`](plantilla/9.%20Sistema/arquitectura.md).
+## Cómo funciona
+
+![Las personas usan Claude desde la app; Claude lee la base y se conecta al mail, las planillas, el sistema de gestión y WhatsApp; las rutinas corren solas](docs/img/como-funciona.svg)
+
+Un ejemplo con el mail: Claude lee, la skill del área sigue sus reglas, arma el borrador, y lo manda una persona.
+
+![El flujo de un mail en cinco pasos](docs/img/un-mail.svg)
 
 ## Antes de instalar
 - **Una cuenta de Claude por persona**, de pago y con acceso a Claude Code. Para un equipo, el plan Team
@@ -61,19 +96,20 @@ La idea central: **adentro van las reglas de trabajo; los archivos de trabajo qu
 
 ## Instalar
 
-1. Copiá la carpeta [`plantilla/`](plantilla/) al Google Drive de la empresa y renombrala
-   `<Empresa> Brain`. Quien decide los permisos (el dueño) la comparte con el equipo.
+1. Copiá la carpeta [`plantilla/`](plantilla/) al Google Drive de la organización y renombrala
+   `<Organización> Brain`. Quien decide los permisos (el dueño) la comparte con el equipo.
 2. En cada compu: Google Drive para escritorio con esa carpeta sincronizada, y la app de Claude
    abriendo esa carpeta en la pestaña **Code**.
 3. Abrí una conversación y escribí **«coach»**. El coach guía el resto: completar el `CLAUDE.md`,
-   armar las áreas, anotar dónde están los archivos de trabajo y mudar los chats y plugins que ya usan.
+   armar las áreas, hacer un barrido de las carpetas de trabajo para armar los enlaces de cada área, y mudar
+   los chats y plugins que ya usan.
 
 ### Cómo saber que quedó
-- Escribís «coach» y te contesta nombrando a la empresa y sus áreas.
+- Escribís «coach» y te contesta nombrando a la organización y sus áreas.
 - Pedís algo de un área («¿qué está pendiente en Administración?») y contesta leyendo su `STATUS.md`.
 - Corrés la skill `mapa` y lista las 8 skills sin archivos de trabajo adentro.
 
-Si Claude no reconoce la base, revisá que la conversación esté abierta en la carpeta `<Empresa> Brain` y no en una subcarpeta.
+Si Claude no reconoce la base, revisá que la conversación esté abierta en la carpeta `<Organización> Brain` y no en una subcarpeta.
 
 También anda en Codex y otros asistentes: `AGENTS.md` apunta al mismo `CLAUDE.md`.
 
@@ -133,7 +169,8 @@ organización en internet. Copiá `plantilla/` a la carpeta compartida y complet
 ## Reglas fijas
 - Ningún archivo de trabajo entra a la base.
 - Nada sale hacia afuera (mail, mensaje, pago, carga en un sistema) sin el OK de una persona.
-- `9. Sistema/` no se edita a mano: se le pide el cambio a Claude.
+- `9. Sistema/` no se edita a mano: se le pide el cambio a Claude, y lo aprueba el dueño.
+- Cada regla se escribe una sola vez, en su nota de `conocimiento/`; las skills la linkean.
 
 ## Contribuir
 Ver [CONTRIBUTING.md](CONTRIBUTING.md).

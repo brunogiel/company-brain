@@ -5,6 +5,7 @@ description: >
   en la carpeta de trabajo del área, nunca en la base. Usalo cuando alguien diga "transcribime este
   audio", "pasá esta nota de voz a texto", "qué dice este audio", "transcribí la reunión grabada",
   "pasá el video a texto", o pase un archivo de audio o video sin más contexto.
+version: 1.0
 estado: prueba
 prueba: 0/4
 ---
@@ -18,11 +19,11 @@ autorizó que se reparta. Sirve para reuniones grabadas, notas de voz de mensaje
 solo importa lo que se dice (`.opus`, `.m4a`, `.mp3`, `.wav`, `.ogg`, `.flac`, `.mp4`).
 
 ## Qué lee y escribe
-- **Lee:** el archivo de audio o video (la persona pasa el link o la ruta) y `2. Recursos/enlaces.md`
+- **Lee:** el archivo de audio o video (la persona pasa el link o la ruta) y el `enlaces.md` del área
   para ubicar la carpeta de trabajo del área.
 - **Escribe:** el `.txt` en la **carpeta de trabajo del área**, con el nombre del audio. Un
   transcript es un archivo de trabajo: **no entra a la base**. Si la carpeta no está en
-  `enlaces.md`, se pregunta cuál es y se anota el link ahí (con OK del dueño, porque `2. Recursos/` es suyo).
+  `enlaces.md`, se pregunta cuál es y se anota el link ahí (con OK del responsable del área).
 
 ## Regla dura
 El texto de una reunión puede traer nombres, plata y datos de terceros. **No se pega en la base ni se

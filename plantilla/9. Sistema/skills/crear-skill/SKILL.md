@@ -4,6 +4,7 @@ description: >
   Arma una skill nueva con el equipo, con la anatomía que funciona, y la deja disparando. Usalo
   cuando alguien diga "armemos una skill", "creá una skill", "quiero automatizar X", "esto lo hago
   siempre", "convertí esto en skill", "que Claude haga esto solo".
+version: 1.0
 estado: prueba
 prueba: 0/4
 ---
@@ -23,6 +24,16 @@ Esta skill arma una nueva con quien hace la tarea, sin inventar: parte de cómo 
 **Una skill sin fila en el `CLAUDE.md` raíz no existe**: Claude la encuentra por la tabla, no por la
 carpeta. El último paso siempre es sumar la fila.
 
+## Versión
+La skill nace con `version: 1.0`. Cada cambio sube la versión y se anota en el `log-decisiones.md` del área:
+**1.0 → 1.1** si el cambio es chico (una frase, un paso, un ejemplo); **2.0** si cambia qué hace la skill.
+La corrida registra con qué versión corrió (`--version`).
+
+## Una regla vive en una sola nota
+La skill **no copia reglas**: linkea la nota de `conocimiento/` donde vive la regla («el plazo está en
+[plazos](../../conocimiento/plazos.md)»). Así cambiar una regla es cambiar un archivo. Si la regla no está
+en ninguna nota, primero se escribe la nota (con `fuente:` y `validado:`) y después la skill la linkea.
+
 ## Antes de empezar: la regla de 3
 ¿La tarea se hizo al menos 3 veces? Si no, es temprano: ofrecé hacerla a mano y anotarla en
 `conocimiento/`. Si sí, esas veces son el material: pedí los mensajes reales o mirá la tarea en vivo.
@@ -40,11 +51,18 @@ carpeta. El último paso siempre es sumar la fila.
    y deja una línea en el `STATUS.md` del área con qué escribió, dónde y cómo se deshace.
 7. **[LAT] 2 o 3 casos de prueba** con su resultado esperado («si digo X, tiene que pasar Y»).
 8. **[LAT] Cómo se ve un buen resultado** y 2 o 3 señales binarias de que salió bien.
-9. **[DET] Escribir el `SKILL.md`** con la plantilla de abajo, `estado: prueba` y `prueba: 0/N`
+9. **[DET] Escribir el `SKILL.md`** con la plantilla de abajo, `version: 1.0`, `estado: prueba` y `prueba: 0/N`
    (N = 3 si es simple · 4 si tiene script o la usa una rutina · 5 si toca algo de afuera).
+   Las reglas se linkean a su nota de `conocimiento/`, no se copian.
 10. **[DET] Sumar la fila** en el `CLAUDE.md` raíz y en el del área. Anotar en el log del área.
 11. **[LAT] Probarla** con los casos del paso 7 en una conversación nueva. Antes de darla por hecha,
     preguntá «¿cuándo usarías esta skill?»: si la respuesta no matchea las frases reales, ajustá el `description`.
+
+## Preguntas de prueba (opcional)
+De 3 a 10 casos reales con la respuesta que se espera, dentro de la misma skill, en `## Preguntas de prueba`
+(«¿Le prometemos entrega en 24 horas?» → no; se dice «entre 2 y 3 días hábiles»). Nadie está obligado a
+escribirlas. El coach las sugiere cuando la skill se usa mucho o se corrigió varias veces. Se corren después
+de cada cambio (con `evaluar-skill`) y el resultado queda en el registro de corridas.
 
 ## Plantilla del SKILL.md
 ```
@@ -52,6 +70,7 @@ carpeta. El último paso siempre es sumar la fila.
 name: <nombre-en-minúsculas>
 description: >
   <qué hace en una línea>. Usalo cuando alguien diga "<frase 1>", "<frase 2>", "<frase 3>".
+version: 1.0
 estado: prueba
 prueba: 0/<N>
 ---
@@ -65,7 +84,7 @@ prueba: 0/<N>
 - Escribe: <archivo y link>  (lo que genera, afuera de la base)
 
 ## Regla dura
-<lo que nunca hace sin OK>
+<lo que nunca hace sin OK. Si es una regla del área, linkear su nota de conocimiento/, no copiarla>
 
 ## Flujo
 1. [DET] <paso>
@@ -75,14 +94,18 @@ prueba: 0/<N>
 <ejemplo corto de lo que devuelve>
 
 ## Al terminar
-[DET] Registrar la corrida: `python3 "9. Sistema/corridas/registrar.py" --skill <nombre> --quien <persona>
---resultado ok|con-problemas|fallo [--problema "..."] [--escribio "<archivo>"]`
+[DET] Registrar la corrida: `python3 "9. Sistema/corridas/registrar.py" --skill <nombre> --version <versión>
+--quien <persona> --resultado ok|con-problemas|fallo [--problema "..."] [--leyo "<nota>"] [--escribio "<archivo>"]`
+(`--leyo`: las notas de conocimiento/ que usó, con su fecha de `validado`.)
 
 ## Señales de que salió bien
 - [ ] <señal binaria>
 
 ## Cuándo NO usar
 - <borde>
+
+## Preguntas de prueba   (opcional: de 3 a 10)
+1. «<pregunta real>» → <respuesta esperada>
 
 ## Período de prueba
 Casos que faltan probar: <lista>
@@ -99,6 +122,7 @@ Corridas: (una línea por uso real: fecha, qué salió, qué se corrigió)
 - Clonar una skill cambiando un dato: mejor una sola que reciba el dato.
 - Mega-skill que hace todo: si una parte sirve sola, va en su propia skill.
 - Guardar en la base lo que la skill produce: va afuera, con link.
+- Copiar una regla adentro de la skill: se linkea su nota de `conocimiento/`.
 
 ## Cuándo NO usar
 - Para una tarea que se hizo una sola vez.
@@ -108,7 +132,8 @@ Corridas: (una línea por uso real: fecha, qué salió, qué se corrigió)
 - [ ] La skill dispara con las frases reales.
 - [ ] Tiene su fila en el `CLAUDE.md` raíz y en el del área.
 - [ ] Los pasos están marcados DET/LAT y lo que produce queda afuera de la base.
-- [ ] Nace con `estado: prueba` y un N elegido a propósito.
+- [ ] Nace con `version: 1.0`, `estado: prueba` y un N elegido a propósito.
+- [ ] Ninguna regla está copiada: cada una linkea su nota de `conocimiento/`.
 
 ## Período de prueba
 Al terminar cada uso real: contrastar con este `SKILL.md`, aplicar lo obvio, preguntar lo simple.

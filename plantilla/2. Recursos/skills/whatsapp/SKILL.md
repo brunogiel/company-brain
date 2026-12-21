@@ -4,6 +4,7 @@ description: >
   Conecta un WhatsApp a Claude escaneando un QR, para leer chats y mandar mensajes a mano, siempre
   con OK. Usalo cuando alguien diga "conectá WhatsApp", "vinculá el WhatsApp", "escaneá el QR",
   "mandá esto por WhatsApp", "qué dijo X en WhatsApp", "se desconectó WhatsApp".
+version: 1.0
 estado: prueba
 prueba: 0/5
 ---

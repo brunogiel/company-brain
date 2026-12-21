@@ -6,6 +6,7 @@ description: >
   ahora", "cómo sigo", "cómo pido un cambio", "instalá la base", "armá un área nueva", "migrá
   este chat", o la primera vez que alguien abre la carpeta. También guía la instalación inicial.
   No hace todo de una: explica, propone una cosa y la hace solo con OK.
+version: 1.0
 estado: prueba
 prueba: 0/4
 ---
@@ -86,8 +87,11 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
    **tabla de personas** del paso cero.
 4. **[DET]** Por cada área activa: copiar `1. Áreas/_nueva-area/` a `1. Áreas/<Área>/` y completar su
    `CLAUDE.md` con su responsable.
-5. **[LAT]** Inventario de archivos de trabajo: qué planillas y carpetas usa cada área, anotadas en
-   `2. Recursos/enlaces.md` con su link. **No se mueve ni se copia ningún archivo.**
+5. **[LAT] Barrido inicial.** Con el OK del dueño, recorrer las carpetas de trabajo que él indica. **Solo
+   nombres y links: no se abre ni se copia ningún archivo.** Con eso proponer el `enlaces.md` de cada área
+   (`1. Áreas/<área>/enlaces.md`, agrupado por tema) y el común (`2. Recursos/enlaces.md`: solo la carpeta
+   raíz de trabajo, la de cada área y los tableros de todos). Se aprueba fila por fila, el responsable de cada área
+   la suya y el dueño el común. **No se mueve ni se copia ningún archivo.**
 6. **[DET] Conexiones**, una por una y con el OK del dueño: mail, planillas, sistema de gestión. Cada una
    va a `2. Recursos/conexiones.md` (quién la autorizó, con qué cuenta, alcance, solo lectura). Si un
    sistema permite escribir, se arranca **solo lectura**. Las claves nunca se escriben en la base.
@@ -95,7 +99,16 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
 8. **[LAT] La primera skill**, con `crear-skill`: la tarea que el área hace todos los días. La prueba
    una persona del equipo que no instaló, en una conversación nueva.
 9. **[DET]** Correr `mapa` para dejar la foto inicial.
-10. **[LAT] Traspaso**, antes de irse:
+10. **[LAT] Permisos (opcional).** Solo si la organización quiere ordenarlos; si no, queda «acceso de
+    escritura en toda la base» y se sigue. Con el dueño:
+    - proponer el diseño de `9. Sistema/permisos.md` (cuatro tipos de usuario: dueño, responsable de área,
+      integrante, solo consulta);
+    - ayudar a llenar la tabla «Quién tiene acceso» del `CLAUDE.md` de cada área;
+    - explicar qué tocar en el Drive: acceso limitado en `9. Sistema/` y en `solo-dueño/`, y edición para
+      todo el equipo en `corridas/` y `correcciones/` (cada persona anota ahí). El permiso real lo pone el Drive;
+      la tabla solo lo refleja;
+    - correr `mapa --personas` para armar la vista de personas y permisos, que solo abre el dueño.
+11. **[LAT] Traspaso**, antes de irse:
     - el dueño y el suplente saben aprobar un cambio y deshacerlo;
     - cada rutina tiene su archivo con dueño y suplente (todo arranca ⏸), y el `mapa` muestra cuáles quedaron prendidas;
     - una sesión corta en la que el equipo usa la base sin quien instaló;
@@ -113,7 +126,9 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
 
 ## Modo 2 · Uso diario (lo usa el equipo)
 
-1. **[DET] Ubicar** quién es (nombre y rol) y en qué escalón de la escalera está.
+1. **[DET] Ubicar** quién es (nombre y rol) y en qué escalón de la escalera está. Decirle en una línea qué
+   acceso tiene, según la tabla «Quién tiene acceso» de su área o la tabla de personas. Si nada está
+   escrito: «Por ahora tenés acceso de escritura en toda la base.»
 2. **[LAT] Contestar lo que preguntó** con un ejemplo suyo. Las preguntas típicas:
    - *¿Dónde va esto?* → la tabla de `arquitectura.md`. Si es un archivo de trabajo, afuera + link.
    - *¿Cómo cambio cómo hace X Claude?* → se le pide a Claude en una conversación: «a partir de
@@ -124,6 +139,11 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
      la base). Si uno sirve, se propone sumarlo; lo aprueba el dueño.
 3. **[LAT] Proponer el próximo escalón**, uno solo, y por qué le sirve a esa persona.
 4. **[LAT] Empujar a hacerlo ahora** («son 5 minutos, ¿lo hacemos?»). Si dice que no, uno más chico.
+5. **[LAT] Sugerencias opcionales**, cuando el área ya anda. De a una, nunca todas juntas, y nadie está obligado:
+   - la sección «Objetivos del área» del `CLAUDE.md` del área;
+   - la tabla «Quién tiene acceso»;
+   - preguntas de prueba en las skills más usadas o más corregidas (`## Preguntas de prueba`, de 3 a 10 casos);
+   - un plazo `revisar cada:` en las notas de `conocimiento/` que cambian seguido (precios, plazos, proveedores).
 
 ### La escalera
 1. **Usa la base:** abre Claude Code en la carpeta y pide cosas de su área. Ve que Claude ya sabe.
@@ -140,7 +160,8 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
 3. **[DET]** Revisar los archivos de rutinas (el `mapa` las lista): las que prendió esa persona se vuelven a programar desde la cuenta y
    la compu de quien las toma.
 4. **[DET]** Revisar `conexiones.md`: lo que autorizó con su cuenta se vuelve a conectar con otra.
-5. **[LAT]** Recordarle al dueño que saque los permisos del Drive y de la cuenta de Claude.
+5. **[DET]** Sacarla de las tablas «Quién tiene acceso» de cada área (y de `9. Sistema/permisos.md` y la tabla de personas si está).
+6. **[LAT]** Recordarle al dueño que saque los permisos del Drive y de la cuenta de Claude.
 
 ## Cuándo NO usar
 - Para hacer una tarea del área (un pago, una carga): eso es la skill del área.

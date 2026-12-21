@@ -4,6 +4,7 @@ description: >
   Saca del texto el "olor a IA" en una sola pasada, sin cambiar lo que dice. Usalo cuando alguien diga
   "pasalo por anti-slop", "limpiá este texto", "esto suena a IA", "sacale el slop", "revisá cómo suena
   antes de mandarlo", "no me convence cómo quedó". Sirve sobre todo en textos de 150 palabras o más.
+version: 1.0
 estado: prueba
 prueba: 0/3
 ---

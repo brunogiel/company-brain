@@ -5,6 +5,7 @@ description: >
   presentación, reporte, propuesta): forma, frases y datos. Usalo cuando alguien diga "último check",
   "last check", "revisá esto antes de mandarlo", "chequeá antes de mandar", "pasalo por los tres
   controles", "¿está listo para enviar?". No es para un mail corto de dos líneas ni para algo a medio hacer.
+version: 1.0
 estado: prueba
 prueba: 0/4
 ---
@@ -19,7 +20,7 @@ y junta el resultado. No arregla nada sola: marca y propone.
 ## Qué lee y escribe
 - **Lee:** la pieza (archivo, link o texto pegado), la skill `anti-slop` (`2. Recursos/skills/anti-slop/`),
   la skill base `verificar` (`9. Sistema/skills/verificar/`) y `2. Recursos/voz.md` si existe.
-  Las fuentes de los datos, con los links de `2. Recursos/enlaces.md`.
+  Las fuentes de los datos, con los links del `enlaces.md` del área (y de `2. Recursos/enlaces.md`).
 - **Escribe:** nada sobre la pieza. El informe va a la conversación. Si hace falta una versión
   corregida, queda como archivo nuevo al lado, afuera de la base, con su link en `enlaces.md`.
 

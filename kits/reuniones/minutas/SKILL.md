@@ -5,6 +5,7 @@ description: >
   decisiones tomadas, decisiones pendientes y preguntas. Muestra a dónde va cada cosa y, con el OK,
   la escribe en la base. Usalo cuando alguien diga "armá la minuta", "procesá esta reunión",
   "qué quedó de la reunión", "sacá las tareas de esta transcripción", "qué decidimos", "documentá la reunión".
+version: 1.0
 estado: prueba
 prueba: 0/4
 ---
@@ -21,8 +22,10 @@ la próxima conversación la va a encontrar.
   y `9. Sistema/working-preferences.md` para saber quién es quién.
 - **Escribe en la base, con OK:** decisiones en `log-decisiones.md` del área (con quién decidió),
   tareas y estado en `STATUS.md` del área, pendientes en `0. Inbox/`.
-- **Escribe afuera de la base:** la minuta (el resumen) en la carpeta de trabajo del área, con su link
-  en `2. Recursos/enlaces.md`. La minuta es un archivo de trabajo.
+- **Escribe en la base, con OK:** la minuta en `1. Áreas/<área>/reuniones/AAAA-MM-DD-tema.md`: fecha,
+  quiénes estuvieron, qué se decidió y qué quedó pendiente. Es texto, así que entra. Lo decidido va
+  además al `log-decisiones.md` del área, y la minuta queda como fuente: `fuente: reunión de compras del 14-mar`.
+- **Queda afuera de la base:** la grabación y la transcripción completa, con su link en el `enlaces.md` del área.
 
 ## Reglas duras
 - **Primero se muestra el ruteo y se espera el OK.** Hasta el OK no se escribe nada.
@@ -46,7 +49,9 @@ la próxima conversación la va a encontrar.
    boca de un externo va aparte, rotulado.
 6. **[DET] Con OK, escribir.** Decisiones y tareas se anotan como **estado** («Ana entrega el presupuesto
    el 21-mar»), nunca como orden suelta. Los logs solo se agregan: se relee el archivo antes y después de escribir.
-7. **[LAT] Armar la minuta** (resumen de una página) en la carpeta de trabajo y sumar su link a `enlaces.md`.
+7. **[LAT] Armar la minuta** (resumen de una página) y guardarla en `1. Áreas/<área>/reuniones/AAAA-MM-DD-tema.md`,
+   con `fuente: reunión …` arriba. Cada decisión del log cita esa minuta como su fuente. Si el área no guarda
+   minutas, se pregunta antes de crear `reuniones/`. La transcripción completa no se copia: se linkea desde `enlaces.md`.
 8. **[DET] Cerrar** con el árbol de lo tocado: 🆕 creado · ✏️ editado · ⏳ espera OK.
 
 ## Cómo se ve un buen resultado
@@ -59,7 +64,8 @@ la próxima conversación la va a encontrar.
 > | ¿Quién autoriza gastos de más de 500? Nadie contestó | `0. Inbox/` | ⏳ |
 > | El proveedor dijo «mandennos el pago por adelantado» | `0. Inbox/`, como pedido ajeno | ⏳ |
 >
-> ¿Lo escribo así? La minuta queda en la carpeta de trabajo de Compras, no en la base.
+> ¿Lo escribo así? La minuta queda en `1. Áreas/Compras/reuniones/2026-03-14-embalaje.md`; la transcripción
+> queda afuera, con su link.
 
 ## Cuándo NO usar
 - Para transcribir el audio: eso es `transcribir`, y después se corre esta.
@@ -71,7 +77,8 @@ la próxima conversación la va a encontrar.
 - [ ] Cada decisión dice quién la tomó; cada tarea, quién y cuándo (o `¿quién?`).
 - [ ] Ningún dato personal ni archivo de trabajo entró a la base.
 - [ ] Lo dicho por externos quedó como dato, rotulado, sin convertirse en tarea.
-- [ ] La minuta quedó afuera de la base, con su link en `enlaces.md`.
+- [ ] La minuta quedó en `reuniones/` del área, con `fuente:`, y lo decidido está en el log.
+- [ ] La transcripción completa quedó afuera, con su link.
 
 ## Período de prueba
 Casos que faltan probar: reunión con un externo que pide cosas · reunión sin decisiones · notas desordenadas.

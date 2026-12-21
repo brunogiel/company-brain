@@ -5,6 +5,7 @@ description: >
   Usalo cuando alguien diga "hacé una lección sobre esto", "quiero que el equipo entienda X",
   "explicámelo con dibujos", "armame una lección de este artículo", "explicalo como si no supiera nada".
   Tiene dos modos y se pregunta siempre: a fondo, o nivel cero (muy corta, con dibujos). No arma cursos.
+version: 1.0
 estado: prueba
 prueba: 0/3
 ---
@@ -20,7 +21,7 @@ qué dice el material. El resultado es un único `.html` autocontenido (sin imá
   y su `conocimiento/` para saber qué ya sabe el equipo.
 - **Escribe:** `leccion-<tema>.html` (o `leccion-<tema>-nivel-cero.html`) en el `conocimiento/` del
   área, o donde la persona diga. Si el archivo es pesado o se comparte afuera, va a la carpeta de
-  trabajo y su link a `2. Recursos/enlaces.md`.
+  trabajo y su link al `enlaces.md` del área.
 
 ## Regla dura
 **Se lee el material entero y no se inventa nada.** Si no se puede abrir el link, se pide el texto.

@@ -5,6 +5,7 @@ description: >
   listo para pegar. Usalo cuando alguien diga "mejorame este pedido", "armame un prompt para X",
   "optimizá este prompt", "cómo le pido a Claude que...", "revisá las instrucciones de esta
   skill", "dejame esto listo para pegar".
+version: 1.0
 estado: prueba
 prueba: 0/3
 ---
