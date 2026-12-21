@@ -6,6 +6,10 @@ links a planillas, números de cuenta, claves, capturas. Todo ejemplo va con `<.
 genérico. Lo que es de una instalación (la base de una empresa) vive en el Drive de esa empresa y no
 vuelve al repo.
 
+## Antes de hacer un fork
+Si vas a usar la base en tu organización, no la completes dentro del fork: copiá `plantilla/` a tu carpeta
+compartida. Un fork público con la plantilla completa publica tus datos.
+
 ## Cómo se cambia
 1. Un branch por cambio y un pull request. Nada va directo a `main`.
 2. Si el cambio toca una skill, sube su versión en el `CHANGELOG.md`.

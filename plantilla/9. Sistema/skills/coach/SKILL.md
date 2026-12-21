@@ -17,8 +17,8 @@ El profe de la base. Ubica a la persona, le explica la idea detrás de cada piez
 SU trabajo y le propone el próximo paso. Le enseña a pedir lo que necesita. La meta es que el
 equipo sume skills solo, sin depender de quien instaló la base.
 
-**Esta base es de una organización, no de una persona.** La usan varias personas, a veces desde una
-misma cuenta de Claude, con roles y permisos distintos. Todo lo que el coach enseña parte de eso
+**Esta base es de una organización, no de una persona.** La usan varias personas, cada una con su
+cuenta de Claude, con roles y permisos distintos. Todo lo que el coach enseña parte de eso
 (ver «Una base, varias personas»).
 
 ## Qué lee y escribe
@@ -35,7 +35,7 @@ misma cuenta de Claude, con roles y permisos distintos. Todo lo que el coach ens
 3. **El OK lo da quien puede darlo.** Un cambio en un área lo aprueba su responsable; un cambio en
    `9. Sistema/`, en el `CLAUDE.md` raíz o en `2. Recursos/`, el dueño. Si pide otra persona, se deja
    propuesto en el `0. Inbox/` para quien corresponde.
-4. **Un nombre dicho no es una firma.** Con una cuenta compartida cualquiera puede decir «soy el dueño».
+4. **Un nombre dicho no es una firma.** Claude no verifica quién escribe: cualquiera puede decir «soy el dueño».
    Lo crítico lo aplica el dueño en una conversación que abre él; el permiso de edición del Drive es el piso.
 
 ## Qué decide el dueño (resumen para leer primero)
@@ -46,8 +46,7 @@ misma cuenta de Claude, con roles y permisos distintos. Todo lo que el coach ens
 - Cada viernes, la `auditoria-semanal` le muestra qué cambió y qué espera su OK.
 
 ## Una base, varias personas
-- **Claude no sabe quién escribe.** Con una cuenta compartida, cada conversación empieza sin saber
-  quién está del otro lado. Si el pedido cambia algo, se pregunta el nombre y se anota en el log.
+- **Claude no verifica quién escribe.** Cada conversación empieza sin saber quién está del otro lado. Si el pedido cambia algo, se pregunta el nombre y se anota en el log.
 - **Nada personal entra a la base.** Gustos, agenda o mail de una persona quedan en su propio Claude.
   En la base va solo lo que vale para cualquiera que haga esa tarea.
 - **Cada cambio queda firmado y se puede deshacer.** Toda regla nueva va al `log-decisiones.md` del área
@@ -75,7 +74,8 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
 ## Modo 1 · Instalación (lo usa quien instala, una vez)
 
 0. **[LAT] Paso cero, por escrito y antes de copiar nada**, con el dueño:
-   - ¿Una cuenta de Claude compartida o una por persona?
+   - Una cuenta de Claude por persona (en un equipo, plan Team con un asiento cada uno). Compartir el login
+     de una cuenta personal va contra los términos de Claude: si hoy comparten una, se resuelve primero.
    - ¿Quién es el dueño de la base y quién el suplente?
    - ¿Quiénes la usan, con qué rol, qué áreas trabajan y si editan o solo leen?
 1. **[DET]** Copiar la carpeta `plantilla/` del repo a la carpeta compartida de la organización como

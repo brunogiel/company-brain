@@ -14,7 +14,9 @@ Una lección en castellano, con diagramas, que explica la idea y cómo se usa: [
 ## Para quién
 Una organización o un equipo que ya usa Claude para tareas de todos los días (administración, pagos,
 proveedores, soporte) y quiere que eso deje de vivir en chats que se llenan y se olvidan.
-No hace falta saber programar para usarla. Para instalarla, ayuda alguien que sepa.
+Para usarla no hace falta programar: todo se le pide a Claude. Para instalarla hace falta alguien que se
+maneje con la app de Claude y con carpetas compartidas; conectar un sistema propio o WhatsApp sí pide a
+alguien técnico.
 
 ## Cómo se ve
 
@@ -45,10 +47,15 @@ La idea central: **adentro van las reglas de trabajo; los archivos de trabajo qu
 [`plantilla/9. Sistema/arquitectura.md`](plantilla/9.%20Sistema/arquitectura.md).
 
 ## Antes de instalar
-- Una cuenta de Claude de pago (Pro, Max o Team) con acceso a Claude Code. La comparte el equipo o tiene una cada uno.
-- Un Google Drive de la empresa, y Google Drive para escritorio en cada compu que va a usar la base.
+- **Una cuenta de Claude por persona**, de pago y con acceso a Claude Code. Para un equipo, el plan Team
+  (un asiento por persona). Los planes personales (Pro y Max) no permiten compartir la cuenta: lo dicen
+  sus [términos](https://www.anthropic.com/legal/consumer-terms).
+- Una carpeta compartida que se sincronice en cada compu: Google Drive para escritorio, OneDrive o Dropbox.
+  La carpeta tiene que estar disponible sin conexión en el disco, no solo en la nube.
 - Alguien con permiso para crear carpetas y compartirlas (el dueño de la base).
-- Una o dos horas para la instalación, más una sesión con el equipo para armar la primera skill.
+- Tiempo: copiar la carpeta lleva minutos; la instalación completa con el coach (personas, áreas, enlaces,
+  conexiones, mudar chats y la primera skill) lleva uno o dos días de trabajo, más una sesión con el equipo.
+- Después, unos minutos por semana del dueño para leer la auditoría y aprobar lo que espera su OK.
 
 ## Instalar
 
@@ -93,6 +100,16 @@ mucha gente usando la misma configuración.
 | `whatsapp` | Conecta un WhatsApp por QR para leer y mandar a mano, siempre con OK. |
 
 Toda skill nace **a prueba** y se aprueba después de usarse de verdad.
+
+## Lo que no hace (todavía)
+- Las rutinas corren en la compu de quien las programó: si esa compu está apagada, no corren.
+- Desde el celu o el navegador se consulta, pero la base se trabaja desde Claude Code en una compu.
+- Las skills nacen a prueba y se aprueban con uso real. Esta versión no trae casos medidos todavía.
+- WhatsApp usa una conexión no oficial: hay riesgo de que bloqueen el número.
+
+## Si hacés un fork
+No completes `plantilla/` adentro de un fork público: tendrías el organigrama y los links internos de tu
+organización en internet. Copiá `plantilla/` a la carpeta compartida y completala ahí.
 
 ## Reglas fijas
 - Ningún archivo de trabajo entra a la base.

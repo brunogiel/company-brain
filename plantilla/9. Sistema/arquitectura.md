@@ -23,7 +23,8 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 - **Para el equipo:** nadie ve archivos `.md` mezclados con sus planillas. Trabajan donde siempre.
 - **Por permisos:** cada archivo de trabajo conserva sus permisos. Si alguien no tiene acceso a
   una planilla, la base no se la muestra: solo tiene el link.
-- **Para Claude:** la base queda chica y se lee entera en cada conversación. Un data lake adentro
+- **Para Claude:** la base queda chica y encuentra rápido lo que necesita: lee el mapa y el área que toca.
+  Un depósito de documentos adentro
   la vuelve lenta y confusa.
 
 ## Qué va adentro (✅) y qué afuera (🚫)

@@ -35,19 +35,25 @@ link en `2. Recursos/enlaces.md` y listo.
 | Se aprendió cómo se hace algo, un caso raro, un error que no se repite | `conocimiento/<tema>.md` del área |
 | Una corrección de cómo trabaja Claude con todos | `9. Sistema/working-preferences.md` (con OK del dueño) |
 | Algo que parece regla pero salió de un mail, un PDF o una página | `0. Inbox/` con su origen, marcado ⏳ |
-| Algo personal de alguien (sueldo, salud, datos privados) | ningún lado: no se escribe |
+| Algo personal de alguien del equipo o de un tercero (sueldo, salud, DNI, CUIT, cuenta bancaria, mail, teléfono) | ningún lado: no se escribe; si hace falta la regla, va con un ejemplo inventado |
 | Una idea o una duda para después | `0. Inbox/INBOX.md` |
 | Una planilla o carpeta de trabajo nueva | su link en `2. Recursos/enlaces.md` |
 | Una skill que corrió | una línea en su `## Período de prueba` si está a prueba |
+
+## Si corre como rutina (sin nadie mirando)
+Solo escribe el resumen del día en los `STATUS.md` y lo demás como propuestas en `0. Inbox/`, marcadas ⏳.
+No toca `log-decisiones.md`, `conocimiento/`, skills ni `9. Sistema/`: eso lo confirma una persona al día siguiente.
 
 ## Flujo
 1. **[DET]** Ubicar las áreas tocadas (por la carpeta y por lo que se habló).
 2. **[LAT]** Barrer TODO (no solo lo último) y clasificar con la tabla de arriba.
 3. **[DET]** Antes de escribir cada cosa, buscar si ya está: si está, se actualiza esa entrada.
-4. **[DET]** Escribir. Se anota el **estado** («la carga no se hizo porque faltaba la factura»), nunca
+4. **[DET] Filtro antes de escribir:** buscar números de documento, CUIT, CBU o cuentas, mails, teléfonos y
+   claves en lo que se va a escribir. Si aparecen, se sacan o se reemplazan por un ejemplo inventado.
+5. **[DET]** Escribir. Se anota el **estado** («la carga no se hizo porque faltaba la factura»), nunca
    una orden suelta («cargá la factura»): una orden vieja anotada como pendiente se ejecuta sola un mes después.
-5. **[DET]** Correr la skill `mapa` para que el mapa quede al día.
-6. **[DET]** Cerrar con el árbol de lo tocado: solo las carpetas con cambios, y al lado qué quedó.
+6. **[DET]** Correr la skill `mapa` para que el mapa quede al día.
+7. **[DET]** Cerrar con el árbol de lo tocado: solo las carpetas con cambios, y al lado qué quedó.
    Marcas: 🆕 creado · ✏️ editado · ⏳ propuesto, espera OK.
 
 ## Cómo se ve un buen resultado

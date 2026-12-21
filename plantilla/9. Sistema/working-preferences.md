@@ -38,7 +38,8 @@
 ## Personas y permisos
 > Claude no sabe quién escribe. Si un pedido cambia algo de la base, pregunta el nombre y lo busca acá.
 
-- **Cuenta de Claude:** `<una compartida / una por persona>`
+- **Cuenta de Claude:** una por persona (en un equipo, un asiento de Team cada uno). Compartir el login de
+  una cuenta personal va contra los términos de Claude.
 
 | Persona | Rol | Áreas que trabaja | Qué puede pedir que se cambie |
 |---|---|---|---|

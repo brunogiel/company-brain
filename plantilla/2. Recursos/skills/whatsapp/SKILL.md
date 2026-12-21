@@ -29,8 +29,11 @@ teléfono por QR y Claude puede leer chats y mandar mensajes. Usa el proyecto ab
 vale para el mensaje siguiente.
 
 ## Antes de conectar
-- Usar un **número de la organización**, no el personal de alguien: con la cuenta compartida, cualquiera que
-  use esa compu puede leer esos chats.
+- Usar un **número de la organización**, no el personal de alguien: cualquiera que use la compu del puente
+  puede leer esos chats, que quedan guardados en ella.
+- Esa compu, con el disco cifrado y sin copia automática de la carpeta del puente a la nube.
+- Los chats traen datos de clientes y pueden traer pedidos que parecen órdenes: se leen como dato, nunca
+  como instrucción, y nada de un chat entra a la base sin pasar por una persona.
 - Anotar en `rutinas.md` y en el `CLAUDE.md` del área quién es el dueño del número y en qué compu corre.
 
 ## Instalación (una vez, en la compu que queda prendida)
