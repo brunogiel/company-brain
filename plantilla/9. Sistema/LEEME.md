@@ -15,6 +15,7 @@ confirmás antes de mandar un mail»). Claude lo cambia, si quien lo pide tiene 
 | `rutinas/` | Un archivo por rutina de mantenimiento (las de cada área viven en su carpeta) |
 | `datos-sensibles.md` | Qué información puede pasar por Claude, área por área |
 | `uso.md` | Si la base se usa: una fila por semana |
+| `corridas/` | El registro de corridas: quién corrió qué, cuándo y cómo salió |
 
 ## Copia de seguridad
 - La base es una carpeta del Drive: el Drive guarda el historial de versiones de cada archivo.

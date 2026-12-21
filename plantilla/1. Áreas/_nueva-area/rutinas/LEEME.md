@@ -22,7 +22,7 @@ Una rutina corre en la cuenta y la compu de quien la programó: si esa compu est
 - **Si falla:** <a quién avisa y cómo>
 - **Dueño · compu:** <nombre> · <compu donde está programada>
 - **Suplente:** <nombre que sabe volver a prenderla>
-- **Última corrida:** <fecha>
+- **Última corrida:** la toma el `mapa` del registro de corridas (`9. Sistema/corridas/`)
 - **Estado:** ⏸ armada, sin prender
 ```
 

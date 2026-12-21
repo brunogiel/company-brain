@@ -7,6 +7,7 @@ Solo lee nombres, fechas y el encabezado de cada SKILL.md. No abre archivos de t
 """
 import datetime as dt
 import html
+import json
 import os
 import re
 import sys
@@ -66,6 +67,24 @@ def skills_en(carpeta):
     return out
 
 
+def leer_corridas(base):
+    """Última corrida por skill y corridas con problemas de los últimos 7 días, desde 9. Sistema/corridas/."""
+    ultima, problemas = {}, []
+    hace7 = (dt.datetime.now() - dt.timedelta(days=7)).isoformat()
+    for f in sorted((base / SISTEMA / "corridas").glob("*.jsonl")):
+        for linea in f.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                c = json.loads(linea)
+            except ValueError:
+                continue
+            s = c.get("skill", "")
+            if s and c.get("cuando", "") > ultima.get(s, {}).get("cuando", ""):
+                ultima[s] = c
+            if c.get("resultado") != "ok" and c.get("cuando", "")[:19] >= hace7[:19]:
+                problemas.append(c)
+    return ultima, problemas
+
+
 def rutinas_en(carpeta):
     """Una rutina, un archivo: lee nombre, estado, dueño y última corrida de cada ficha."""
     if not carpeta.is_dir():
@@ -80,7 +99,9 @@ def rutinas_en(carpeta):
         def campo(nombre):
             m = re.search(rf"\*\*{nombre}:\*\*\s*(.+)$", texto, re.M)
             return m.group(1).replace("`", "").strip() if m else "-"
+        skill = re.search(r"skills/([^/`]+)/", campo("Skill que corre") + "/")
         out.append({"nombre": titulo.group(1).strip() if titulo else f.stem, "estado": campo("Estado"),
+                    "skill": skill.group(1) if skill else "",
                     "dueno": campo("Dueño · compu"), "ultima": campo("Última corrida"),
                     "ruta": str(f)})
     return out
@@ -112,13 +133,21 @@ def recorrer(base):
                and not str(f.relative_to(base)).startswith(("3.", ".git"))]
     inbox = next((c for c in base.iterdir() if c.is_dir() and c.name.startswith("0.")), None)
     pendientes_inbox = len([f for f in inbox.glob("*.md") if f.name != "INBOX.md"]) if inbox else 0
-    return areas, comunes, sistema, colados, pendientes_inbox, rutinas_base
+    ultima, problemas = leer_corridas(base)
+    for s in comunes + sistema + [s for a in areas for s in a["skills"]]:
+        c = ultima.get(s["name"])
+        s["corrida"] = f"{c['cuando'][:10]} · {c['quien']} · {c['resultado']}" if c else "sin corridas"
+    for r in rutinas_base + [r for a in areas for r in a["rutinas"]]:
+        c = ultima.get(r["skill"])
+        if c and c.get("disparo") == "rutina":
+            r["ultima"] = f"{c['cuando'][:10]} · {c['resultado']}"
+    return areas, comunes, sistema, colados, pendientes_inbox, rutinas_base, problemas
 
 
 def fila_skill(s, base):
     ruta = os.path.relpath(s["ruta"], base)
     estado = s["estado"] + (f" {s['prueba']}" if s["estado"] == "prueba" and s["prueba"] else "")
-    return f"| `{s['name']}` | {s['description']} | {estado or '-'} | {s['cambio']} | `{ruta}/` |"
+    return f"| `{s['name']}` | {s['description']} | {estado or '-'} | {s['cambio']} | {s.get('corrida', '-')} | `{ruta}/` |"
 
 
 def filas_rutinas(lista):
@@ -126,10 +155,10 @@ def filas_rutinas(lista):
     return cab + [f"| {r['nombre']} | {r['estado']} | {r['dueno']} | {r['ultima']} |" for r in lista]
 
 
-def escribir_md(base, areas, comunes, sistema, colados, pendientes_inbox, rutinas_base, hoy):
+def escribir_md(base, areas, comunes, sistema, colados, pendientes_inbox, rutinas_base, problemas, hoy):
     l = [f"# Mapa de la base", "",
          f"> Lo genera la skill `mapa` (`9. Sistema/skills/mapa/mapa.py`). No se edita a mano. Al {hoy}.", ""]
-    cab = ["| Skill | Qué hace | Estado | Último cambio | Dónde |", "|---|---|---|---|---|"]
+    cab = ["| Skill | Qué hace | Estado | Último cambio | Última corrida | Dónde |", "|---|---|---|---|---|---|"]
     for a in areas:
         l += [f"## {a['nombre']}", "", f"- STATUS: {a['status']}",
               f"- Conocimiento: {', '.join(a['conocimiento']) or 'vacío'}", ""]
@@ -142,11 +171,14 @@ def escribir_md(base, areas, comunes, sistema, colados, pendientes_inbox, rutina
     l += ["## Rutinas de la base", ""] + (filas_rutinas(rutinas_base) if rutinas_base else ["Ninguna."]) + [""]
     l += ["## Alertas", ""]
     l += [f"- Archivos de trabajo adentro de la base: {len(colados)}"] + [f"  - `{c}`" for c in colados[:20]]
-    l += [f"- Ítems en el Inbox: {pendientes_inbox}", ""]
+    l += [f"- Ítems en el Inbox: {pendientes_inbox}"]
+    l += [f"- Corridas con problemas en los últimos 7 días: {len(problemas)}"]
+    l += [f"  - {c['cuando'][:16]} · {c.get('skill')} · {c.get('quien')} · {'; '.join(c.get('problemas', []))}" for c in problemas[:20]]
+    l += [""]
     (base / SISTEMA / "mapa.md").write_text("\n".join(l), encoding="utf-8")
 
 
-def escribir_html(base, areas, comunes, sistema, colados, pendientes_inbox, rutinas_base, hoy):
+def escribir_html(base, areas, comunes, sistema, colados, pendientes_inbox, rutinas_base, problemas, hoy):
     e = html.escape
 
     def tarjetas(lista):
@@ -156,7 +188,7 @@ def escribir_html(base, areas, comunes, sistema, colados, pendientes_inbox, ruti
         for s in lista:
             badge = f'<span class="b {e(s["estado"] or "x")}">{e(s["estado"] or "sin estado")} {e(s["prueba"]) if s["estado"] == "prueba" else ""}</span>'
             out.append(f'<div class="t"><b>{e(s["name"])}</b>{badge}<p>{e(s["description"])}</p>'
-                       f'<small>cambió el {e(s["cambio"])}</small></div>')
+                       f'<small>cambió el {e(s["cambio"])} · última corrida: {e(s.get("corrida", "-"))}</small></div>')
         return '<div class="g">' + "".join(out) + "</div>"
 
     bloques = []
@@ -171,7 +203,9 @@ def escribir_html(base, areas, comunes, sistema, colados, pendientes_inbox, ruti
     bloques.append('<section><h2>Lo que corre solo</h2><table class="r"><tr><th>Rutina</th><th>Estado</th>'
                    '<th>Dueño · compu</th><th>Última corrida</th></tr>' + (filas or '<tr><td colspan="4">Ninguna.</td></tr>')
                    + '</table></section>')
-    alerta = (f'<p class="al">⚠ {len(colados)} archivo(s) de trabajo adentro de la base. Van afuera, con link.</p>'
+    alerta_corridas = (f'<p class="al">⚠ {len(problemas)} corrida(s) con problemas en los últimos 7 días.</p>'
+                       if problemas else '')
+    alerta = alerta_corridas + (f'<p class="al">⚠ {len(colados)} archivo(s) de trabajo adentro de la base. Van afuera, con link.</p>'
               if colados else '<p class="ok">✓ Ningún archivo de trabajo adentro de la base.</p>')
     total = sum(len(a["skills"]) for a in areas) + len(comunes) + len(sistema)
     pagina = f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
@@ -200,7 +234,7 @@ def main():
     datos = recorrer(base)
     escribir_md(base, *datos, hoy)
     escribir_html(base, *datos, hoy)
-    areas, comunes, sistema, colados, inbox, _ = datos
+    areas, comunes, sistema, colados, inbox, _, _ = datos
     print(f"mapa: {len(areas)} áreas · {sum(len(a['skills']) for a in areas) + len(comunes) + len(sistema)} skills · "
           f"{len(colados)} archivos de trabajo adentro · {inbox} en el Inbox")
     print(f"escrito: {base / SISTEMA / 'mapa.md'} y mapa.html")

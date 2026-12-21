@@ -31,15 +31,16 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
    una carpeta que existe. Skills a prueba con más de 30 días y menos de 3 usos.
 4. **[DET] Áreas:** `STATUS.md` sin tocar hace más de 14 días; áreas con `<...>` sin completar.
 5. **[DET] Rutinas:** cada archivo de rutina tiene dueño, suplente y estado; las marcadas ❌; las que no
-   corrieron cuando debían (última corrida vieja); las de un dueño que ya no está en la tabla de personas.
+   corrieron cuando debían (sin línea reciente en `9. Sistema/corridas/`); las de un dueño que ya no está en la tabla de personas.
 6. **[DET] Inbox:** ítems con más de 14 días.
 7. **[DET] Copias en conflicto:** archivos `(1).md` o con «conflict» en el nombre que deja el Drive cuando
    dos personas editan a la vez. Se propone cuál queda.
 8. **[DET] Cambios de la semana:** qué reglas, skills y archivos de `9. Sistema/` cambiaron y quién los pidió.
    Va primero en el reporte, para el dueño.
 9. **[DET] Inbox pendiente del dueño:** propuestas de cambio a `9. Sistema/`, raíz o Recursos que esperan su OK.
-10. **[DET] Tablero de uso:** cuántas conversaciones dejaron rastro esta semana (entradas nuevas en logs y
-    STATUS), cuántas correcciones se anotaron, qué skills se usaron y cuáles no, y qué STATUS tiene más de
+10. **[DET] Tablero de uso:** desde `9. Sistema/corridas/`: cuántas corridas hubo esta semana, de qué skills y
+    quién; cuáles salieron con problemas o fallaron (van arriba del reporte); cuántas correcciones se anotaron
+    en los logs; qué skills no se usaron, y qué STATUS tiene más de
     14 días. Se suma una fila a `9. Sistema/uso.md` (fecha y los cuatro números) para ver la tendencia.
 11. **[DET] Peso del `CLAUDE.md` raíz** en caracteres: hasta 30.000 sano; más, proponer mover secciones
    al `CLAUDE.md` del área (mover, nunca borrar).

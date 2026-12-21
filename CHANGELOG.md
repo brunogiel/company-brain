@@ -9,6 +9,9 @@
 - Copia de seguridad y cómo traer una versión nueva sin pisar lo propio.
 - Cuando la base es grande: permisos por área, logs por año, índice de conocimiento.
 - README: «Cuándo no conviene».
+- Registro de corridas en `9. Sistema/corridas/` (`registrar.py`): una línea JSON por corrida con quién,
+  qué skill, cuándo, resultado, problemas y archivos tocados. El `mapa` muestra la última corrida de cada skill
+  y las corridas con problemas; la auditoría las cuenta.
 - Rutinas: un archivo por rutina, sin lista aparte. La skill `mapa` arma la vista de todas, con estado, dueño
   y última corrida.
 

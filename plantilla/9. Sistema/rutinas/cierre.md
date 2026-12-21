@@ -6,5 +6,5 @@
 - **Si falla:** avisa al dueño
 - **Dueño · compu:** `<nombre>` · `<compu>`
 - **Suplente:** `<nombre>`
-- **Última corrida:** `<fecha>`
+- **Última corrida:** la toma el `mapa` del registro de corridas
 - **Estado:** ⏸ armada, sin prender

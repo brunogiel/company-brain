@@ -38,6 +38,7 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 | Una skill y su script | ✅ `skills/<skill>/` | Es motor |
 | Qué corre solo y cuándo | ✅ un archivo por rutina en `rutinas/` del área o de `9. Sistema/` | Es motor |
 | Dónde está cada planilla o carpeta de trabajo | ✅ `2. Recursos/enlaces.md` | Es puntero |
+| Quién corrió qué skill, cuándo y cómo salió | ✅ `9. Sistema/corridas/` (una línea por corrida) | Es trazabilidad |
 | Planilla, factura, presupuesto, PDF, export | 🚫 Drive de la empresa | Es resultado |
 | Una planilla nueva que crea una skill | 🚫 Drive de la empresa (+ su link en `enlaces.md`) | Es resultado |
 | Un chat viejo exportado | ✅ `3. Archivo/` | Es historia de cómo se trabajaba |

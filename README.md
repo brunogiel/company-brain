@@ -39,6 +39,7 @@ alguien técnico.
     ├── working-preferences.md   cómo quiere trabajar el equipo
     ├── arquitectura.md          qué va adentro y qué afuera
     ├── rutinas/                 una ficha por rutina de la base
+    ├── corridas/                quién corrió qué, cuándo y cómo salió
     └── skills/                  coach · mapa · crear-skill · cierre ·
                                  auditoria-semanal · ordenar · verificar
 ```
