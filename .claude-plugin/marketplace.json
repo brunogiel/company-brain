@@ -1,0 +1,17 @@
+{
+  "name": "company-brain",
+  "description": "Company Brain: la base de conocimiento de una empresa para trabajar con Claude.",
+  "owner": {
+    "name": "brunogiel",
+    "url": "https://github.com/brunogiel"
+  },
+  "plugins": [
+    {
+      "name": "company-brain",
+      "source": "./",
+      "description": "Company Brain: la base de conocimiento de una empresa para trabajar con Claude, con coach, mapa y rutinas.",
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  ]
+}

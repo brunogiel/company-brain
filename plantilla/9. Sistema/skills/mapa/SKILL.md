@@ -1,0 +1,53 @@
+---
+name: mapa
+description: >
+  Arma el mapa de la base: mapa.md (la fuente) y una página para ver toda la base de un vistazo,
+  con cada área, sus skills, rutinas y cuándo cambió cada cosa. Usalo cuando alguien diga "mapa",
+  "mostrame la base", "qué skills hay", "qué tenemos armado", "actualizá el mapa". Lo corre también
+  `cierre`.
+estado: prueba
+prueba: 0/4
+---
+
+# mapa · la base de un vistazo
+
+## Qué es
+Una foto de la base pensada para quien no abre carpetas: el dueño mira la página y ve qué hay, qué
+cambió y qué está a prueba. `mapa.md` es la fuente de verdad (lo lee Claude); `mapa.html` es el espejo
+para mirar.
+
+## Qué lee y escribe
+- **Lee:** nombres, fechas y el encabezado de cada `SKILL.md`. Nunca abre archivos de trabajo.
+- **Escribe:** `9. Sistema/mapa.md` y `9. Sistema/mapa.html`. Nada más.
+
+## Regla dura
+**El mapa no se edita a mano.** Si algo está mal en el mapa, se arregla la fuente (el `SKILL.md`, la
+carpeta) y se vuelve a correr.
+
+## Flujo
+1. **[DET]** Correr el script desde la base:
+   `python3 "9. Sistema/skills/mapa/mapa.py"`
+   Escribe los dos archivos e imprime un resumen (áreas, skills, archivos de trabajo colados, Inbox).
+2. **[LAT]** Si pidieron verlo, mostrar la página: abrir `9. Sistema/mapa.html` o, en Claude, publicarla
+   como artefacto para compartir el link con el dueño. Si ya existe ese artefacto, se actualiza el mismo.
+3. **[LAT]** Si el resumen marca archivos de trabajo adentro de la base, decirlo y proponer moverlos
+   (no se mueven sin OK).
+
+## Cómo se ve un buen resultado
+```
+mapa: 2 áreas · 10 skills · 0 archivos de trabajo adentro · 3 en el Inbox
+escrito: .../9. Sistema/mapa.md y mapa.html
+```
+
+## Cuándo NO usar
+- Para explicar cómo se usa la base: eso es el `coach` (que puede leer el mapa).
+
+## Señales de que salió bien
+- [ ] `mapa.md` y `mapa.html` tienen la fecha de hoy.
+- [ ] Cada skill del `CLAUDE.md` raíz aparece en el mapa.
+- [ ] Si hay archivos de trabajo colados, quedaron nombrados.
+
+## Período de prueba
+Al terminar cada uso real: contrastar con este `SKILL.md`, aplicar lo obvio, preguntar lo simple.
+
+Corridas:
