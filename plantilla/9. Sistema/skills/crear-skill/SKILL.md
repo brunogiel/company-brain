@@ -54,7 +54,9 @@ en ninguna nota, primero se escribe la nota (con `fuente:` y `validado:`) y desp
 9. **[DET] Escribir el `SKILL.md`** con la plantilla de abajo, `version: 1.0`, `estado: prueba` y `prueba: 0/N`
    (N = 3 si es simple · 4 si tiene script o la usa una rutina · 5 si toca algo de afuera).
    Las reglas se linkean a su nota de `conocimiento/`, no se copian.
-10. **[DET] Sumar la fila** en el `CLAUDE.md` raíz y en el del área. Anotar en el log del área.
+10. **[DET] Sumar la fila** en el `CLAUDE.md` del área y anotar en su log. La fila del `CLAUDE.md` raíz (y una
+    skill común en `2. Recursos/skills/`) las aprueba el dueño: si quien la arma no es el dueño, quedan
+    propuestas en `0. Inbox/`.
 11. **[LAT] Probarla** con los casos del paso 7 en una conversación nueva. Antes de darla por hecha,
     preguntá «¿cuándo usarías esta skill?»: si la respuesta no matchea las frases reales, ajustá el `description`.
 

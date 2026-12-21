@@ -141,7 +141,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <tr><td><b>8. Los permisos los pone el Drive</b></td><td>Una regla escrita se puede ignorar. Un permiso del Drive decide qué se sincroniza y qué ve cada persona.</td><td>Roles por área y una carpeta de sistema que solo edita el dueño. <span class="nuevo">nuevo en 0.3.0</span></td></tr>
 <tr><td><b>9. Se arranca chico y se suma de a poco</b></td><td>Una base que pide todo el primer día no se termina de instalar.</td><td>Se empieza con un área. Lo demás es opcional: el coach lo propone cuando hace falta.</td></tr>
 </table>
-<p>Los principios 3, 4 y 8 los sumó la versión 0.3.0. Las plataformas grandes de conocimiento empresarial resuelven lo mismo: el conocimiento es trazable, tiene fecha y respeta quién puede ver qué. Acá se hace con archivos y con los permisos del Drive, sin un servidor aparte.</p>
+<p>Los principios 3, 4 y 8, y la regla escrita una sola vez del principio 1, los sumó la versión 0.3.0. Las plataformas de conocimiento empresarial, como Glean, resuelven lo mismo: el conocimiento es trazable, tiene fecha y respeta quién puede ver qué. Acá se hace con archivos y con los permisos del Drive, sin un servidor aparte.</p>
 </section>
 
 <section id="muralla">
@@ -379,7 +379,7 @@ Se le avisa al cliente el mismo día. El mail sale con la plantilla «cheque rec
 1. «¿Cuándo vence la factura de un proveedor nuevo?» → a 30 días, salvo que el contrato diga otro plazo.
 2. «¿Le prometemos entrega en 24 horas?» → no; se dice «entre 2 y 3 días hábiles».</pre>
 <p>Nadie está obligado a escribirlas. El coach las sugiere cuando una skill se usa mucho o cuando se corrigió varias veces.</p>
-<h3>Las ocho skills que trae le enseñan al equipo a armar las suyas</h3>
+<h3>Las ocho skills que trae mantienen la base y ayudan a armar las del equipo</h3>
 <p>La base no trae skills de un rubro: esas las arma cada organización. Trae las que hacen que el equipo pueda armarlas solo y que la base no se desordene.</p>
 <table>
 <tr><th>Skill</th><th>Qué hace</th></tr>
@@ -441,7 +441,7 @@ Se le avisa al cliente el mismo día. El mail sale con la plantilla «cheque rec
 
 <div class="prop" id="proxima"><p><b>Lo nuevo de la 0.3.0, en detalle.</b> Las dos secciones que siguen explican los permisos por tipo de usuario y las piezas que mantienen confiable la base. El diseño de permisos está en <code>9. Sistema/permisos.md</code>.</p></div>
 <section id="permisos">
-<h2>Quién ve y quién cambia qué lo decide el Drive, no la prosa <span class="nuevo">nuevo en 0.3.0</span></h2>
+<h2>Quién ve y quién cambia qué lo decide el Drive <span class="nuevo">nuevo en 0.3.0</span></h2>
 <p>Una base compartida necesita tipos de usuario: no todos tienen que poder cambiar todo. Company Brain usa los permisos de Google Drive. Lo que cambia es cuánto ofrece el Drive según el plan de la organización.</p>
 <table>
 <tr><th></th><th>Cuentas de Gmail (Drive personal)</th><th>Google Workspace (unidad compartida)</th></tr>
@@ -492,7 +492,7 @@ Se le avisa al cliente el mismo día. El mail sale con la plantilla «cheque rec
 <p>Una base grande pero vieja, o llena de reglas que se contradicen, hace que Claude responda mal con total seguridad. Estas piezas mantienen confiable lo que la base ya sabe. Todas son opcionales y se suman de a una.</p>
 <h3>1. Las notas que vencen</h3>
 <p>Toda nota tiene su fecha. Una nota con <code>revisar cada</code> que pasó su plazo aparece en la auditoría del viernes, con su responsable. El mapa la muestra en amarillo. La revisa una persona: Claude no decide si una regla sigue valiendo.</p>
-<p class="small">La rutina nocturna (<code>dreaming</code>) no cubre esto: resume lo que cambió en el día. Hoy la auditoría mira si un <code>STATUS.md</code> quedó viejo, pero no las notas.</p>
+<p class="small">La rutina nocturna (<code>dreaming</code>) no cubre esto: resume lo que cambió en el día.</p>
 <h3>2. Las preguntas de prueba</h3>
 <p>Viven en cada skill (ver arriba). Se corren después de un cambio, y el resultado queda en el registro de corridas. Con el tiempo muestran si la base responde mejor o peor.</p>
 <h3>3. Contradicciones y preguntas sin respuesta</h3>

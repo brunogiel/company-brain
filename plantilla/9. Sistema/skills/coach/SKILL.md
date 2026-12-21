@@ -163,6 +163,20 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
 5. **[DET]** Sacarla de las tablas «Quién tiene acceso» de cada área (y de `9. Sistema/permisos.md` y la tabla de personas si está).
 6. **[LAT]** Recordarle al dueño que saque los permisos del Drive y de la cuenta de Claude.
 
+## Modo 4 · Cuando llega alguien o se cierra un área
+
+**Llega alguien:**
+1. **[LAT]** Con el dueño o el responsable: qué área trabaja, qué rol tiene y si edita o solo lee.
+2. **[DET]** Sumarlo a la tabla de personas y a «Quién tiene acceso» del área (los cambia el dueño o el
+   responsable de esa área). El dueño le da el acceso en el Drive y su asiento de Claude.
+3. **[LAT]** Primera conversación con la persona: qué hace la base, qué tiene su área, qué acceso tiene y qué
+   tres skills le van a servir primero.
+
+**Se cierra un área:**
+1. **[LAT]** Con el dueño: a qué área pasa cada skill, rutina y enlace que sigue sirviendo.
+2. **[DET]** Mover lo que sigue a su área nueva; las rutinas del área se apagan (⏸) o se reprograman.
+3. **[DET]** La carpeta del área va a `3. Archivo/` y su fila sale del `CLAUDE.md` raíz. Se anota en el log.
+
 ## Cuándo NO usar
 - Para hacer una tarea del área (un pago, una carga): eso es la skill del área.
 - Para arreglar la base entera de una: eso es `auditoria-semanal`, que propone de a poco.

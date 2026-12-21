@@ -93,6 +93,8 @@ def main():
         linea["version"] = a.version
     if a.leyo:
         linea["leyo"] = filtrar_leyo(a.leyo, raiz)
+    if a.escribio:
+        linea["escribio"] = filtrar_leyo(a.escribio, raiz)
     carpeta = raiz / "9. Sistema" / "corridas"
     destino = carpeta / f"{ahora:%Y-%m}-{slug(a.quien)}.jsonl"
     with destino.open("a", encoding="utf-8") as f:

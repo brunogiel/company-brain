@@ -1,7 +1,7 @@
 # working-preferences.md · cómo quiere trabajar el equipo con Claude
 
 > Lo que más cambia los resultados, y casi nadie lo escribe. Las líneas vienen con un default
-> sensato para una empresa: cambialas si no son las de ustedes. Lo que está con `<...>` se
+> sensato para una organización: cambialas si no son las de ustedes. Lo que está con `<...>` se
 > completa al instalar, con el coach.
 
 ## Idioma y tono
@@ -17,7 +17,7 @@
 ## Lo que nunca sale sin OK de una persona
 - Un mail, un mensaje o un WhatsApp a alguien de afuera: se arma el borrador y lo manda una persona.
 - Un pago, una transferencia o cualquier cosa con plata.
-- Cargar, editar o borrar algo en un sistema de la empresa (ERP, banco, planillas compartidas).
+- Cargar, editar o borrar algo en un sistema de la organización (ERP, banco, planillas compartidas).
 - Borrar, mover o renombrar archivos de trabajo.
 - Cambios en `9. Sistema/`, en el `CLAUDE.md` raíz o en `2. Recursos/`: solo los aprueba el dueño.
 

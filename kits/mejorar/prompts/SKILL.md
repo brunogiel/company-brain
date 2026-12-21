@@ -18,7 +18,7 @@ como un único texto que se sostiene solo. No hace la tarea: arma el mensaje que
 
 ## Qué lee y escribe
 - **Lee:** el pedido y lo que la persona pegó. Si es una skill, su `SKILL.md`. Si hace falta
-  contexto de la empresa, el `CLAUDE.md` del área.
+  contexto de la organización, el `CLAUDE.md` del área.
 - **Escribe:** nada en archivos. Devuelve el texto en el chat, más una línea aparte con lo que asumió.
 
 ## Regla dura

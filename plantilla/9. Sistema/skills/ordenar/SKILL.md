@@ -55,7 +55,7 @@ Carpeta: Facturas proveedores 2026 · 214 archivos
 ```
 
 ## Cuándo NO usar
-- Para reorganizar todo el Drive de la empresa de una: se va de a una carpeta.
+- Para reorganizar todo el Drive de la organización de una: se va de a una carpeta.
 - Para borrar: eso lo hace una persona desde `_borrar/`.
 
 ## Señales de que salió bien

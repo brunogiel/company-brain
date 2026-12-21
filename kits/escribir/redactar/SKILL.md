@@ -3,7 +3,7 @@ name: redactar
 description: >
   Escribe textos con la voz de la organización: mails, mensajes, avisos, posts, respuestas a clientes
   o proveedores. Usalo cuando alguien diga "redactá", "escribime un mail para", "contestá este mail",
-  "armame un texto", "respondé esto", "pasalo al tono de la empresa", "ayudame a escribir". La primera
+  "armame un texto", "respondé esto", "pasalo al tono de la organización", "ayudame a escribir". La primera
   vez arma `2. Recursos/voz.md` con textos reales de la organización y lo deja a aprobación del dueño.
 version: 1.0
 estado: prueba
@@ -48,7 +48,7 @@ solo el dueño: si otra persona propone un ajuste, queda en `0. Inbox/`.
 
 ## Plantilla de `voz.md`
 ```
-# voz.md · cómo escribe <Empresa>
+# voz.md · cómo escribe <Organización>
 Tratamiento: <vos / usted>   Registro: <cercano / formal>   Idioma: <variante>
 Frases: <cortas, directas>   Apertura típica: <...>   Cierre típico: <...>
 Usar: <palabras y giros propios>     Evitar: <palabras que no van>

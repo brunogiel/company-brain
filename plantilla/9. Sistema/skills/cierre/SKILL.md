@@ -63,7 +63,7 @@ No toca `log-decisiones.md`, `conocimiento/`, skills ni `9. Sistema/`: eso lo co
 
 ## Cómo se ve un buen resultado
 ```
-<Empresa> Brain/
+<Organización> Brain/
 ├── 1. Áreas/Administración/
 │   ├── ✏️ STATUS.md            «al 15-ene: la rutina de saldos anda a mano; falta prenderla»
 │   ├── ✏️ log-decisiones.md    «15-ene: los pagos llevan CUIT (lo pidió el dueño)»

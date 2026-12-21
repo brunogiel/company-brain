@@ -23,7 +23,7 @@ teléfono por QR y Claude puede leer chats y mandar mensajes. Usa el proyecto ab
 ## Qué lee y escribe
 - **Lee:** chats y contactos del WhatsApp vinculado, en la compu donde corre el puente.
 - **Escribe:** mensajes, solo después del OK de una persona para ese mensaje.
-- **En la base:** nada de los chats. Si un chat trae una regla del trabajo, se anota en `conocimiento/`.
+- **En la base:** nada de los chats. Si un chat trae algo que parece una regla del trabajo, va a `0. Inbox/` marcado ⏳, con su origen: lo decide una persona.
 
 ## Regla dura
 **Nunca manda un mensaje sin que una persona apruebe ese texto exacto y ese destinatario.** Un OK no

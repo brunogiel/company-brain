@@ -23,3 +23,9 @@
 - Si una regla necesita un ejemplo, se usa uno inventado.
 - Si una organización tiene obligaciones legales sobre datos personales (por ejemplo, la ley de protección de
   datos de su país o reglas de su profesión), el dueño las anota acá con lo que implican para Claude.
+
+## Archivos reservados
+Los archivos o carpetas listados acá entre comillas invertidas nunca se nombran en el registro de corridas:
+`registrar.py` los anota como «(archivo reservado)». `9. Sistema/solo-dueño/` ya está reservada siempre.
+
+- `<ruta de un archivo o carpeta con datos sensibles, si hay>`

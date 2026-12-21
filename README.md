@@ -34,7 +34,9 @@ sabe dónde viven y apunta a ellos.
 5. **Cada cosa tiene dueño.** Lo que es de todos no lo actualiza nadie.
 6. **Una persona aprueba lo que sale y lo que cambia reglas.** Claude arma borradores; una rutina no cambia reglas.
 7. **Toda corrida deja rastro.** Así «¿corrió anoche?» tiene respuesta.
-8. **Los permisos los pone el Drive.** Una regla escrita se puede ignorar; un permiso decide qué se sincroniza.
+8. **Los permisos los pone el Drive.** Una regla escrita se puede ignorar; un permiso decide qué ve cada uno
+   y qué se sincroniza. Ojo: con cuentas de Gmail un Editor puede borrar, y Claude escribe en la copia local
+   aunque el Drive no sincronice. Detalle en [`permisos.md`](plantilla/9.%20Sistema/permisos.md).
 9. **Se arranca chico y se suma de a poco.** Un área primero; lo demás es opcional y lo propone el coach.
 
 ## La muralla: qué entra y qué no
@@ -61,7 +63,7 @@ de cada área. La guía completa: [`plantilla/9. Sistema/arquitectura.md`](plant
 │   ├── enlaces.md            lo que usan todas las áreas
 │   ├── conexiones.md         con qué se conecta Claude y con qué permiso
 │   ├── glosario.md
-│   └── skills/               las comunes (hoy, WhatsApp por QR)
+│   └── skills/               las comunes: por ahora, la de WhatsApp por QR
 ├── 3. Archivo/               chats viejos, plugins migrados
 └── 9. Sistema/               lo edita solo el dueño
     ├── working-preferences.md   cómo quiere trabajar el equipo
@@ -82,6 +84,14 @@ de cada área. La guía completa: [`plantilla/9. Sistema/arquitectura.md`](plant
 Un ejemplo con el mail: Claude lee, la skill del área sigue sus reglas, arma el borrador, y lo manda una persona.
 
 ![El flujo de un mail en cinco pasos](docs/img/un-mail.svg)
+
+## Cuándo no conviene
+- **Si el equipo usa Claude solo en el navegador o el celu** y no va a abrir Claude Code en una compu: con
+  los Proyectos de Claude (instrucciones y archivos compartidos en la web) probablemente alcanza.
+- **Si nadie va a hacerse cargo:** la base necesita un dueño que mire la auditoría una vez por semana.
+- **Si las tareas con Claude son sueltas** y no se repiten: sin tareas que se repiten no hay skills que armar.
+- **Si la información vive en una base de datos o un sistema** y lo que se necesita es consultarla: eso es una
+  conexión a ese sistema, no una carpeta de archivos.
 
 ## Antes de instalar
 - **Una cuenta de Claude por persona**, de pago y con acceso a Claude Code. Para un equipo, el plan Team
@@ -148,18 +158,12 @@ En [`kits/`](kits/LEEME.md) hay skills que se suman cuando hacen falta:
 | Reuniones | transcribir, minutas, panel |
 | Mejorar la base | evaluar-skill, retro, dreaming, prompts |
 
-## Cuándo no conviene
-- **Si el equipo usa Claude solo en el navegador o el celu** y no va a abrir Claude Code en una compu: con
-  los Proyectos de Claude (instrucciones y archivos compartidos en la web) probablemente alcanza.
-- **Si nadie va a hacerse cargo:** la base necesita un dueño que mire la auditoría una vez por semana.
-- **Si las tareas con Claude son sueltas** y no se repiten: sin tareas que se repiten no hay skills que armar.
-- **Si la información vive en una base de datos o un sistema** y lo que se necesita es consultarla: eso es una
-  conexión a ese sistema, no una carpeta de archivos.
-
 ## Lo que no hace (todavía)
 - Las rutinas corren en la compu de quien las programó: si esa compu está apagada, no corren.
 - Desde el celu o el navegador se consulta, pero la base se trabaja desde Claude Code en una compu.
-- Las skills nacen a prueba y se aprueban con uso real. Esta versión no trae casos medidos todavía.
+- Las skills nacen a prueba y se aprueban con uso real. Esta versión no trae resultados medidos en una organización todavía.
+- Con cuentas de Gmail no hay rol que edite sin borrar: lo cubren el historial de versiones del Drive y una copia mensual.
+- Las conexiones (mail, planillas, un ERP) se arman con los conectores de Claude; la plantilla no trae recetas paso a paso para cada sistema.
 - WhatsApp usa una conexión no oficial: hay riesgo de que bloqueen el número.
 
 ## Si hacés un fork

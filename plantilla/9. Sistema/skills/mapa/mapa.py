@@ -137,7 +137,7 @@ def tablas_md(texto):
 
 def seccion_md(texto, titulo):
     """El texto de la sección `## titulo` (hasta el próximo ##), o ''."""
-    m = re.search(rf"^##\s+{re.escape(titulo)}\s*$", texto, re.M | re.I)
+    m = re.search(rf"^##\s+{re.escape(titulo)}\b[^\n]*$", texto, re.M | re.I)
     if not m:
         return ""
     resto = texto[m.end():]
@@ -187,23 +187,40 @@ def encabezado_nota(path):
     return datos, bool(m)
 
 
+def plazo_en_dias(texto):
+    """«90», «90 días», «3 meses», «2 semanas», «1 año» → días. Sin número → 0."""
+    m = re.search(r"(\d+)\s*([a-záéíóú]*)", (texto or "").lower())
+    if not m:
+        return 0
+    n, unidad = int(m.group(1)), m.group(2)
+    if unidad.startswith("sem"):
+        return n * 7
+    if unidad.startswith("mes"):
+        return n * 30
+    if unidad.startswith("a"):
+        return n * 365
+    return n
+
+
 def leer_notas(archivos, area, hoy):
     """Notas de conocimiento: fecha validado, plazo de revisión y si tienen fuente."""
     out = []
     for f in archivos:
         d, _ = encabezado_nota(f)
         validado = re.search(r"\d{4}-\d{2}-\d{2}", d.get("validado", ""))
-        plazo = re.search(r"\d+", d.get("revisar cada", ""))
         nota = {"nombre": f.stem, "area": area, "validado": validado.group(0) if validado else "",
-                "plazo": int(plazo.group(0)) if plazo else 0, "fuente": bool(d.get("fuente", "").strip()),
-                "vencida": False, "dias": 0}
-        if nota["validado"] and nota["plazo"]:
+                "plazo": plazo_en_dias(d.get("revisar cada", "")), "fuente": bool(d.get("fuente", "").strip()),
+                "vencida": False, "dias": 0,
+                "fecha_rara": bool(d.get("validado", "").strip()) and not validado}
+        if nota["validado"]:
             try:
-                vence = dt.date.fromisoformat(nota["validado"]) + dt.timedelta(days=nota["plazo"])
+                fecha = dt.date.fromisoformat(nota["validado"])
+            except ValueError:
+                nota["fecha_rara"], fecha = True, None
+            if fecha and nota["plazo"]:
+                vence = fecha + dt.timedelta(days=nota["plazo"])
                 nota["dias"] = (hoy - vence).days
                 nota["vencida"] = nota["dias"] > 0
-            except ValueError:
-                pass
         out.append(nota)
     return out
 
@@ -526,7 +543,8 @@ def main():
     notas = todas_las_notas(areas, extra)
     print(f"mapa: {len(areas)} áreas · {sum(len(a['skills']) for a in areas) + len(comunes) + len(sistema)} skills · "
           f"{len(colados)} archivos de trabajo adentro · {inbox} en el Inbox · "
-          f"{sum(n['vencida'] for n in notas)} notas vencidas · {sum(not n['fuente'] for n in notas)} sin fuente")
+          f"{sum(n['vencida'] for n in notas)} notas vencidas · {sum(not n['fuente'] for n in notas)} sin fuente"
+          + (f" · {sum(n['fecha_rara'] for n in notas)} con fecha que no se entiende (usar AAAA-MM-DD)" if any(n['fecha_rara'] for n in notas) else ""))
     print(f"escrito: {base / SISTEMA / 'mapa.md'} y mapa.html")
     if args.personas:
         c = escribir_personas(base, areas, rutinas_base, hoy)
