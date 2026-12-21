@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 · 2026-12-21
+Sale de probar la base con cinco organizaciones inventadas.
+- **La lección viene adentro de la base** (`9. Sistema/leccion.html`) y suma una sección sobre las páginas.
+- **`coach` 1.1:** muestra la lección, el mapa y los permisos, de a una página; dice cuánto falta; decide los datos
+  sensibles de cada área antes de la primera skill; pide links del Drive en vez de rutas de la compu.
+- **`cierre` 1.1:** si `9. Sistema/` es de solo lectura para quien cierra, termina bien y avisa que falta el mapa.
+- **`mapa` 1.1:** ya no corta con un error sin permiso de escritura; cuenta los ítems de la lista del Inbox; nombra
+  los archivos de trabajo que se colaron y reconoce más tipos; arregla comillas y rutinas sin corridas.
+
 ## 0.3.0 · 2026-12-21
 - **Notas con fuente y fecha:** cada nota de `conocimiento/` dice de dónde salió (`fuente:`, obligatoria) y
   cuándo se validó (`validado:`, la pone Claude al crearla). `revisar cada:` es opcional. La auditoría lista

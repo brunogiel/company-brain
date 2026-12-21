@@ -5,7 +5,7 @@ description: >
   estado al STATUS, cómo se hace algo a conocimiento/, lo suelto al Inbox, y deja el mapa al día.
   Usalo cuando alguien diga "chau", "cierre", "cerrá el día", "documentá", "guardá lo que hicimos", "no perdamos
   esto", "dejalo asentado". Buena candidata a rutina (lun a vie al final del día).
-version: 1.0
+version: 1.1
 estado: prueba
 prueba: 0/4
 ---
@@ -57,7 +57,8 @@ No toca `log-decisiones.md`, `conocimiento/`, skills ni `9. Sistema/`: eso lo co
    claves en lo que se va a escribir. Si aparecen, se sacan o se reemplazan por un ejemplo inventado.
 5. **[DET]** Escribir. Se anota el **estado** («la carga no se hizo porque faltaba la factura»), nunca
    una orden suelta («cargá la factura»): una orden vieja anotada como pendiente se ejecuta sola un mes después.
-6. **[DET]** Correr la skill `mapa` para que el mapa quede al día.
+6. **[DET]** Correr la skill `mapa` para que el mapa quede al día. Si contesta «mapa sin actualizar» porque
+   `9. Sistema/` es de solo lectura para esta persona, el cierre salió bien igual: se dice en una línea y sigue.
 7. **[DET]** Cerrar con el árbol de lo tocado: solo las carpetas con cambios, y al lado qué quedó.
    Marcas: 🆕 creado · ✏️ editado · ⏳ propuesto, espera OK.
 
@@ -79,7 +80,7 @@ No toca `log-decisiones.md`, `conocimiento/`, skills ni `9. Sistema/`: eso lo co
 ## Señales de que salió bien
 - [ ] Cada cosa quedó en un solo lugar, sin duplicar.
 - [ ] Ningún archivo de trabajo entró a la base.
-- [ ] El mapa quedó regenerado.
+- [ ] El mapa quedó regenerado, o se dijo que lo actualiza el dueño.
 - [ ] Lo que necesita OK quedó marcado ⏳ y no escrito.
 
 ## Período de prueba

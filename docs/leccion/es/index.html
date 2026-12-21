@@ -44,7 +44,7 @@ details p{margin-top:6px}
 .prop{background:var(--ambf);border:1px solid #e5c98c;border-radius:12px;padding:14px 18px;margin-top:16px}
 .prop p{max-width:none}
 footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:var(--soft);font-size:13px}
-@media (max-width:640px){h1{font-size:27px}body{font-size:16px}table{font-size:14px}}
+@media (max-width:640px){h1{font-size:27px}body{font-size:16px}table{font-size:14px;display:block;overflow-x:auto}}
 @media print{@page{size:A4;margin:15mm}body{background:#fff}.toc{display:none}section,.box,svg,pre,table,.destilado,.glos div{break-inside:avoid}}
 </style></head>
 <body><div class="wrap">
@@ -68,7 +68,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <li><b>Qué decide el dueño:</b> quién es el dueño de la base y su suplente, con qué área se arranca, quién edita y quién solo lee, y qué conexiones se habilitan.</li>
 </ul></div>
 <ul class="toc">
-<li><a href="#que-es">Qué es</a></li><li><a href="#palabras">Siete palabras</a></li><li><a href="#principios">Los principios</a></li><li><a href="#muralla">Adentro y afuera</a></li><li><a href="#arquitectura">Cómo funciona</a></li><li><a href="#carpetas">Las carpetas</a></li><li><a href="#skills">Las skills</a></li><li><a href="#dia">Un día</a></li><li><a href="#instalar">Instalar</a></li><li><a href="#permisos">Permisos · 0.3.0</a></li><li><a href="#confianza">Confianza · 0.3.0</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#repaso">Repaso</a></li>
+<li><a href="#que-es">Qué es</a></li><li><a href="#palabras">Siete palabras</a></li><li><a href="#principios">Los principios</a></li><li><a href="#muralla">Adentro y afuera</a></li><li><a href="#arquitectura">Cómo funciona</a></li><li><a href="#carpetas">Las carpetas</a></li><li><a href="#skills">Las skills</a></li><li><a href="#dia">Un día</a></li><li><a href="#instalar">Instalar</a></li><li><a href="#paginas">Las páginas · 0.3.1</a></li><li><a href="#permisos">Permisos · 0.3.0</a></li><li><a href="#confianza">Confianza · 0.3.0</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#repaso">Repaso</a></li>
 </ul>
 <div class="prop"><p><b>Versión 0.3.0.</b> Lo marcado <span class="nuevo">nuevo en 0.3.0</span> se sumó en esta versión: fuente y fecha en cada nota, versión de cada skill, enlaces por área, permisos con el Drive y las piezas que mantienen confiable la base.</p></div>
 
@@ -425,7 +425,7 @@ Se le avisa al cliente el mismo día. El mail sale con la plantilla «cheque rec
 <ol>
 <li>Bajar el repo <a href="https://github.com/brunogiel/company-brain">github.com/brunogiel/company-brain</a> y copiar su carpeta <code>plantilla/</code> a la carpeta compartida, con el nombre <code>&lt;Organización&gt; Brain</code>.</li>
 <li>En cada compu: abrir la app de Claude, ir a la pestaña Code y abrir esa carpeta.</li>
-<li>Escribir «coach». El coach guía el resto: completar el <code>CLAUDE.md</code>, armar las áreas, hacer un barrido de las carpetas de trabajo para armar los enlaces de cada área y mudar los chats que ya se usan.</li>
+<li>Escribir «coach». El coach muestra esta lección, guía el resto de a un paso y va mostrando cómo queda la base: completar el <code>CLAUDE.md</code>, armar las áreas, hacer un barrido de las carpetas de trabajo para armar los enlaces de cada área y mudar los chats que ya se usan.</li>
 </ol>
 <h3>Cómo saber que quedó</h3>
 <ul>
@@ -440,6 +440,26 @@ Se le avisa al cliente el mismo día. El mail sale con la plantilla «cheque rec
 </section>
 
 <div class="prop" id="proxima"><p><b>Lo nuevo de la 0.3.0, en detalle.</b> Las dos secciones que siguen explican los permisos por tipo de usuario y las piezas que mantienen confiable la base. El diseño de permisos está en <code>9. Sistema/permisos.md</code>.</p></div>
+<section id="paginas">
+<h2>La base trae tres páginas para mirar, y el coach las muestra de a una <span class="nuevo">nuevo en 0.3.1</span></h2>
+<p>La base es de archivos de texto, que Claude lee muy bien. Para las personas hay tres páginas que se abren en el navegador. En Claude, una página así se llama <b>artefacto</b>: algo que Claude arma para mirar o compartir con un link, aparte de la conversación.</p>
+<svg viewBox="0 0 760 170" role="img" aria-label="Los archivos de la base pasan por la skill mapa, que arma la página para mirar. Si algo está mal en la página, se corrige el archivo.">
+<rect x="8" y="30" width="200" height="90" rx="12" fill="#e1efed" stroke="#0f6e6a"/><text x="108" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#0b4f4c">Los archivos</text><text x="108" y="84" text-anchor="middle" font-size="13" fill="#1c2427">áreas, skills, enlaces,</text><text x="108" y="102" text-anchor="middle" font-size="13" fill="#1c2427">personas y rutinas</text>
+<rect x="290" y="30" width="180" height="90" rx="12" fill="#fff" stroke="#d5dad6"/><text x="380" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2427">La skill mapa</text><text x="380" y="92" text-anchor="middle" font-size="13" fill="#56626a">los lee y arma la página</text>
+<rect x="552" y="30" width="200" height="90" rx="12" fill="#fbf1dc" stroke="#e5c98c"/><text x="652" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#6b4600">La página</text><text x="652" y="84" text-anchor="middle" font-size="13" fill="#1c2427">una foto de ese día,</text><text x="652" y="102" text-anchor="middle" font-size="13" fill="#1c2427">para mirar</text>
+<path d="M214 75h66M272 69l9 6-9 6M476 75h66M534 69l9 6-9 6" fill="none" stroke="#0f6e6a" stroke-width="2"/>
+<path d="M652 126v22H108v-18M102 138l6-9 6 9" fill="none" stroke="#8a5a00" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="240" y="138" width="280" height="22" fill="#f5f6f3"/><text x="380" y="154" text-anchor="middle" font-size="13" fill="#6b4600">¿algo está mal? se corrige el archivo</text>
+</svg>
+<table>
+<tr><th>Página</th><th>Qué muestra</th><th>Cuándo la muestra el coach</th><th>Quién la ve</th></tr>
+<tr><td>La lección</td><td>Esta explicación. Viene adentro de la base, en <code>9. Sistema</code></td><td>Al empezar</td><td>Todos</td></tr>
+<tr><td>El mapa</td><td>Áreas, skills, enlaces, lo que corre solo y lo que falta completar, en ámbar</td><td>Con la primera área armada</td><td>Todos</td></tr>
+<tr><td>Personas y permisos</td><td>Quién es quién, qué puede cambiar y qué rutinas cuida</td><td>Al ordenar los permisos</td><td>Solo el dueño</td></tr>
+</table>
+<p style="margin-top:14px">El mapa y la página de personas no se corrigen a mano: se corrige el archivo y se vuelve a pedir «mapa». La de personas muestra lo que está escrito en la base; el permiso real lo pone el Drive.</p>
+<div class="box"><p><b>Para compartirlas.</b> Las páginas son archivos comunes: se abren con doble clic. Si se le pide a Claude que publique el mapa como artefacto, queda con un link privado, y quien lo creó decide a quién se lo comparte.</p></div>
+</section>
+
 <section id="permisos">
 <h2>Quién ve y quién cambia qué lo decide el Drive <span class="nuevo">nuevo en 0.3.0</span></h2>
 <p>Una base compartida necesita tipos de usuario: no todos tienen que poder cambiar todo. Company Brain usa los permisos de Google Drive. Lo que cambia es cuánto ofrece el Drive según el plan de la organización.</p>
