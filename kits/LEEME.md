@@ -12,7 +12,7 @@ El `coach` las ofrece cuando ve que sirven («¿querés que sumemos el kit de re
 ## Cómo se instala una skill de un kit
 1. Copiar la carpeta de la skill a `2. Recursos/skills/` de la base.
 2. Sumar su fila (frase → skill) a la tabla **Skills** del `CLAUDE.md` raíz.
-3. Si es una rutina (como `dreaming`), sumar también su fila a `9. Sistema/rutinas.md`, apagada (⏸).
+3. Si es una rutina (como `dreaming`), crear también su archivo en `9. Sistema/rutinas/`, apagada (⏸).
 4. Probarla con un caso real. Nace a prueba, como cualquier skill.
 
 Todo lo de `2. Recursos/` y el `CLAUDE.md` raíz lo aprueba el dueño.

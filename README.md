@@ -38,7 +38,7 @@ alguien técnico.
 └── 9. Sistema/               no se toca a mano
     ├── working-preferences.md   cómo quiere trabajar el equipo
     ├── arquitectura.md          qué va adentro y qué afuera
-    ├── rutinas.md               todo lo que corre solo
+    ├── rutinas/                 una ficha por rutina de la base
     └── skills/                  coach · mapa · crear-skill · cierre ·
                                  auditoria-semanal · ordenar · verificar
 ```

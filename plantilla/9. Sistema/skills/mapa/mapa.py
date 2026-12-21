@@ -66,6 +66,26 @@ def skills_en(carpeta):
     return out
 
 
+def rutinas_en(carpeta):
+    """Una rutina, un archivo: lee nombre, estado, dueño y última corrida de cada ficha."""
+    if not carpeta.is_dir():
+        return []
+    out = []
+    for f in sorted(carpeta.glob("*.md")):
+        if f.name == "LEEME.md":
+            continue
+        texto = f.read_text(encoding="utf-8", errors="replace")
+        titulo = re.search(r"^#\s+(.+)$", texto, re.M)
+
+        def campo(nombre):
+            m = re.search(rf"\*\*{nombre}:\*\*\s*(.+)$", texto, re.M)
+            return m.group(1).replace("`", "").strip() if m else "-"
+        out.append({"nombre": titulo.group(1).strip() if titulo else f.stem, "estado": campo("Estado"),
+                    "dueno": campo("Dueño · compu"), "ultima": campo("Última corrida"),
+                    "ruta": str(f)})
+    return out
+
+
 def recorrer(base):
     areas = []
     carpeta_areas = next((c for c in base.iterdir() if c.is_dir() and c.name.startswith("1.")), None)
@@ -74,8 +94,7 @@ def recorrer(base):
             if not area.is_dir() or area.name.startswith(("_", ".")):
                 continue
             status = area / "STATUS.md"
-            rutinas = sorted(r.stem for r in (area / "rutinas").glob("*.md") if r.name != "LEEME.md") \
-                if (area / "rutinas").is_dir() else []
+            rutinas = rutinas_en(area / "rutinas")
             areas.append({
                 "nombre": area.name,
                 "status": fecha(status) if status.exists() else "sin STATUS",
@@ -87,12 +106,13 @@ def recorrer(base):
     recursos = next((c for c in base.iterdir() if c.is_dir() and c.name.startswith("2.")), None)
     comunes = skills_en(recursos / "skills") if recursos else []
     sistema = skills_en(base / SISTEMA / "skills")
+    rutinas_base = rutinas_en(base / SISTEMA / "rutinas")
     colados = [str(f.relative_to(base)) for f in base.rglob("*")
                if f.is_file() and f.suffix.lower() in ARCHIVOS_DE_TRABAJO
                and not str(f.relative_to(base)).startswith(("3.", ".git"))]
     inbox = next((c for c in base.iterdir() if c.is_dir() and c.name.startswith("0.")), None)
     pendientes_inbox = len([f for f in inbox.glob("*.md") if f.name != "INBOX.md"]) if inbox else 0
-    return areas, comunes, sistema, colados, pendientes_inbox
+    return areas, comunes, sistema, colados, pendientes_inbox, rutinas_base
 
 
 def fila_skill(s, base):
@@ -101,25 +121,32 @@ def fila_skill(s, base):
     return f"| `{s['name']}` | {s['description']} | {estado or '-'} | {s['cambio']} | `{ruta}/` |"
 
 
-def escribir_md(base, areas, comunes, sistema, colados, pendientes_inbox, hoy):
+def filas_rutinas(lista):
+    cab = ["| Rutina | Estado | Dueño · compu | Última corrida |", "|---|---|---|---|"]
+    return cab + [f"| {r['nombre']} | {r['estado']} | {r['dueno']} | {r['ultima']} |" for r in lista]
+
+
+def escribir_md(base, areas, comunes, sistema, colados, pendientes_inbox, rutinas_base, hoy):
     l = [f"# Mapa de la base", "",
          f"> Lo genera la skill `mapa` (`9. Sistema/skills/mapa/mapa.py`). No se edita a mano. Al {hoy}.", ""]
     cab = ["| Skill | Qué hace | Estado | Último cambio | Dónde |", "|---|---|---|---|---|"]
     for a in areas:
         l += [f"## {a['nombre']}", "", f"- STATUS: {a['status']}",
-              f"- Rutinas: {', '.join(a['rutinas']) or 'ninguna'}",
               f"- Conocimiento: {', '.join(a['conocimiento']) or 'vacío'}", ""]
+        if a["rutinas"]:
+            l += ["Rutinas:", ""] + filas_rutinas(a["rutinas"]) + [""]
         l += (cab + [fila_skill(s, base) for s in a["skills"]] + [""]) if a["skills"] else ["Sin skills todavía.", ""]
     l += ["## Skills comunes (2. Recursos)", ""]
     l += (cab + [fila_skill(s, base) for s in comunes] + [""]) if comunes else ["Ninguna.", ""]
     l += ["## Skills de la base (9. Sistema)", ""] + cab + [fila_skill(s, base) for s in sistema] + [""]
+    l += ["## Rutinas de la base", ""] + (filas_rutinas(rutinas_base) if rutinas_base else ["Ninguna."]) + [""]
     l += ["## Alertas", ""]
     l += [f"- Archivos de trabajo adentro de la base: {len(colados)}"] + [f"  - `{c}`" for c in colados[:20]]
     l += [f"- Ítems en el Inbox: {pendientes_inbox}", ""]
     (base / SISTEMA / "mapa.md").write_text("\n".join(l), encoding="utf-8")
 
 
-def escribir_html(base, areas, comunes, sistema, colados, pendientes_inbox, hoy):
+def escribir_html(base, areas, comunes, sistema, colados, pendientes_inbox, rutinas_base, hoy):
     e = html.escape
 
     def tarjetas(lista):
@@ -135,10 +162,15 @@ def escribir_html(base, areas, comunes, sistema, colados, pendientes_inbox, hoy)
     bloques = []
     for a in areas:
         bloques.append(f'<section><h2>{e(a["nombre"])}</h2><p class="m">Estado al {e(a["status"])} · '
-                       f'rutinas: {e(", ".join(a["rutinas"]) or "ninguna")} · '
+                       f'rutinas: {e(", ".join(r["nombre"] + " " + r["estado"] for r in a["rutinas"]) or "ninguna")} · '
                        f'conocimiento: {e(", ".join(a["conocimiento"]) or "vacío")}</p>{tarjetas(a["skills"])}</section>')
     bloques.append(f'<section><h2>Comunes a todas las áreas</h2>{tarjetas(comunes)}</section>')
     bloques.append(f'<section><h2>Las que mantienen la base</h2>{tarjetas(sistema)}</section>')
+    filas = "".join(f'<tr><td>{e(r["nombre"])}</td><td>{e(r["estado"])}</td><td>{e(r["dueno"])}</td><td>{e(r["ultima"])}</td></tr>'
+                    for r in rutinas_base + [r for a in areas for r in a["rutinas"]])
+    bloques.append('<section><h2>Lo que corre solo</h2><table class="r"><tr><th>Rutina</th><th>Estado</th>'
+                   '<th>Dueño · compu</th><th>Última corrida</th></tr>' + (filas or '<tr><td colspan="4">Ninguna.</td></tr>')
+                   + '</table></section>')
     alerta = (f'<p class="al">⚠ {len(colados)} archivo(s) de trabajo adentro de la base. Van afuera, con link.</p>'
               if colados else '<p class="ok">✓ Ningún archivo de trabajo adentro de la base.</p>')
     total = sum(len(a["skills"]) for a in areas) + len(comunes) + len(sistema)
@@ -153,6 +185,7 @@ h2{{font-size:20px;margin:0 0 6px}}section{{margin-top:30px}}.m{{color:#56626a;f
 .t small{{color:#56626a}}.b{{font-size:12px;border-radius:6px;padding:1px 7px;margin-left:8px;background:#eceeeb}}
 .b.aprobado{{background:#e1efed;color:#0b4f4c}}.b.prueba{{background:#fbf1dc;color:#6b4600}}
 .al{{background:#fbe3e1;padding:10px 14px;border-radius:10px}}.ok{{color:#0f6e6a}}.vacio{{color:#56626a}}
+.r{{border-collapse:collapse;width:100%;background:#fff;font-size:14px}}.r td,.r th{{border:1px solid #d5dad6;padding:6px 8px;text-align:left}}
 .k{{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px}}.k div{{font-size:14px;color:#56626a}}.k b{{display:block;font-size:28px;color:#0f6e6a}}
 </style></head><body><div class="w">
 <h1>Mapa de la base</h1><p class="m">Generado el {e(hoy)}. Cada tarjeta es una skill: qué hace y cuándo cambió.</p>
@@ -167,7 +200,7 @@ def main():
     datos = recorrer(base)
     escribir_md(base, *datos, hoy)
     escribir_html(base, *datos, hoy)
-    areas, comunes, sistema, colados, inbox = datos
+    areas, comunes, sistema, colados, inbox, _ = datos
     print(f"mapa: {len(areas)} áreas · {sum(len(a['skills']) for a in areas) + len(comunes) + len(sistema)} skills · "
           f"{len(colados)} archivos de trabajo adentro · {inbox} en el Inbox")
     print(f"escrito: {base / SISTEMA / 'mapa.md'} y mapa.html")

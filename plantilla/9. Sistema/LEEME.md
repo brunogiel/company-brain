@@ -10,10 +10,9 @@ confirmás antes de mandar un mail»). Claude lo cambia, si quien lo pide tiene 
 |---|---|
 | `working-preferences.md` | Cómo quiere trabajar el equipo con Claude |
 | `arquitectura.md` | Qué va en la base y qué queda en el Drive de trabajo |
-| `rutinas.md` | Todo lo que corre solo |
 | `mapa.md` y `mapa.html` | La base de un vistazo (los genera la skill `mapa`) |
 | `skills/` | coach, mapa, crear-skill, cierre, auditoria-semanal, ordenar, verificar |
-| `rutinas/` | Las fichas de las rutinas de mantenimiento |
+| `rutinas/` | Un archivo por rutina de mantenimiento (las de cada área viven en su carpeta) |
 | `datos-sensibles.md` | Qué información puede pasar por Claude, área por área |
 | `uso.md` | Si la base se usa: una fila por semana |
 

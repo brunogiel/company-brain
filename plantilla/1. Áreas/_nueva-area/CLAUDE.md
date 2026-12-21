@@ -22,7 +22,7 @@
 | `<frase real>` | `skills/<skill>/` | prueba |
 
 ## Rutinas del área
-Fichas en `rutinas/`. Lista general en `9. Sistema/rutinas.md`.
+Un archivo por rutina en `rutinas/`. La vista de todas las rutinas de la base la arma la skill `mapa`.
 
 ## Entradas
 - Estado de hoy: `STATUS.md`

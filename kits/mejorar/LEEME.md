@@ -19,7 +19,7 @@ cambios los aplica una persona, con el OK del dueño.
 2. Sumá una fila por skill en la tabla «Skills» del `CLAUDE.md` raíz, con frases reales del equipo.
 3. Para `dreaming` como rutina, además:
    - escribí su ficha (horario, qué lee, quién la prendió) en `9. Sistema/rutinas/`;
-   - sumá su fila en la tabla «De la base» de `9. Sistema/rutinas.md`, **empezando en ⏸**;
+   - con el estado **⏸** en ese mismo archivo (una rutina, un archivo; no hay lista aparte);
    - programala como tarea en Claude solo cuando haya corrido varias veces a mano y el dueño la prenda;
    - las conexiones que use son de solo lectura.
 4. Todo esto toca el `CLAUDE.md` raíz, `2. Recursos/` y `9. Sistema/`: **hace falta el OK del dueño**.

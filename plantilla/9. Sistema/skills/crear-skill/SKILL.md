@@ -87,7 +87,7 @@ Corridas: (una línea por uso real: fecha, qué salió, qué se corrigió)
 - Cada uso real suma uno (`1/N`, `2/N`…). Lo obvio se corrige solo; lo demás se pregunta.
 - Llega a `N/N` sin sorpresas en las dos últimas → `estado: aprobado`, con el OK de quien la usa.
 - Si en 30 días no llegó a 3 usos, no se usa: sale de la tabla del `CLAUDE.md` (la carpeta queda).
-- Recién aprobada, puede pasar a rutina (ver `9. Sistema/rutinas.md`).
+- Recién aprobada, puede pasar a rutina: su propio archivo en `rutinas/` del área (ver el `LEEME.md` de esa carpeta).
 
 ## Errores que evita
 - Clonar una skill cambiando un dato: mejor una sola que reciba el dato.

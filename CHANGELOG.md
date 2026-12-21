@@ -9,6 +9,8 @@
 - Copia de seguridad y cómo traer una versión nueva sin pisar lo propio.
 - Cuando la base es grande: permisos por área, logs por año, índice de conocimiento.
 - README: «Cuándo no conviene».
+- Rutinas: un archivo por rutina, sin lista aparte. La skill `mapa` arma la vista de todas, con estado, dueño
+  y última corrida.
 
 ## 0.1.0 · 2026-12-21
 Primera versión.

@@ -36,7 +36,7 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 | Una decisión con su porqué | ✅ `log-decisiones.md` del área | Es historia |
 | Reglas de una tarea, casos raros, cómo se hace en un sistema | ✅ `conocimiento/` del área | Es saber |
 | Una skill y su script | ✅ `skills/<skill>/` | Es motor |
-| Qué corre solo y cuándo | ✅ `rutinas/` del área + `9. Sistema/rutinas.md` | Es motor |
+| Qué corre solo y cuándo | ✅ un archivo por rutina en `rutinas/` del área o de `9. Sistema/` | Es motor |
 | Dónde está cada planilla o carpeta de trabajo | ✅ `2. Recursos/enlaces.md` | Es puntero |
 | Planilla, factura, presupuesto, PDF, export | 🚫 Drive de la empresa | Es resultado |
 | Una planilla nueva que crea una skill | 🚫 Drive de la empresa (+ su link en `enlaces.md`) | Es resultado |

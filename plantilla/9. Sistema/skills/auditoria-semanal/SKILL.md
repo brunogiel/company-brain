@@ -17,7 +17,7 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 
 ## Qué lee y escribe
 - **Lee:** el árbol de la base (nombres, extensiones, fechas), las tablas del `CLAUDE.md` raíz y de
-  cada área, `2. Recursos/enlaces.md`, `9. Sistema/rutinas.md`, `0. Inbox/`.
+  cada área, `2. Recursos/enlaces.md`, los archivos de `rutinas/` (de cada área y de `9. Sistema/`), `0. Inbox/`.
 - **Escribe:** nada durante la corrida. Después del OK, aplica solo lo aprobado, ítem por ítem.
 
 ## Regla dura
@@ -30,7 +30,7 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 3. **[DET] Skills:** cada carpeta de `skills/` tiene fila en el `CLAUDE.md` raíz, y cada fila apunta a
    una carpeta que existe. Skills a prueba con más de 30 días y menos de 3 usos.
 4. **[DET] Áreas:** `STATUS.md` sin tocar hace más de 14 días; áreas con `<...>` sin completar.
-5. **[DET] Rutinas:** cada rutina de `rutinas.md` tiene ficha, dueño y suplente; las marcadas ❌; las que no
+5. **[DET] Rutinas:** cada archivo de rutina tiene dueño, suplente y estado; las marcadas ❌; las que no
    corrieron cuando debían (última corrida vieja); las de un dueño que ya no está en la tabla de personas.
 6. **[DET] Inbox:** ítems con más de 14 días.
 7. **[DET] Copias en conflicto:** archivos `(1).md` o con «conflict» en el nombre que deja el Drive cuando

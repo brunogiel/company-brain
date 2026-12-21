@@ -80,7 +80,8 @@ Una skill sin fila acá no se dispara. La fila la agrega `crear-skill`.
 
 ## Rutinas
 
-Todo lo que corre solo está listado en `9. Sistema/rutinas.md`, con horario y quién la prendió.
+Cada cosa que corre sola tiene su propio archivo: en `1. Áreas/<área>/rutinas/` o en `9. Sistema/rutinas/`,
+con horario, dueño, suplente y estado. La vista de todas juntas la arma la skill `mapa`.
 Una rutina nace como skill; ya pulida, se programa como tarea en Claude y se anota ahí.
 
 ---
