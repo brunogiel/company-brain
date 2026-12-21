@@ -36,7 +36,11 @@
 - Algo para pensar después: `0. Inbox/`.
 
 ## Personas y permisos
-| Persona | Rol | Qué puede pedir que se cambie |
-|---|---|---|
-| `<nombre>` | `<dueño>` | Todo, incluido `9. Sistema/` |
-| `<nombre>` | `<rol>` | Las áreas que trabaja |
+> Claude no sabe quién escribe. Si un pedido cambia algo de la base, pregunta el nombre y lo busca acá.
+
+- **Cuenta de Claude:** `<una compartida / una por persona>`
+
+| Persona | Rol | Áreas que trabaja | Qué puede pedir que se cambie |
+|---|---|---|---|
+| `<nombre>` | `<dueño>` | todas | Todo, incluido `9. Sistema/` y el `CLAUDE.md` raíz |
+| `<nombre>` | `<rol>` | `<área>` | Su área. Lo demás queda propuesto en `0. Inbox/` para quien corresponde |

@@ -32,9 +32,11 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 4. **[DET] Áreas:** `STATUS.md` sin tocar hace más de 14 días; áreas con `<...>` sin completar.
 5. **[DET] Rutinas:** cada rutina de `rutinas.md` tiene ficha; las marcadas ❌.
 6. **[DET] Inbox:** ítems con más de 14 días.
-7. **[DET] Peso del `CLAUDE.md` raíz** en caracteres: hasta 30.000 sano; más, proponer mover secciones
+7. **[DET] Copias en conflicto:** archivos `(1).md` o con «conflict» en el nombre que deja el Drive cuando
+   dos personas editan a la vez. Se propone cuál queda.
+8. **[DET] Peso del `CLAUDE.md` raíz** en caracteres: hasta 30.000 sano; más, proponer mover secciones
    al `CLAUDE.md` del área (mover, nunca borrar).
-8. **[LAT]** Armar el reporte con el formato de abajo: 3 a 5 arreglos concretos, de a uno.
+9. **[LAT]** Armar el reporte con el formato de abajo: 3 a 5 arreglos concretos, de a uno.
 
 ## Cómo se ve un buen resultado
 ```

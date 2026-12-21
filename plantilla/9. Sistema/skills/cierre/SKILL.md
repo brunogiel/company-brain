@@ -28,7 +28,7 @@ link en `2. Recursos/enlaces.md` y listo.
 ## A dónde va cada cosa
 | Qué pasó | Dónde va |
 |---|---|
-| Se decidió algo, con su porqué | `log-decisiones.md` del área (arriba) |
+| Se decidió algo, con su porqué | `log-decisiones.md` del área (arriba), con quién lo pidió |
 | Cambió el estado de algo (se destrabó, se trabó, quedó pendiente) | `STATUS.md` del área |
 | Se aprendió cómo se hace algo, un caso raro, un error que no se repite | `conocimiento/<tema>.md` del área |
 | Una corrección de cómo trabaja Claude con todos | `9. Sistema/working-preferences.md` (con OK) |
