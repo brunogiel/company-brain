@@ -120,6 +120,8 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
      ahora, cuando armes un aviso de pago, poné también el CUIT». Claude edita el `.md` que corresponde y lo anota.
    - *¿Qué skills hay?* → correr `mapa`.
    - *¿Esto lo puedo automatizar?* → si ya lo hiciste 3 veces, sí: `crear-skill`.
+   - *¿Hay algo hecho para esto?* → mirar los kits opcionales del repositorio (escribir, reuniones, mejorar
+     la base). Si uno sirve, se propone sumarlo; lo aprueba el dueño.
 3. **[LAT] Proponer el próximo escalón**, uno solo, y por qué le sirve a esa persona.
 4. **[LAT] Empujar a hacerlo ahora** («son 5 minutos, ¿lo hacemos?»). Si dice que no, uno más chico.
 

@@ -1,0 +1,25 @@
+# Kit reuniones
+
+Para el equipo que graba o anota reuniones y quiere que lo acordado no se pierda: pasar el audio a
+texto, sacar las tareas y decisiones, y revisar una pieza antes de mandarla. Los archivos de trabajo
+(transcripciones, minutas) quedan **afuera** de la base; adentro solo va lo que se decidió y el estado.
+
+## Las skills
+
+| Skill | Para qué | Frases |
+|---|---|---|
+| `transcribir` | Audio o video a texto, en la compu, sin nube. El texto va a la carpeta de trabajo. | «transcribime este audio», «pasá la grabación a texto» |
+| `minutas` | De la transcripción a tareas, decisiones tomadas, pendientes y preguntas. Muestra el ruteo y escribe con OK. | «armá la minuta», «qué decidimos» |
+| `panel` | De 2 a 5 revisores con lentes distintas miran la misma pieza. Gasta varios agentes. | «paneá esto», «miralo desde varios ángulos» |
+
+Orden típico: `transcribir`, después `minutas`; `panel` aparte, antes de mandar algo importante.
+
+## Instalar
+1. Copiá las carpetas `transcribir/`, `minutas/` y `panel/` a `2. Recursos/skills/`
+   (o a `1. Áreas/<área>/skills/` si solo las usa un área).
+2. Sumá una fila por skill en la tabla **Skills** del `CLAUDE.md` raíz. Sin fila, no se disparan.
+3. Ese `CLAUDE.md` y `2. Recursos/` los cambia solo el dueño: pedile el OK, o dejá la propuesta en `0. Inbox/`.
+4. Anotá en `2. Recursos/enlaces.md` la carpeta de trabajo donde van las transcripciones y minutas.
+5. Cada skill nace con `estado: prueba`. Pasa a aprobada cuando llega a `N/N` usos sin sorpresas.
+
+`transcribir` instala `ffmpeg` y Whisper en la compu de quien lo usa: cada persona lo hace una vez.

@@ -35,7 +35,9 @@ carpeta. El último paso siempre es sumar la fila.
    Contar, sumar o cruzar muchas filas es DET: va en un script, no se le pide al modelo.
 5. **[LAT] Qué lee y qué escribe**, con el link de cada archivo de trabajo (de `enlaces.md`).
    Lo que genera al correr se guarda **afuera** de la base.
-6. **[LAT] Qué nunca hace sin OK** (mandar, pagar, cargar en un sistema).
+6. **[LAT] Qué nunca hace sin OK** (mandar, pagar, cargar en un sistema). **Si la skill escribe en un sistema
+   o en una planilla compartida:** primero muestra lo que va a escribir (prueba en seco), escribe solo con OK
+   y deja una línea en el `STATUS.md` del área con qué escribió, dónde y cómo se deshace.
 7. **[LAT] 2 o 3 casos de prueba** con su resultado esperado («si digo X, tiene que pasar Y»).
 8. **[LAT] Cómo se ve un buen resultado** y 2 o 3 señales binarias de que salió bien.
 9. **[DET] Escribir el `SKILL.md`** con la plantilla de abajo, `estado: prueba` y `prueba: 0/N`

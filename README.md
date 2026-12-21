@@ -101,6 +101,23 @@ mucha gente usando la misma configuración.
 
 Toda skill nace **a prueba** y se aprueba después de usarse de verdad.
 
+### Kits opcionales
+En [`kits/`](kits/LEEME.md) hay skills que se suman cuando hacen falta:
+
+| Kit | Skills |
+|---|---|
+| Escribir | redactar, anti-slop, last-check, leccion |
+| Reuniones | transcribir, minutas, panel |
+| Mejorar la base | evaluar-skill, retro, dreaming, prompts |
+
+## Cuándo no conviene
+- **Si el equipo usa Claude solo en el navegador o el celu** y no va a abrir Claude Code en una compu: con
+  los Proyectos de Claude (instrucciones y archivos compartidos en la web) probablemente alcanza.
+- **Si nadie va a hacerse cargo:** la base necesita un dueño que mire la auditoría una vez por semana.
+- **Si las tareas con Claude son sueltas** y no se repiten: sin tareas que se repiten no hay skills que armar.
+- **Si la información vive en una base de datos o un sistema** y lo que se necesita es consultarla: eso es una
+  conexión a ese sistema, no una carpeta de archivos.
+
 ## Lo que no hace (todavía)
 - Las rutinas corren en la compu de quien las programó: si esa compu está apagada, no corren.
 - Desde el celu o el navegador se consulta, pero la base se trabaja desde Claude Code en una compu.

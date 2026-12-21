@@ -33,7 +33,9 @@
 10. **Nada personal entra a la base, de nadie.** Ni del equipo (sueldos, salud, contactos privados) ni de
     clientes, proveedores o terceros (documentos, CUIT, cuentas bancarias, mails, teléfonos). Las reglas se
     escriben con ejemplos inventados; los datos reales viven en los sistemas de la organización.
-11. **Una rutina, sola, no cambia reglas.** Lo que corre sin una persona mirando escribe resúmenes en el
+11. **Datos sensibles:** antes de abrir un archivo o una conexión con datos de personas, mirá
+    `9. Sistema/datos-sensibles.md`. Si el área no lo decidió, preguntá.
+12. **Una rutina, sola, no cambia reglas.** Lo que corre sin una persona mirando escribe resúmenes en el
     `STATUS.md` y propuestas en `0. Inbox/`; nunca en `conocimiento/`, en una skill ni en `9. Sistema/`.
     Sus conexiones son de solo lectura, salvo que el dueño apruebe otra cosa en `conexiones.md`.
 

@@ -38,9 +38,12 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 8. **[DET] Cambios de la semana:** qué reglas, skills y archivos de `9. Sistema/` cambiaron y quién los pidió.
    Va primero en el reporte, para el dueño.
 9. **[DET] Inbox pendiente del dueño:** propuestas de cambio a `9. Sistema/`, raíz o Recursos que esperan su OK.
-10. **[DET] Peso del `CLAUDE.md` raíz** en caracteres: hasta 30.000 sano; más, proponer mover secciones
+10. **[DET] Tablero de uso:** cuántas conversaciones dejaron rastro esta semana (entradas nuevas en logs y
+    STATUS), cuántas correcciones se anotaron, qué skills se usaron y cuáles no, y qué STATUS tiene más de
+    14 días. Se suma una fila a `9. Sistema/uso.md` (fecha y los cuatro números) para ver la tendencia.
+11. **[DET] Peso del `CLAUDE.md` raíz** en caracteres: hasta 30.000 sano; más, proponer mover secciones
    al `CLAUDE.md` del área (mover, nunca borrar).
-11. **[LAT]** Armar el reporte con el formato de abajo: 3 a 5 arreglos concretos, de a uno.
+12. **[LAT]** Armar el reporte con el formato de abajo: 3 a 5 arreglos concretos, de a uno.
 
 ## Cómo se ve un buen resultado
 ```

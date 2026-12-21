@@ -51,6 +51,15 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 | Lo que genera una skill al correr | Afuera, en una carpeta de trabajo que la skill declara en su `SKILL.md`; adentro, solo el resumen en el `STATUS.md` | Un CSV intermedio, un log de la corrida |
 | Un caso que no entra en ninguna fila | Se anota en el `log-decisiones.md` del área con la decisión; si se repite, se suma una fila acá | Un PDF modelo que usa una skill para armar un documento |
 
+## Cuando la base es grande
+- **Permisos por área en el Drive:** cada carpeta de `1. Áreas/` se comparte con quienes trabajan esa área.
+  Los demás no la ven o solo la leen. `9. Sistema/` y `2. Recursos/` los edita solo el dueño.
+- **Un responsable por área** aprueba lo de su área; el dueño queda para lo común.
+- **Logs por año:** cuando un `log-decisiones.md` pasa las 300 líneas, lo viejo se mueve a
+  `log-decisiones-<año>.md` en la misma área y el log nuevo arranca con un puntero.
+- **Índice de conocimiento:** si `conocimiento/` pasa los 15 archivos, se suma un `INDICE.md` con una línea
+  por archivo, para que Claude encuentre rápido.
+
 ## Cómo se mantiene ordenado
 
 - `auditoria-semanal` busca archivos de trabajo que se colaron adentro y links rotos en `enlaces.md`.
