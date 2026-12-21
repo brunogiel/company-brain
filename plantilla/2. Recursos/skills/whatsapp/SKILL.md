@@ -28,6 +28,11 @@ teléfono por QR y Claude puede leer chats y mandar mensajes. Usa el proyecto ab
 **Nunca manda un mensaje sin que una persona apruebe ese texto exacto y ese destinatario.** Un OK no
 vale para el mensaje siguiente.
 
+## Antes de conectar
+- Usar un **número de la organización**, no el personal de alguien: con la cuenta compartida, cualquiera que
+  use esa compu puede leer esos chats.
+- Anotar en `rutinas.md` y en el `CLAUDE.md` del área quién es el dueño del número y en qué compu corre.
+
 ## Instalación (una vez, en la compu que queda prendida)
 1. **[DET]** Requisitos: Go, Python 3 y `uv`. En Windows hace falta además un compilador de C y
    `CGO_ENABLED=1` (está explicado en el README del proyecto).

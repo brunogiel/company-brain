@@ -29,6 +29,7 @@ No hace falta saber programar para usarla. Para instalarla, ayuda alguien que se
 │       └── rutinas/          lo que corre solo
 ├── 2. Recursos/
 │   ├── enlaces.md            dónde vive cada archivo de trabajo
+│   ├── conexiones.md         con qué se conecta Claude y con qué permiso
 │   ├── glosario.md
 │   └── skills/               las comunes (hoy, WhatsApp por QR)
 ├── 3. Archivo/               chats viejos, plugins migrados

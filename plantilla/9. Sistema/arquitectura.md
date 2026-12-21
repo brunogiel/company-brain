@@ -55,9 +55,3 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 - `auditoria-semanal` busca archivos de trabajo que se colaron adentro y links rotos en `enlaces.md`.
 - `cierre` escribe lo aprendido en su lugar y deja el `STATUS.md` y el mapa al día.
 - Nadie mueve ni renombra carpetas de trabajo desde la base. Si una se mueve, se actualiza el link.
-
-## Más adelante
-
-Cuando la empresa crezca, la base puede pasar a un repositorio (historial de cada cambio) o a un
-plugin de Claude (mucha gente, permisos centralizados). La estructura es la misma: lo que cambia
-es dónde vive.

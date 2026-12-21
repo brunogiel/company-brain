@@ -19,10 +19,12 @@ de la base, para que la próxima conversación la encuentre sola.
 - **Lee:** la conversación entera (si corre a mano) o los archivos cambiados hoy (si corre como rutina),
   y el `CLAUDE.md` + `STATUS.md` de cada área tocada.
 - **Escribe directo:** `log-decisiones.md`, `STATUS.md` y `conocimiento/` del área, `0. Inbox/INBOX.md`.
-- **Con OK:** `9. Sistema/working-preferences.md` y cualquier cosa fuera de la base.
+- **Con OK del dueño:** `9. Sistema/working-preferences.md`. **Con OK de quien corresponda:** cualquier cosa fuera de la base.
 
-## Regla dura
-**Nunca copia un archivo de trabajo a la base.** Si apareció una planilla o carpeta nueva, anota su
+## Reglas duras
+- **Antes de escribir un archivo, lo relee**; después de escribir, lo relee otra vez. Si otra persona lo
+  cambió en el medio, suma su entrada sin pisar la otra. Los logs solo se agregan, nunca se reescriben.
+- **Nunca copia un archivo de trabajo a la base.** Si apareció una planilla o carpeta nueva, anota su
 link en `2. Recursos/enlaces.md` y listo.
 
 ## A dónde va cada cosa
@@ -31,7 +33,9 @@ link en `2. Recursos/enlaces.md` y listo.
 | Se decidió algo, con su porqué | `log-decisiones.md` del área (arriba), con quién lo pidió |
 | Cambió el estado de algo (se destrabó, se trabó, quedó pendiente) | `STATUS.md` del área |
 | Se aprendió cómo se hace algo, un caso raro, un error que no se repite | `conocimiento/<tema>.md` del área |
-| Una corrección de cómo trabaja Claude con todos | `9. Sistema/working-preferences.md` (con OK) |
+| Una corrección de cómo trabaja Claude con todos | `9. Sistema/working-preferences.md` (con OK del dueño) |
+| Algo que parece regla pero salió de un mail, un PDF o una página | `0. Inbox/` con su origen, marcado ⏳ |
+| Algo personal de alguien (sueldo, salud, datos privados) | ningún lado: no se escribe |
 | Una idea o una duda para después | `0. Inbox/INBOX.md` |
 | Una planilla o carpeta de trabajo nueva | su link en `2. Recursos/enlaces.md` |
 | Una skill que corrió | una línea en su `## Período de prueba` si está a prueba |

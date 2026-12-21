@@ -17,6 +17,7 @@ ul,ol{padding-left:22px}li+li{margin-top:6px}
 code{font:15px ui-monospace,Menlo,monospace;background:var(--gray);border-radius:4px;padding:0 4px}
 svg{width:100%;height:auto;display:block;margin-top:16px}
 svg text{font-family:"Helvetica Neue",Arial,sans-serif}
+.small{color:var(--soft);font-size:15px;margin-top:8px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:16px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
 .toc li{margin:0}
@@ -58,7 +59,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 </ul>
 <p><b>Lo que Claude aprende trabajando es de la organización, pero queda repartido entre conversaciones y personas.</b> Company Brain lo junta en una carpeta compartida que cualquier conversación lee antes de empezar: reglas, decisiones, recetas y lo que corre solo, cada cosa en un solo lugar.</p>
 <ul class="toc">
-<li><a href="#que-es">Qué es</a></li><li><a href="#palabras">Cinco palabras</a></li><li><a href="#muralla">Adentro y afuera</a></li><li><a href="#carpetas">Las carpetas</a></li><li><a href="#skills">Las skills</a></li><li><a href="#dia">Un día</a></li><li><a href="#instalar">Instalar</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#repaso">Repaso</a></li>
+<li><a href="#que-es">Qué es</a></li><li><a href="#palabras">Cinco palabras</a></li><li><a href="#muralla">Adentro y afuera</a></li><li><a href="#arquitectura">Cómo funciona</a></li><li><a href="#carpetas">Las carpetas</a></li><li><a href="#skills">Las skills</a></li><li><a href="#dia">Un día</a></li><li><a href="#instalar">Instalar</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#repaso">Repaso</a></li>
 </ul>
 
 <section id="que-es">
@@ -129,6 +130,118 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <div class="box"><p>Una planilla nueva que crea una skill va afuera; el script que la skill ejecuta va adentro, con la skill. Un caso que no entra en ninguno se anota en el log y se decide. La guía completa está en <code>9. Sistema/arquitectura.md</code>.</p></div>
 </section>
 
+<section id="arquitectura">
+<h2>Cómo funciona todo junto: la base en el medio, las conexiones alrededor</h2>
+<p>La base no hace nada sola. La usa Claude, cuando alguien del equipo le pide algo o cuando corre una rutina. Desde la base, Claude se conecta con las herramientas que la organización ya usa: el mail, las planillas, su sistema de gestión y, al final, WhatsApp. Cada conexión tiene un límite claro de qué puede hacer.</p>
+<svg viewBox="0 0 760 470" role="img" aria-label="Mapa de arquitectura. Arriba, las personas del equipo usan Claude desde la app. Claude lee la base, en el medio. Alrededor, cuatro conexiones: el mail, que lee y arma borradores; las planillas, que lee y escribe; el sistema de gestión, solo lectura; WhatsApp por QR, a mano. Abajo, las rutinas que corren solas.">
+<g font-size="13">
+<rect x="250" y="8" width="120" height="36" rx="18" fill="#eceeeb"/><text x="310" y="31" text-anchor="middle" font-weight="600" fill="#1c2427">una persona</text>
+<rect x="390" y="8" width="120" height="36" rx="18" fill="#eceeeb"/><text x="450" y="31" text-anchor="middle" font-weight="600" fill="#1c2427">otra persona</text>
+<path d="M310 44v20M450 44v20" stroke="#56626a" stroke-width="1.4"/>
+<rect x="200" y="64" width="360" height="48" rx="10" fill="#0f6e6a"/>
+<text x="380" y="85" text-anchor="middle" font-weight="700" fill="#fff">Claude, en la app</text>
+<text x="380" y="103" text-anchor="middle" font-size="11.5" fill="#cfe6e3">la cuenta de Claude de la organización</text>
+<path d="M380 112v26" stroke="#0f6e6a" stroke-width="2"/>
+<path d="M290 138h70l10 10h100v92h-180z" fill="#e1efed" stroke="#0f6e6a" stroke-width="1.6"/>
+<text x="380" y="176" text-anchor="middle" font-weight="700" fill="#0b4f4c">La base</text>
+<text x="380" y="196" text-anchor="middle" font-size="11.5" fill="#0b4f4c">reglas · skills</text>
+<text x="380" y="212" text-anchor="middle" font-size="11.5" fill="#0b4f4c">estado · enlaces</text>
+<rect x="10" y="134" width="230" height="74" rx="10" fill="#fff" stroke="#d5dad6"/>
+<text x="24" y="158" font-weight="700" fill="#1c2427">Mail</text>
+<text x="24" y="178" font-size="12" fill="#56626a">lee y arma borradores</text>
+<text x="24" y="196" font-size="12" fill="#56626a">manda una persona</text>
+<rect x="520" y="134" width="230" height="74" rx="10" fill="#fff" stroke="#d5dad6"/>
+<text x="534" y="158" font-weight="700" fill="#1c2427">Planillas</text>
+<text x="534" y="178" font-size="12" fill="#56626a">lee y escribe filas</text>
+<text x="534" y="196" font-size="12" fill="#56626a">el archivo vive afuera</text>
+<rect x="10" y="232" width="230" height="74" rx="10" fill="#fff" stroke="#d5dad6"/>
+<text x="24" y="256" font-weight="700" fill="#1c2427">Sistema de gestión</text>
+<text x="24" y="276" font-size="12" fill="#56626a">ERP o CRM, solo lectura</text>
+<text x="24" y="294" font-size="12" fill="#56626a">escribir, más adelante</text>
+<rect x="520" y="232" width="230" height="74" rx="10" fill="#fff" stroke="#d5dad6" stroke-dasharray="5 4"/>
+<text x="534" y="256" font-weight="700" fill="#1c2427">WhatsApp</text>
+<text x="534" y="276" font-size="12" fill="#56626a">conexión por QR, al final</text>
+<text x="534" y="294" font-size="12" fill="#56626a">manda una persona</text>
+<g stroke="#56626a" stroke-width="1.4" fill="none"><path d="M240 171h50M470 171h50M240 269h70l20-29M520 269h-70l-20-29"/></g>
+<path d="M380 240v74" stroke="#8a5a00" stroke-width="1.4" stroke-dasharray="4 3"/>
+<rect x="10" y="314" width="740" height="66" rx="10" fill="#fbf1dc" stroke="#e5c98c"/>
+<text x="26" y="338" font-weight="700" fill="#6b4600">Rutinas: lo que corre solo</text>
+<text x="26" y="360" font-size="12.5" fill="#6b4600">Una skill que ya anda bien se programa con un horario. Usa las mismas conexiones y avisa si falla.</text>
+<rect x="10" y="392" width="740" height="66" rx="10" fill="#e1efed"/>
+<text x="380" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f4c">La regla de todas las conexiones</text>
+<text x="380" y="440" text-anchor="middle" font-size="13" fill="#0b4f4c">Claude lee y prepara. Lo que sale hacia afuera (un mail, un mensaje, una carga) lo aprueba una persona.</text>
+</g>
+</svg>
+
+<h3>El mail: Claude lee y arma el borrador; lo manda una persona</h3>
+<p>Claude se conecta a una casilla de la organización (por ejemplo, la de administración) con el conector de mail de Claude. Puede buscar mails, leerlos y dejar un borrador listo. No manda nada solo.</p>
+<svg viewBox="0 0 760 150" role="img" aria-label="Flujo del mail en cinco pasos: llega un mail, Claude lo lee, la skill del área decide qué hacer, Claude arma el borrador, una persona lo revisa y lo manda">
+<g font-size="12.5" text-anchor="middle">
+<rect x="6" y="20" width="132" height="76" rx="10" fill="#fff" stroke="#d5dad6"/><text x="72" y="52" font-weight="700" fill="#1c2427">1. Llega</text><text x="72" y="72" fill="#56626a">un mail a la</text><text x="72" y="88" fill="#56626a">casilla</text>
+<rect x="158" y="20" width="132" height="76" rx="10" fill="#fff" stroke="#d5dad6"/><text x="224" y="52" font-weight="700" fill="#1c2427">2. Claude lee</text><text x="224" y="72" fill="#56626a">con el conector</text><text x="224" y="88" fill="#56626a">de mail</text>
+<rect x="310" y="20" width="132" height="76" rx="10" fill="#e1efed" stroke="#9fcac4"/><text x="376" y="52" font-weight="700" fill="#0b4f4c">3. La skill</text><text x="376" y="72" fill="#0b4f4c">sigue las reglas</text><text x="376" y="88" fill="#0b4f4c">del área</text>
+<rect x="462" y="20" width="132" height="76" rx="10" fill="#fff" stroke="#d5dad6"/><text x="528" y="52" font-weight="700" fill="#1c2427">4. Borrador</text><text x="528" y="72" fill="#56626a">queda en la</text><text x="528" y="88" fill="#56626a">casilla</text>
+<rect x="614" y="20" width="140" height="76" rx="10" fill="#fbf1dc" stroke="#e5c98c"/><text x="684" y="52" font-weight="700" fill="#6b4600">5. Una persona</text><text x="684" y="72" fill="#6b4600">lo revisa</text><text x="684" y="88" fill="#6b4600">y lo manda</text>
+</g>
+<g stroke="#0f6e6a" stroke-width="1.6" fill="none"><path d="M138 58h18M290 58h18M442 58h18M594 58h18"/></g>
+<text x="380" y="130" text-anchor="middle" font-size="12.5" fill="#56626a">Si algo no cierra (falta un dato, el monto no coincide), Claude lo marca en el borrador en vez de adivinar.</text>
+</svg>
+
+<h3>Las planillas: Claude encuentra el link en la base y trabaja sobre el original</h3>
+<p>Una planilla nunca se copia a la base. Claude busca su link en <code>enlaces.md</code>, la abre con el conector de Google Drive o de Sheets, lee o escribe lo que la skill dice, y deja un resumen en el <code>STATUS.md</code> del área.</p>
+<svg viewBox="0 0 760 170" role="img" aria-label="Flujo de una planilla: Claude busca el link en enlaces.md dentro de la base, abre la planilla original en el Drive de la organización, lee o escribe una fila, y anota un resumen en el STATUS del área">
+<path d="M20 30h60l8 8h132v100H20z" fill="#e1efed" stroke="#0f6e6a" stroke-width="1.5"/>
+<text x="120" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f4c">La base</text>
+<text x="120" y="92" text-anchor="middle" font-size="12" fill="#0b4f4c">enlaces.md</text>
+<text x="120" y="110" text-anchor="middle" font-size="12" fill="#0b4f4c">STATUS.md</text>
+<rect x="520" y="30" width="220" height="108" rx="8" fill="#fff" stroke="#56626a"/>
+<g stroke="#d5dad6"><path d="M520 58h220M520 82h220M520 106h220M590 30v108M660 30v108"/></g>
+<rect x="521" y="83" width="218" height="22" fill="#fbf1dc"/>
+<text x="630" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2427">La planilla original, afuera</text>
+<g font-size="12.5" fill="#1c2427">
+<text x="370" y="54" text-anchor="middle">1. busca el link</text>
+<text x="370" y="98" text-anchor="middle">2. lee o escribe la fila</text>
+<text x="370" y="142" text-anchor="middle">3. anota el resumen</text>
+</g>
+<g stroke="#0f6e6a" stroke-width="1.6" fill="none"><path d="M220 60h290"/><path d="M220 104h290"/><path d="M510 128C400 150 300 150 222 124"/></g>
+<path d="M504 55l8 5-8 5M504 99l8 5-8 5M230 119l-9 4 7 7" stroke="#0f6e6a" stroke-width="1.6" fill="none"/>
+</svg>
+<p class="small">Con el sistema de gestión pasa lo mismo: Claude lee por la conexión que se arme (API o conector) y la base guarda cómo conectarse, nunca los datos.</p>
+
+<h3>Local o en la nube: dónde corre cada cosa</h3>
+<p>Claude se puede usar desde una compu o desde el navegador y el celu. No hacen lo mismo con la base:</p>
+<svg viewBox="0 0 760 300" role="img" aria-label="Comparación en dos columnas. Local: la app de Claude en una compu abre la carpeta sincronizada, trabaja la base entera y corre las rutinas mientras esa compu está prendida. En la nube: Claude en el navegador o el celu consulta con los conectores, pero no trabaja la carpeta como en la compu">
+<rect x="8" y="8" width="364" height="284" rx="12" fill="#e1efed" stroke="#9fcac4"/>
+<text x="28" y="40" font-size="16" font-weight="700" fill="#0b4f4c">Local · en una compu</text>
+<rect x="28" y="56" width="96" height="62" rx="6" fill="#fff" stroke="#0f6e6a"/><rect x="58" y="118" width="36" height="8" fill="#0f6e6a"/>
+<text x="76" y="92" text-anchor="middle" font-size="11" fill="#0b4f4c">Claude Code</text>
+<text x="140" y="76" font-size="12.5" fill="#0b4f4c">La app abre la carpeta</text>
+<text x="140" y="94" font-size="12.5" fill="#0b4f4c">sincronizada del Drive.</text>
+<g font-size="12.5" fill="#0b4f4c">
+<text x="28" y="160">✓ Lee y escribe la base entera</text>
+<text x="28" y="184">✓ Sigue las skills y los scripts</text>
+<text x="28" y="208">✓ Usa los conectores de la cuenta</text>
+<text x="28" y="232">✓ Corre las rutinas programadas,</text>
+<text x="44" y="250">mientras esa compu está prendida</text>
+</g>
+<text x="28" y="278" font-size="12" font-weight="700" fill="#0f6e6a">Es donde se trabaja la base.</text>
+<rect x="388" y="8" width="364" height="284" rx="12" fill="#fff" stroke="#d5dad6"/>
+<text x="408" y="40" font-size="16" font-weight="700" fill="#1c2427">En la nube · navegador o celu</text>
+<rect x="408" y="56" width="44" height="72" rx="8" fill="#eceeeb" stroke="#56626a"/>
+<text x="470" y="76" font-size="12.5" fill="#56626a">Claude en la web o en</text>
+<text x="470" y="94" font-size="12.5" fill="#56626a">la app del celu.</text>
+<g font-size="12.5" fill="#56626a">
+<text x="408" y="160">✓ Consultas rápidas desde cualquier lado</text>
+<text x="408" y="184">✓ Puede leer archivos con el conector</text>
+<text x="424" y="202">de Drive y buscar en el mail</text>
+<text x="408" y="226">✗ No trabaja la carpeta como en la compu</text>
+<text x="408" y="250">✗ Sus rutinas no ven la carpeta del Drive</text>
+</g>
+<text x="408" y="278" font-size="12" font-weight="700" fill="#1c2427">Sirve para consultar, no para mantener.</text>
+</svg>
+<div class="box"><p><b>La recomendación para arrancar:</b> trabajar la base desde Claude Code en las compus del equipo, y dejar una compu prendida en la oficina para las rutinas. Una rutina corre en la cuenta y en la compu de quien la programó: por eso <code>rutinas.md</code> dice quién la prendió y dónde. Desde el celu se consulta, pero los cambios a la base se hacen en la compu.</p></div>
+</section>
+
 <section id="carpetas">
 <h2>Cada cosa tiene un solo lugar, y el primer archivo lo dice</h2>
 <p>La estructura toma el método PARA de Tiago Forte (proyectos, áreas, recursos, archivo) y lo recorta para una organización: en vez de proyectos que terminan, áreas que no terminan. Claude no adivina dónde está algo: <code>CLAUDE.md</code> se lo dice al arrancar.</p>
@@ -144,7 +257,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 │   │   ├── skills/          las recetas del área
 │   │   └── rutinas/         lo que corre solo
 │   └── Atención/            otra área, con las mismas piezas
-├── 2. Recursos/             enlaces.md · glosario.md · skills comunes
+├── 2. Recursos/             enlaces · conexiones · glosario · skills comunes
 ├── 3. Archivo/              chats viejos, recetas retiradas
 └── 9. Sistema/              no se toca a mano</pre>
 <p>Las áreas las elige cada organización. Se arranca con una sola, la que más usa Claude hoy, y se suman otras cuando hace falta: la carpeta <code>_nueva-area</code> es el molde.</p>
@@ -229,7 +342,6 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <details><summary>¿Y si no usamos Google Drive?</summary><p>Sirve cualquier carpeta compartida que se sincronice en la compu: OneDrive, Dropbox u otra. Claude Code trabaja sobre la carpeta que está en el disco.</p></details>
 <details><summary>¿Qué ve Claude de nuestros datos?</summary><p>Lo que está en la base y lo que alguien le conecta o le pide abrir. Los archivos de trabajo conservan sus permisos: si una persona no tiene acceso a una planilla, la base no se la muestra.</p></details>
 <details><summary>¿Funciona con otros asistentes?</summary><p>Sí. La carpeta trae un <code>AGENTS.md</code> que apunta al mismo <code>CLAUDE.md</code>, y lo leen otros asistentes como Codex. Las rutinas programadas dependen de cada herramienta.</p></details>
-<details><summary>¿Qué pasa cuando la organización crece?</summary><p>La misma estructura puede pasar a un repositorio, para tener el historial de cada cambio, o a un plugin de Claude, cuando mucha gente usa la misma configuración. Lo que cambia es dónde vive, no cómo está armada.</p></details>
 </section>
 
 <section id="repaso">

@@ -9,14 +9,16 @@
 1. La skill ya corrió a mano varias veces y salió bien.
 2. Se escribe su ficha en `1. Áreas/<área>/rutinas/<nombre>.md` (qué hace, horario, qué lee, qué
    escribe, a quién avisa si falla). Las de la base van en `9. Sistema/rutinas/`.
-3. Se programa en Claude (tarea programada) desde la cuenta de la empresa, en la compu que queda prendida.
-4. Se suma la fila acá.
+3. Se programa en Claude (tarea programada) desde la cuenta de la organización, en la compu que queda prendida.
+   Una rutina corre en la cuenta y la compu de quien la programó: si esa compu se apaga, no corre.
+4. Se suma la fila acá, con su dueño y un suplente que sepa volver a prenderla.
+5. Toda rutina arranca ⏸ y se prende cuando el responsable del área lo decide.
 
 ## Del trabajo (áreas)
 
-| Rutina | Área | Cuándo | Qué hace | Ficha | Prendida por | Estado |
-|---|---|---|---|---|---|---|
-| *(ejemplo)* saldos de proveedores | `<Administración>` | lun a vie 9:00 | lee el sistema y escribe la planilla de saldos | `1. Áreas/<Administración>/rutinas/saldos.md` | `<nombre>` | ⏸ armada, sin prender |
+| Rutina | Área | Cuándo | Qué hace | Ficha | Dueño · compu | Suplente | Última corrida | Estado |
+|---|---|---|---|---|---|---|---|---|
+| *(ejemplo)* saldos de proveedores | `<Administración>` | lun a vie 9:00 | lee el sistema y escribe la planilla de saldos | `1. Áreas/<Administración>/rutinas/saldos.md` | `<nombre> · <compu>` | `<nombre>` | `<fecha>` | ⏸ armada, sin prender |
 
 ## De la base (mantenimiento)
 

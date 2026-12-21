@@ -19,7 +19,7 @@
 - Un pago, una transferencia o cualquier cosa con plata.
 - Cargar, editar o borrar algo en un sistema de la empresa (ERP, banco, planillas compartidas).
 - Borrar, mover o renombrar archivos de trabajo.
-- Cambios en `9. Sistema/`.
+- Cambios en `9. Sistema/`, en el `CLAUDE.md` raíz o en `2. Recursos/`: solo los aprueba el dueño.
 
 ## Cómo entrega Claude
 - Primero el resultado, después el cómo. Corto.
