@@ -1,0 +1,19 @@
+# Contribuir
+
+## Lo que no entra nunca
+Este repo es público. **Nada de datos de una empresa real:** nombres de clientes, de personas, montos,
+links a planillas, números de cuenta, claves, capturas. Todo ejemplo va con `<...>` o inventado y
+genérico. Lo que es de una instalación (la base de una empresa) vive en el Drive de esa empresa y no
+vuelve al repo.
+
+## Cómo se cambia
+1. Un branch por cambio y un pull request. Nada va directo a `main`.
+2. Si el cambio toca una skill, sube su versión en el `CHANGELOG.md`.
+3. Si cambia la estructura de carpetas, se actualizan juntos: `README.md`, `plantilla/CLAUDE.md`,
+   `plantilla/9. Sistema/arquitectura.md` y el `coach`.
+4. Corré `python3 "plantilla/9. Sistema/skills/mapa/mapa.py" plantilla` y descartá los `mapa.*`
+   generados antes de commitear (están en `.gitignore`).
+
+## Estilo
+Castellano, claro, sin tecnicismos que no hagan falta. Una idea por oración. Cada skill sigue la
+plantilla de `crear-skill`.

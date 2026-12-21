@@ -1,5 +1,86 @@
 # Company Brain
 
-La base de conocimiento de una empresa para trabajar con Claude. Primera versión en camino (ver pull requests).
+Una base de conocimiento para que una empresa trabaje con Claude sin depender de chats largos.
+Es una carpeta en el Drive de la empresa que Claude lee antes de cada tarea: reglas, estado,
+decisiones, skills y rutinas. **Guarda solo el motor.** Las planillas, facturas y documentos siguen
+donde la empresa ya los tiene; la base sabe dónde están y apunta a ellos.
 
-Licencia MIT.
+Es la versión para equipos del [Agentic Second Brain](https://github.com/brunogiel/agentic-second-brain):
+menos piezas, una carpeta por área y un coach que le enseña al equipo a sumar sus propias skills.
+
+## Para quién
+Una pyme o un equipo que ya usa Claude para tareas de todos los días (administración, pagos,
+proveedores, soporte) y quiere que eso deje de vivir en chats que se llenan y se olvidan.
+No hace falta saber programar para usarla. Para instalarla, ayuda alguien que sepa.
+
+## Cómo se ve
+
+```
+<Empresa> Brain/
+├── CLAUDE.md                 el mapa y las reglas: Claude lo lee primero
+├── 0. Inbox/                 lo que todavía no se decidió
+├── 1. Áreas/
+│   └── Administración/       CLAUDE.md · STATUS.md · log-decisiones.md
+│       ├── conocimiento/     cómo se hace cada cosa
+│       ├── skills/           las recetas del área
+│       └── rutinas/          lo que corre solo
+├── 2. Recursos/
+│   ├── enlaces.md            dónde vive cada archivo de trabajo
+│   ├── glosario.md
+│   └── skills/               las comunes: conectar sistemas, WhatsApp por QR
+├── 3. Archivo/               chats viejos, plugins migrados
+└── 9. Sistema/               no se toca a mano
+    ├── working-preferences.md   cómo quiere trabajar el equipo
+    ├── arquitectura.md          qué va adentro y qué afuera
+    ├── rutinas.md               todo lo que corre solo
+    └── skills/                  coach · mapa · crear-skill · cierre-del-dia · auditoria-semanal
+```
+
+La idea central: **adentro, cómo se trabaja; afuera, el trabajo.** La explicación completa está en
+[`plantilla/9. Sistema/arquitectura.md`](plantilla/9.%20Sistema/arquitectura.md).
+
+## Instalar
+
+1. Copiá la carpeta [`plantilla/`](plantilla/) al Google Drive de la empresa y renombrala
+   `<Empresa> Brain`. Quien decide los permisos (el dueño) la comparte con el equipo.
+2. En cada compu: Google Drive para escritorio con esa carpeta sincronizada, y la app de Claude
+   abriendo esa carpeta en la pestaña **Code**.
+3. Abrí una conversación y escribí **«coach»**. El coach guía el resto: completar el `CLAUDE.md`,
+   armar las áreas, anotar dónde están los archivos de trabajo y mudar los chats y plugins que ya usan.
+
+También anda en Codex y otros asistentes: `AGENTS.md` apunta al mismo `CLAUDE.md`.
+
+### Como plugin (opcional)
+El repo también se instala como plugin de Claude Code, con las skills de la base y las comunes:
+
+```
+/plugin marketplace add brunogiel/company-brain
+/plugin install company-brain@company-brain
+```
+
+El plugin trae las skills, no la carpeta: la base sigue viviendo en el Drive. Conviene cuando hay
+mucha gente usando la misma configuración.
+
+## Las skills que trae
+
+| Skill | Para qué |
+|---|---|
+| `coach` | Enseña a usar la base y guía la instalación. Propone un paso por vez. |
+| `mapa` | Arma `mapa.md` y una página para ver la base de un vistazo. |
+| `crear-skill` | Convierte una tarea que se repite en una skill, con el equipo. |
+| `cierre-del-dia` | Guarda lo que se decidió y aprendió en su lugar. |
+| `auditoria-semanal` | Busca desorden y propone arreglos chicos, sin tocar nada. |
+| `whatsapp` | Conecta un WhatsApp por QR para leer y mandar a mano, siempre con OK. |
+
+Toda skill nace **a prueba** y se aprueba después de usarse de verdad.
+
+## Reglas que no se negocian
+- Ningún archivo de trabajo entra a la base.
+- Nada sale hacia afuera (mail, mensaje, pago, carga en un sistema) sin el OK de una persona.
+- `9. Sistema/` no se edita a mano: se le pide el cambio a Claude.
+
+## Contribuir
+Ver [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licencia
+MIT. Ver [LICENSE](LICENSE).
