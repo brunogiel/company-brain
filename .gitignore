@@ -1,0 +1,12 @@
+.DS_Store
+*.log
+__pycache__/
+
+# Generados por la skill mapa
+plantilla/9. Sistema/mapa.md
+plantilla/9. Sistema/mapa.html
+
+# Locales, nunca se commitean
+.brain
+CLAUDE.local.md
+.claude/settings.local.json
