@@ -172,6 +172,13 @@ def escribir_md(base, areas, comunes, sistema, colados, pendientes_inbox, rutina
     l += ["## Alertas", ""]
     l += [f"- Archivos de trabajo adentro de la base: {len(colados)}"] + [f"  - `{c}`" for c in colados[:20]]
     l += [f"- Ítems en el Inbox: {pendientes_inbox}"]
+    abiertas, reinc = 0, 0
+    for f in (base / SISTEMA / "correcciones").glob("*.md"):
+        for linea in f.read_text(encoding="utf-8", errors="replace").splitlines():
+            if re.match(r"^\| \d+ \|", linea) and linea.rstrip().endswith("| abierta |"):
+                abiertas += 1
+                reinc += "⚠ reincidente" in linea
+    l += [f"- Correcciones abiertas: {abiertas} (⚠ reincidentes: {reinc})"]
     l += [f"- Corridas con problemas en los últimos 7 días: {len(problemas)}"]
     l += [f"  - {c['cuando'][:16]} · {c.get('skill')} · {c.get('quien')} · {'; '.join(c.get('problemas', []))}" for c in problemas[:20]]
     l += [""]

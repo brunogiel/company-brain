@@ -16,6 +16,7 @@ confirmás antes de mandar un mail»). Claude lo cambia, si quien lo pide tiene 
 | `datos-sensibles.md` | Qué información puede pasar por Claude, área por área |
 | `uso.md` | Si la base se usa: una fila por semana |
 | `corridas/` | El registro de corridas: quién corrió qué, cuándo y cómo salió |
+| `correcciones/` | Lo que salió mal, por skill o área, y cuántas veces pasó |
 
 ## Copia de seguridad
 - La base es una carpeta del Drive: el Drive guarda el historial de versiones de cada archivo.

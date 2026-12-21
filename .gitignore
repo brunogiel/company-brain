@@ -11,3 +11,5 @@ plantilla/9. Sistema/corridas/*.jsonl
 .brain
 CLAUDE.local.md
 .claude/settings.local.json
+plantilla/9. Sistema/correcciones/*.md
+!plantilla/9. Sistema/correcciones/LEEME.md

@@ -127,7 +127,8 @@ abstracto. Si una palabra técnica es inevitable (skill, rutina), explicala una 
 
 ### La escalera
 1. **Usa la base:** abre Claude Code en la carpeta y pide cosas de su área. Ve que Claude ya sabe.
-2. **Corrige la base:** cuando Claude hace algo mal, le pide que lo corrija y lo anote. Ya no repite la explicación.
+2. **Corrige la base:** cuando Claude hace algo mal, le pide que lo corrija. Claude lo anota en `correcciones/`
+   y, si es una regla, en el log. Ya no repite la explicación.
 3. **Arma su primera skill** con `crear-skill`, sobre una tarea que hace todos los días.
 4. **Prende una rutina:** una skill que anda bien pasa a correr sola, con su archivo en `rutinas/`.
 5. **Mantiene la base:** corre `cierre`, lee la `auditoria-semanal` y decide qué se arregla.

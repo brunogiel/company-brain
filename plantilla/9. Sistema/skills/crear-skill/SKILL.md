@@ -58,6 +58,8 @@ prueba: 0/<N>
 
 # <nombre> · <qué resuelve>
 
+> Correcciones abiertas: `python3 "9. Sistema/correcciones/registrar.py" --listar <nombre>`. Leelas antes de cambiar esta skill.
+
 ## Qué lee y escribe
 - Lee: <archivo y link>
 - Escribe: <archivo y link>  (lo que genera, afuera de la base)

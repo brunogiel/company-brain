@@ -9,6 +9,9 @@ estado: prueba
 prueba: 0/4
 ---
 
+
+> Lee también las correcciones abiertas de la skill: `python3 "9. Sistema/correcciones/registrar.py" --listar <skill>`.
+
 # evaluar-skill · ¿la skill hace lo que promete?
 
 ## Qué es

@@ -10,6 +10,9 @@ estado: prueba
 prueba: 0/4
 ---
 
+
+> Lee también las correcciones abiertas de la skill: `python3 "9. Sistema/correcciones/registrar.py" --listar <skill>`.
+
 # retro · que cada uso real mejore la skill
 
 ## Qué es

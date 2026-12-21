@@ -37,14 +37,16 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
    dos personas editan a la vez. Se propone cuál queda.
 8. **[DET] Cambios de la semana:** qué reglas, skills y archivos de `9. Sistema/` cambiaron y quién los pidió.
    Va primero en el reporte, para el dueño.
-9. **[DET] Inbox pendiente del dueño:** propuestas de cambio a `9. Sistema/`, raíz o Recursos que esperan su OK.
-10. **[DET] Tablero de uso:** desde `9. Sistema/corridas/`: cuántas corridas hubo esta semana, de qué skills y
+9. **[DET] Correcciones:** `registrar.py --listar-todo` de `9. Sistema/correcciones/`. Las ⚠ reincidentes van
+   primero en el reporte, con su propuesta, para que el responsable decida aplicarla.
+10. **[DET] Inbox pendiente del dueño:** propuestas de cambio a `9. Sistema/`, raíz o Recursos que esperan su OK.
+11. **[DET] Tablero de uso:** desde `9. Sistema/corridas/`: cuántas corridas hubo esta semana, de qué skills y
     quién; cuáles salieron con problemas o fallaron (van arriba del reporte); cuántas correcciones se anotaron
     en los logs; qué skills no se usaron, y qué STATUS tiene más de
     14 días. Se suma una fila a `9. Sistema/uso.md` (fecha y los cuatro números) para ver la tendencia.
-11. **[DET] Peso del `CLAUDE.md` raíz** en caracteres: hasta 30.000 sano; más, proponer mover secciones
+12. **[DET] Peso del `CLAUDE.md` raíz** en caracteres: hasta 30.000 sano; más, proponer mover secciones
    al `CLAUDE.md` del área (mover, nunca borrar).
-12. **[LAT]** Armar el reporte con el formato de abajo: 3 a 5 arreglos concretos, de a uno.
+13. **[LAT]** Armar el reporte con el formato de abajo: 3 a 5 arreglos concretos, de a uno.
 
 ## Cómo se ve un buen resultado
 ```

@@ -40,6 +40,7 @@ alguien técnico.
     ├── arquitectura.md          qué va adentro y qué afuera
     ├── rutinas/                 una ficha por rutina de la base
     ├── corridas/                quién corrió qué, cuándo y cómo salió
+    ├── correcciones/            qué salió mal, por skill, y cuántas veces
     └── skills/                  coach · mapa · crear-skill · cierre ·
                                  auditoria-semanal · ordenar · verificar
 ```

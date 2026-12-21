@@ -12,6 +12,8 @@
 - Registro de corridas en `9. Sistema/corridas/` (`registrar.py`): una línea JSON por corrida con quién,
   qué skill, cuándo, resultado, problemas y archivos tocados. El `mapa` muestra la última corrida de cada skill
   y las corridas con problemas; la auditoría las cuenta.
+- Registro de correcciones en `9. Sistema/correcciones/`: qué salió mal, por skill o área, y cuántas veces
+  pasó. A la segunda avisa que conviene un chequeo automático; a la tercera, ⚠ reincidente.
 - Rutinas: un archivo por rutina, sin lista aparte. La skill `mapa` arma la vista de todas, con estado, dueño
   y última corrida.
 
