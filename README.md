@@ -12,7 +12,7 @@ menos piezas, una carpeta por área y un coach que le enseña al equipo a sumar 
 Una lección en castellano, con diagramas, que explica la idea y cómo se usa: [`docs/leccion/es/index.html`](docs/leccion/es/index.html). Bajala y abrila en el navegador.
 
 ## Para quién
-Una pyme o un equipo que ya usa Claude para tareas de todos los días (administración, pagos,
+Una organización o un equipo que ya usa Claude para tareas de todos los días (administración, pagos,
 proveedores, soporte) y quiere que eso deje de vivir en chats que se llenan y se olvidan.
 No hace falta saber programar para usarla. Para instalarla, ayuda alguien que sepa.
 
