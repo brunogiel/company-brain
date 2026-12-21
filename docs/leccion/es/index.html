@@ -131,7 +131,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <p>Si se entiende el problema que resuelve cada pieza, se la puede adaptar sin romperla. Estos son los nueve principios, con su porqué.</p>
 <table>
 <tr><th>Principio</th><th>Por qué</th><th>Cómo se ve en la base</th></tr>
-<tr><td><b>1. Cada cosa tiene un solo lugar</b></td><td>Si un dato vive en dos archivos, con el tiempo se contradicen y Claude no sabe cuál vale.</td><td>El mapa del <code>CLAUDE.md</code>, <code>enlaces.md</code>, y actualizar en vez de copiar.</td></tr>
+<tr><td><b>1. Cada cosa tiene un solo lugar</b></td><td>Si un dato vive en dos archivos, con el tiempo se contradicen y Claude no sabe cuál vale.</td><td>El mapa del <code>CLAUDE.md</code>, <code>enlaces.md</code>, y actualizar en vez de copiar. Cada regla, en una sola nota que las skills linkean. <span class="nuevo">0.3.0 · en diseño</span></td></tr>
 <tr><td><b>2. Las reglas de trabajo adentro, los archivos de trabajo afuera</b></td><td>El equipo no cambia cómo trabaja, los permisos de cada archivo siguen valiendo y la base queda chica.</td><td>La muralla: las planillas y documentos quedan en el Drive de siempre, con su link.</td></tr>
 <tr><td><b>3. Todo dice de dónde salió</b></td><td>Lo que no tiene origen no se puede verificar ni corregir. Cuando algo sale mal, hay que poder seguir el hilo hasta la fuente.</td><td>Cada regla firma quién la pidió. Cada nota dice su fuente. Cada corrida anota qué leyó. <span class="nuevo">0.3.0 · en diseño</span></td></tr>
 <tr><td><b>4. Lo que se sabe tiene fecha</b></td><td>Una base vieja es peor que no tener base: Claude la lee como verdad.</td><td>El <code>STATUS.md</code> con fecha y, si el área quiere, la fecha en que se validó cada nota. <span class="nuevo">0.3.0 · en diseño</span></td></tr>
@@ -330,14 +330,15 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <p>Una nota de <code>conocimiento/</code> explica cómo se hace algo. Arriba lleva dos o tres datos sobre la nota misma:</p>
 <pre>---
 fuente: reunión de administración del 12-mar · la pidió Ana
-validado: 2026-03-12        ← opcional
+validado: 2026-03-12        ← la pone Claude al crear la nota
 revisar cada: 90 días       ← opcional
 ---
 # Cheques rechazados
 Se le avisa al cliente el mismo día. El mail sale con la plantilla «cheque rechazado»...</pre>
 <ul>
 <li><b>La fuente siempre va.</b> Puede ser una reunión, una persona, un documento (con su link) o un chat que se mudó. Sin fuente, una nota no se puede verificar.</li>
-<li><b>La fecha es opcional.</b> Sirve para lo que cambia: precios, plazos, proveedores. Si una nota la tiene y se vence, la auditoría del viernes la lista. Si no la tiene, nadie la persigue.</li>
+<li><b>La fecha se pone sola.</b> Claude anota la fecha de creación, así ninguna nota queda sin fecha y Claude puede avisar que una nota tiene dos años. El plazo de revisión es opcional: sirve para lo que cambia seguido (precios, plazos, proveedores). Si una nota lo tiene y se vence, la auditoría del viernes la lista.</li>
+<li><b>Cada regla se escribe una sola vez.</b> Vive en su nota de <code>conocimiento/</code>, y la skill que la usa la linkea en vez de copiarla. Así cambiar una regla es cambiar un archivo.</li>
 </ul>
 <h3>Lo que el área puede escribir de sí misma <span class="nuevo">0.3.0 · en diseño</span></h3>
 <p>El <code>CLAUDE.md</code> de cada área suma dos secciones optativas. El coach las propone cuando el área ya anda, no el primer día:</p>
@@ -490,7 +491,7 @@ Se le avisa al cliente el mismo día. El mail sale con la plantilla «cheque rec
 <h2>Una base vale lo que se puede confiar en ella <span class="nuevo">0.3.0 · en diseño</span></h2>
 <p>Una base grande pero vieja, o llena de reglas que se contradicen, hace que Claude responda mal con total seguridad. Estas piezas mantienen confiable lo que la base ya sabe. Todas son opcionales y se suman de a una.</p>
 <h3>1. Las notas que vencen</h3>
-<p>Una nota con <code>validado</code> y <code>revisar cada</code> que pasó su plazo aparece en la auditoría del viernes, con su responsable. El mapa la muestra en amarillo. La revisa una persona: Claude no decide si una regla sigue valiendo.</p>
+<p>Toda nota tiene su fecha. Una nota con <code>revisar cada</code> que pasó su plazo aparece en la auditoría del viernes, con su responsable. El mapa la muestra en amarillo. La revisa una persona: Claude no decide si una regla sigue valiendo.</p>
 <p class="small">La rutina nocturna (<code>dreaming</code>) no cubre esto: resume lo que cambió en el día. Hoy la auditoría mira si un <code>STATUS.md</code> quedó viejo, pero no las notas.</p>
 <h3>2. Las preguntas de prueba</h3>
 <p>Viven en cada skill (ver arriba). Se corren después de un cambio, y el resultado queda en el registro de corridas. Con el tiempo muestran si la base responde mejor o peor.</p>
