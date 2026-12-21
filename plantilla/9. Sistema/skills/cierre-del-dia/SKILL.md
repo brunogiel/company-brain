@@ -12,7 +12,7 @@ prueba: 0/4
 # cierre-del-dia · que nada importante quede solo en el chat
 
 ## Qué es
-Una pasada de cierre. No resume: **rutea**. Cada cosa que se decidió, cambió o aprendió va a UN lugar
+Una pasada de cierre que **rutea**: cada cosa que se decidió, cambió o aprendió va a UN lugar
 de la base, para que la próxima conversación la encuentre sola.
 
 ## Qué lee y escribe

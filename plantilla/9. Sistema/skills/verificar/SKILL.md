@@ -12,7 +12,7 @@ prueba: 0/4
 # verificar · el control antes de mandar
 
 ## Qué es
-Claude puede afirmar un monto, una fecha o un «ya lo cargué» con total seguridad y estar equivocado.
+Claude puede afirmar un monto, una fecha o un «ya lo cargué» con aplomo y estar equivocado.
 Esta skill agarra un entregable y, antes de darlo por bueno, chequea dos cosas: que cumpla lo que se
 pidió y que cada dato coincida con su fuente (la planilla, el sistema, el mail original).
 
@@ -45,7 +45,7 @@ Cumple el pedido: sí
 |---|---|---|
 | Total $ 1.250.000 | ✅ | Planilla de pagos, fila 14 |
 | Vence el 15/01 | ❌ dice 18/01 | Factura del proveedor |
-| «ya está cargado» | ⚠ sin acceso al sistema | — |
+| «ya está cargado» | ⚠ sin acceso al sistema | sin fuente |
 Para arreglar: corregir la fecha a 18/01.
 ```
 

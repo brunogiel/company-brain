@@ -34,13 +34,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <body><div class="wrap">
 
 <p class="meta">Lección · Company Brain · ~10 min</p>
-<h1>Una empresa que trabaja con Claude necesita un motor, no más chats</h1>
-<p>Muchas pymes ya usan Claude todos los días: para armar un aviso de pago, para preguntar cómo se carga algo en su sistema, para revisar una planilla. Cada tarea vive en un chat que alguien abrió hace meses. Funciona, hasta que deja de funcionar.</p>
-<p>La tensión es esta: <b>lo que Claude aprende en esos chats es de la empresa, pero vive atrapado en una conversación</b>. Si el chat se llena, se compacta y pierde detalles. Si la persona se va, se lleva el chat. Company Brain saca ese saber a una carpeta que cualquier conversación lee antes de empezar.</p>
+<h1>Una empresa que trabaja con Claude necesita un motor</h1>
+<p>Muchas pymes ya usan Claude todos los días: para armar un aviso de pago, para preguntar cómo se carga algo en su sistema, para revisar una planilla. Cada tarea vive en un chat que alguien abrió hace meses. Funciona mientras el chat no se llena y la persona sigue en la empresa.</p>
+<p><b>Lo que Claude aprende en esos chats es de la empresa, pero queda atrapado en una conversación.</b> Si el chat se llena, se compacta y pierde detalles. Si la persona se va, se lleva el chat. Company Brain saca ese saber a una carpeta que cualquier conversación lee antes de empezar.</p>
 
 <section>
 <h2>Un chat largo olvida; una carpeta no</h2>
-<p>Un chat arranca bien porque tiene todo el contexto adelante. Con los meses se llena de información repetida, el modelo empieza a resumir lo viejo y se pierden justo las reglas raras: el proveedor que factura distinto, la cuenta que no se usa. Una carpeta con archivos ordenados no se compacta: cada conversación nueva la lee entera y arranca sabiendo.</p>
+<p>Un chat arranca bien porque tiene todo el contexto adelante. Con los meses se llena de información repetida, el modelo empieza a resumir lo viejo y se pierden justo las reglas raras: el proveedor que factura distinto, la cuenta que no se usa. Una carpeta con archivos ordenados no se compacta: cada conversación nueva lee el <code>CLAUDE.md</code> y el área que toca, y arranca sabiendo.</p>
 <svg viewBox="0 0 760 250" role="img" aria-label="A la izquierda, un chat largo por tarea, que se llena. A la derecha, una carpeta que leen varias conversaciones cortas">
 <rect x="8" y="8" width="352" height="234" rx="12" fill="#fff" stroke="#d5dad6"/>
 <text x="26" y="36" font-size="15" font-weight="700" fill="#1c2427">Hoy: un chat por tarea</text>
@@ -87,9 +87,10 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <ul>
 <li><b>El equipo no cambia cómo trabaja.</b> Nadie ve archivos <code>.md</code> mezclados con sus planillas, y nadie reordena carpetas.</li>
 <li><b>Los permisos siguen funcionando.</b> Cada archivo de trabajo conserva quién lo puede abrir. La base solo tiene el link.</li>
-<li><b>La base queda chica.</b> Claude la lee entera en cada conversación. Un depósito de documentos adentro la vuelve lenta y confusa.</li>
+<li><b>La base queda chica.</b> Claude encuentra rápido lo que necesita. Un depósito de documentos adentro la vuelve lenta y confusa.</li>
 </ul>
-<div class="box"><p><b>Los grises existen.</b> Una planilla nueva que crea una skill va afuera; el script que la skill ejecuta va adentro, con la skill. Un caso que no entra en ninguno se anota en el log y se decide. La guía completa está en <code>9. Sistema/arquitectura.md</code>.</p></div>
+<h3>Qué pasa con los casos grises</h3>
+<div class="box"><p>Una planilla nueva que crea una skill va afuera; el script que la skill ejecuta va adentro, con la skill. Un caso que no entra en ninguno se anota en el log y se decide. La guía completa está en <code>9. Sistema/arquitectura.md</code>.</p></div>
 </section>
 
 <section>
@@ -109,7 +110,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 ├── 3. Archivo/              chats viejos, plugins migrados
 └── 9. Sistema/              no se toca a mano</pre>
 <h3>Por qué «9. Sistema» y no una carpeta oculta</h3>
-<p>Lo que hace andar la base (cómo trabaja Claude, qué va adentro y qué afuera, las skills de mantenimiento) no lo tiene que tocar el equipo. Ocultar la carpeta con un punto adelante funciona en la Mac, pero no en Windows ni en la web de Drive. Numerada al final se ve igual en todos lados, queda al fondo y la frena un <code>LEEME.md</code> más una regla del <code>CLAUDE.md</code>: los cambios se le piden a Claude.</p>
+<p>Lo que hace andar la base (cómo trabaja Claude, qué va adentro y qué afuera, las skills de mantenimiento) no lo tiene que tocar el equipo. Ocultar la carpeta con un punto adelante funciona en la Mac, pero no en Windows ni en la web de Drive. Numerada al final se ve igual en todos lados y queda al fondo. Un <code>LEEME.md</code> y una regla del <code>CLAUDE.md</code> frenan a quien quiera tocarla: los cambios se le piden a Claude.</p>
 </section>
 
 <section>
@@ -118,7 +119,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <table>
 <tr><th>Dónde vive</th><th>Qué skills</th><th>Ejemplo</th></tr>
 <tr><td><code>1. Áreas/&lt;área&gt;/skills/</code></td><td>Las de un área</td><td>armar el aviso de pago</td></tr>
-<tr><td><code>2. Recursos/skills/</code></td><td>Las comunes</td><td>leer el sistema de gestión, WhatsApp por QR</td></tr>
+<tr><td><code>2. Recursos/skills/</code></td><td>Las comunes</td><td>WhatsApp por QR; acá se suman las que conectan con los sistemas de la empresa</td></tr>
 <tr><td><code>9. Sistema/skills/</code></td><td>Las que mantienen la base</td><td>coach, mapa, crear-skill</td></tr>
 </table>
 <p>Toda skill nace <b>a prueba</b>: sube de <code>0/N</code> a <code>N/N</code> con usos reales y se aprueba recién ahí. Si en 30 días no se usó tres veces, sale de la tabla: una skill que nadie usa estorba.</p>
@@ -126,13 +127,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 </section>
 
 <section>
-<h2>Las ocho skills que trae vienen a enseñar, no a hacer el trabajo</h2>
+<h2>Las ocho skills que trae le enseñan al equipo a armar las suyas</h2>
 <p>La base no trae skills de negocio: esas las arma cada empresa. Trae las que hacen que el equipo pueda armarlas solo y que la base no se desordene.</p>
 <table>
 <tr><th>Skill</th><th>Qué hace</th></tr>
 <tr><td><code>coach</code></td><td>Guía la instalación y enseña a usar la base. Propone un paso por vez y espera el OK.</td></tr>
 <tr><td><code>crear-skill</code></td><td>Convierte una tarea que se hizo tres veces en una skill, partiendo de cómo se hace hoy.</td></tr>
-<tr><td><code>cierre-del-dia</code></td><td>Guarda cada decisión y aprendizaje en su archivo. No resume: rutea.</td></tr>
+<tr><td><code>cierre-del-dia</code></td><td>Manda cada decisión y cada aprendizaje a su archivo.</td></tr>
 <tr><td><code>mapa</code></td><td>Escribe <code>mapa.md</code> y una página para ver la base de un vistazo.</td></tr>
 <tr><td><code>auditoria-semanal</code></td><td>Busca desorden y archivos fuera de lugar. Propone, no toca.</td></tr>
 <tr><td><code>ordenar</code></td><td>Propone limpiar una carpeta puntual. Nunca borra.</td></tr>
@@ -158,14 +159,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <h2>Repaso</h2>
 <p>Empezamos en una empresa que ya usa Claude, pero con el saber atrapado en chats. Company Brain lo saca a una carpeta con un mapa, separa el motor del trabajo con una muralla, guarda cada cosa en un solo lugar y le da al equipo las herramientas para sumar sus propias skills.</p>
 <ul>
-<li>La base guarda cómo se trabaja; el trabajo vive afuera, con link.</li>
+<li>La base guarda las reglas de trabajo; los archivos de trabajo quedan afuera, con su link.</li>
 <li>El <code>CLAUDE.md</code> es el mapa: Claude no adivina dónde está nada.</li>
 <li>Una skill es una receta legible; nace a prueba y se gana su lugar con uso.</li>
 <li>Lo que hace andar la base está en <code>9. Sistema/</code> y se cambia pidiéndoselo a Claude.</li>
 </ul>
 <div class="destilado">
-<p>Lo que Claude aprende trabajando para la empresa tiene que quedar en la empresa, no en un chat.</p>
-<p>Por eso la base guarda el motor en archivos que cualquiera lee y nadie pierde.</p>
+<p>Lo que Claude aprende trabajando para la empresa queda escrito en la empresa.</p>
+<p>Un chat se llena y se va con quien lo abrió; un archivo en el Drive de la empresa lo lee cualquier conversación.</p>
 </div>
 <details><summary>¿Dónde va una planilla nueva que generó una skill?</summary><p>Afuera, en la carpeta de trabajo, con su link en <code>enlaces.md</code>. Adentro solo queda el resumen en el <code>STATUS.md</code>.</p></details>
 <details><summary>¿Cómo se cambia lo que hace una skill?</summary><p>Se le pide a Claude en una conversación. Claude edita el <code>SKILL.md</code> y anota el cambio en el log del área.</p></details>
@@ -175,8 +176,8 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 <h2>Para seguir</h2>
 <ul>
 <li><a href="https://fortelabs.com/blog/para/">The PARA Method</a>, de Tiago Forte: el origen de la estructura de carpetas. Sirve para entender por qué áreas y no temas.</li>
-<li><a href="https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview">Agent Skills</a>, documentación de Anthropic: el formato de <code>SKILL.md</code> y cómo Claude decide cuándo usar una skill.</li>
-<li><a href="https://docs.claude.com/en/docs/claude-code/memory">Memoria de Claude Code</a>: cómo se lee <code>CLAUDE.md</code> al arrancar, que es lo que hace funcionar el mapa.</li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills</a>, documentación de Anthropic: el formato de <code>SKILL.md</code> y cómo Claude decide cuándo usar una skill.</li>
+<li><a href="https://code.claude.com/docs/en/memory">Memoria de Claude Code</a>: cómo se lee <code>CLAUDE.md</code> al arrancar, que es lo que hace funcionar el mapa.</li>
 <li><a href="https://github.com/brunogiel/agentic-second-brain">Agentic Second Brain</a>: la versión personal del mismo método, con un coach que arma la base de una persona.</li>
 </ul>
 </section>

@@ -30,7 +30,7 @@ No hace falta saber programar para usarla. Para instalarla, ayuda alguien que se
 ├── 2. Recursos/
 │   ├── enlaces.md            dónde vive cada archivo de trabajo
 │   ├── glosario.md
-│   └── skills/               las comunes: conectar sistemas, WhatsApp por QR
+│   └── skills/               las comunes (hoy, WhatsApp por QR)
 ├── 3. Archivo/               chats viejos, plugins migrados
 └── 9. Sistema/               no se toca a mano
     ├── working-preferences.md   cómo quiere trabajar el equipo
@@ -40,8 +40,14 @@ No hace falta saber programar para usarla. Para instalarla, ayuda alguien que se
                                  auditoria-semanal · ordenar · verificar
 ```
 
-La idea central: **adentro, cómo se trabaja; afuera, el trabajo.** La explicación completa está en
+La idea central: **adentro van las reglas de trabajo; los archivos de trabajo quedan afuera.** La explicación completa está en
 [`plantilla/9. Sistema/arquitectura.md`](plantilla/9.%20Sistema/arquitectura.md).
+
+## Antes de instalar
+- Una cuenta de Claude de pago (Pro, Max o Team) con acceso a Claude Code. La comparte el equipo o tiene una cada uno.
+- Un Google Drive de la empresa, y Google Drive para escritorio en cada compu que va a usar la base.
+- Alguien con permiso para crear carpetas y compartirlas (el dueño de la base).
+- Una o dos horas para la instalación, más una sesión con el equipo para armar la primera skill.
 
 ## Instalar
 
@@ -51,6 +57,13 @@ La idea central: **adentro, cómo se trabaja; afuera, el trabajo.** La explicaci
    abriendo esa carpeta en la pestaña **Code**.
 3. Abrí una conversación y escribí **«coach»**. El coach guía el resto: completar el `CLAUDE.md`,
    armar las áreas, anotar dónde están los archivos de trabajo y mudar los chats y plugins que ya usan.
+
+### Cómo saber que quedó
+- Escribís «coach» y te contesta nombrando a la empresa y sus áreas.
+- Pedís algo de un área («¿qué está pendiente en Administración?») y contesta leyendo su `STATUS.md`.
+- Corrés la skill `mapa` y lista las 8 skills sin archivos de trabajo adentro.
+
+Si Claude no reconoce la base, revisá que la conversación esté abierta en la carpeta `<Empresa> Brain` y no en una subcarpeta.
 
 También anda en Codex y otros asistentes: `AGENTS.md` apunta al mismo `CLAUDE.md`.
 
@@ -80,7 +93,7 @@ mucha gente usando la misma configuración.
 
 Toda skill nace **a prueba** y se aprueba después de usarse de verdad.
 
-## Reglas que no se negocian
+## Reglas fijas
 - Ningún archivo de trabajo entra a la base.
 - Nada sale hacia afuera (mail, mensaje, pago, carga en un sistema) sin el OK de una persona.
 - `9. Sistema/` no se edita a mano: se le pide el cambio a Claude.

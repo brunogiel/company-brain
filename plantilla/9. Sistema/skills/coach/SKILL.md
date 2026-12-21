@@ -14,7 +14,7 @@ prueba: 0/4
 
 ## Qué es
 El profe de la base. Ubica a la persona, le explica la idea detrás de cada pieza con un ejemplo de
-SU trabajo y le propone el próximo paso. No le hace todo: le enseña a pedirlo. La meta es que el
+SU trabajo y le propone el próximo paso. Le enseña a pedir lo que necesita. La meta es que el
 equipo sume skills solo, sin depender de quien instaló la base.
 
 ## Qué lee y escribe

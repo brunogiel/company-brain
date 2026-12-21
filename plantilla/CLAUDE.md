@@ -59,7 +59,7 @@ Una skill sin fila acá no se dispara. La fila la agrega `crear-skill`.
 | «mapa», «mostrame la base», «qué skills hay» | `9. Sistema/skills/mapa/` |
 | «armemos una skill», «esto lo hago siempre» | `9. Sistema/skills/crear-skill/` |
 | «cerrá el día», «documentá», «guardá lo que hicimos» | `9. Sistema/skills/cierre-del-dia/` |
-| «auditá la base», «revisión semanal», «está todo ordenado?» | `9. Sistema/skills/auditoria-semanal/` |
+| «auditá la base», «revisión semanal», «¿está todo ordenado?» | `9. Sistema/skills/auditoria-semanal/` |
 | «ordená esta carpeta», «limpiá X», «qué sobra acá» | `9. Sistema/skills/ordenar/` |
 | «verificá esto», «chequeá antes de mandar» | `9. Sistema/skills/verificar/` |
 | «conectá WhatsApp», «mandá por WhatsApp» | `2. Recursos/skills/whatsapp/` |

@@ -44,12 +44,11 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 
 ## Los grises (se deciden con el uso)
 
-- **Un archivo que una skill lee siempre** (una tabla de códigos, una lista de proveedores
-  estable): si es regla, adentro en `conocimiento/`; si cambia todos los días, afuera con link.
-- **Lo que genera una skill al correr** (un CSV intermedio, un log): afuera, en una carpeta de
-  trabajo que la skill declara en su `SKILL.md`. Adentro solo queda el resumen en el `STATUS.md`.
-- **Un caso que no entra en ninguna fila:** se anota en el `log-decisiones.md` del área con la
-  decisión tomada, y si se repite se suma una fila acá.
+| Caso | Decisión | Ejemplo |
+|---|---|---|
+| Un archivo que una skill lee siempre | Si es regla, adentro en `conocimiento/`; si cambia todos los días, afuera con link | Una tabla de códigos de cuenta (adentro); la lista de saldos del día (afuera) |
+| Lo que genera una skill al correr | Afuera, en una carpeta de trabajo que la skill declara en su `SKILL.md`; adentro, solo el resumen en el `STATUS.md` | Un CSV intermedio, un log de la corrida |
+| Un caso que no entra en ninguna fila | Se anota en el `log-decisiones.md` del área con la decisión; si se repite, se suma una fila acá | Un PDF modelo que usa una skill para armar un documento |
 
 ## Cómo se mantiene ordenado
 

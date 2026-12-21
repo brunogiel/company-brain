@@ -4,7 +4,7 @@ description: >
   Revisa la salud de la base y propone arreglos chicos; no toca nada sin OK. Busca archivos de
   trabajo que se colaron adentro, links rotos, skills sin fila, áreas con el STATUS viejo, Inbox
   sin cocinar y un CLAUDE.md que engorda. Usalo cuando alguien diga "auditá la base", "revisión
-  semanal", "está todo ordenado?", "cómo está la base". Buena candidata a rutina (viernes).
+  semanal", "¿está todo ordenado?", "cómo está la base". Buena candidata a rutina (viernes).
 estado: prueba
 prueba: 0/4
 ---
@@ -12,7 +12,7 @@ prueba: 0/4
 # auditoria-semanal · la revisión de salud
 
 ## Qué es
-Una pasada liviana que mira estados, no contenidos, y deja una lista corta de arreglos para que el
+Una pasada liviana sobre nombres, fechas y estados que deja una lista corta de arreglos para que el
 dueño elija. Es lo que evita que la base se desordene de a poco.
 
 ## Qué lee y escribe
@@ -39,7 +39,7 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 ## Cómo se ve un buen resultado
 ```
 ## ✅ Sano
-- Las 6 skills tienen fila y carpeta.
+- Las 8 skills tienen fila y carpeta.
 
 ## ⚠️ Para arreglar
 - 🔴 «resumen-noviembre.xlsx» está en 1. Áreas/Administración/: moverlo a la carpeta de trabajo y anotar el link.

@@ -35,7 +35,7 @@ carpeta) y se vuelve a correr.
 
 ## Cómo se ve un buen resultado
 ```
-mapa: 2 áreas · 9 skills · 0 archivos de trabajo adentro · 3 en el Inbox
+mapa: 2 áreas · 10 skills · 0 archivos de trabajo adentro · 3 en el Inbox
 escrito: .../9. Sistema/mapa.md y mapa.html
 ```
 
