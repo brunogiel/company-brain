@@ -4,7 +4,7 @@ description: >
   Arma el mapa de la base: mapa.md (la fuente) y una página para ver toda la base de un vistazo,
   con cada área, sus skills, rutinas y cuándo cambió cada cosa. Usalo cuando alguien diga "mapa",
   "mostrame la base", "qué skills hay", "qué tenemos armado", "actualizá el mapa". Lo corre también
-  `cierre-del-dia`.
+  `cierre`.
 estado: prueba
 prueba: 0/4
 ---

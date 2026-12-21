@@ -12,5 +12,5 @@ confirmás antes de mandar un mail»). Claude lo cambia, si quien lo pide tiene 
 | `arquitectura.md` | Qué va en la base y qué queda en el Drive de trabajo |
 | `rutinas.md` | Todo lo que corre solo |
 | `mapa.md` y `mapa.html` | La base de un vistazo (los genera la skill `mapa`) |
-| `skills/` | coach, mapa, crear-skill, cierre-del-dia, auditoria-semanal, ordenar, verificar |
+| `skills/` | coach, mapa, crear-skill, cierre, auditoria-semanal, ordenar, verificar |
 | `rutinas/` | Las fichas de las rutinas de mantenimiento |

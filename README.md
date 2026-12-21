@@ -36,7 +36,7 @@ No hace falta saber programar para usarla. Para instalarla, ayuda alguien que se
     ├── working-preferences.md   cómo quiere trabajar el equipo
     ├── arquitectura.md          qué va adentro y qué afuera
     ├── rutinas.md               todo lo que corre solo
-    └── skills/                  coach · mapa · crear-skill · cierre-del-dia ·
+    └── skills/                  coach · mapa · crear-skill · cierre ·
                                  auditoria-semanal · ordenar · verificar
 ```
 
@@ -85,7 +85,7 @@ mucha gente usando la misma configuración.
 | `coach` | Enseña a usar la base y guía la instalación. Propone un paso por vez. |
 | `mapa` | Arma `mapa.md` y una página para ver la base de un vistazo. |
 | `crear-skill` | Convierte una tarea que se repite en una skill, con el equipo. |
-| `cierre-del-dia` | Guarda lo que se decidió y aprendió en su lugar. |
+| `cierre` | Guarda lo que se decidió y aprendió en su lugar. |
 | `auditoria-semanal` | Busca desorden y propone arreglos chicos, sin tocar nada. |
 | `ordenar` | Propone ordenar una carpeta: duplicados, archivos fuera de lugar. Nunca borra. |
 | `verificar` | Revisa un entregable antes de mandarlo: cada dato contra su fuente. |

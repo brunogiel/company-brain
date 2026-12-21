@@ -22,8 +22,8 @@
 
 | Rutina | Cuándo | Qué hace | Skill | Estado |
 |---|---|---|---|---|
-| cierre del día | lun a vie 19:00 | deja STATUS, logs y mapa al día | `9. Sistema/skills/cierre-del-dia/` | ⏸ |
+| cierre | lun a vie 19:00 | deja STATUS, logs y mapa al día | `9. Sistema/skills/cierre/` | ⏸ |
 | auditoría semanal | viernes 18:00 | busca desorden, links rotos y archivos fuera de lugar; propone, no toca | `9. Sistema/skills/auditoria-semanal/` | ⏸ |
-| mapa | después del cierre del día | regenera `mapa.md` y su página | `9. Sistema/skills/mapa/` | ⏸ |
+| mapa | después del cierre | regenera `mapa.md` y su página | `9. Sistema/skills/mapa/` | ⏸ |
 
 Estados: ✅ prendida · ⏸ armada, sin prender · ❌ falló la última vez (ver su ficha).

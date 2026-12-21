@@ -23,7 +23,7 @@
 5. **`9. Sistema/` no se edita a mano.** Lo cambia Claude, cuando lo pide alguien con permiso de edición,
    y lo anota en el log del área que corresponda.
 6. Lo que una conversación aprende y vale para la próxima se escribe en su archivo (el log o el
-   `conocimiento/` del área), no queda en la memoria del chat. Al cerrar el día corre `cierre-del-dia`.
+   `conocimiento/` del área), no queda en la memoria del chat. Al cerrar el día corre `cierre`.
 7. Cosas sueltas para después: `0. Inbox/` (ver su `INBOX.md`).
 8. Nada sale hacia afuera (mail, mensaje, pago, carga en un sistema) sin el OK explícito de una persona.
 
@@ -58,7 +58,7 @@ Una skill sin fila acá no se dispara. La fila la agrega `crear-skill`.
 | «coach», «cómo uso esto», «dónde va esto», «qué hago ahora» | `9. Sistema/skills/coach/` |
 | «mapa», «mostrame la base», «qué skills hay» | `9. Sistema/skills/mapa/` |
 | «armemos una skill», «esto lo hago siempre» | `9. Sistema/skills/crear-skill/` |
-| «cerrá el día», «documentá», «guardá lo que hicimos» | `9. Sistema/skills/cierre-del-dia/` |
+| «chau», «cierre», «cerrá el día», «documentá» | `9. Sistema/skills/cierre/` |
 | «auditá la base», «revisión semanal», «¿está todo ordenado?» | `9. Sistema/skills/auditoria-semanal/` |
 | «ordená esta carpeta», «limpiá X», «qué sobra acá» | `9. Sistema/skills/ordenar/` |
 | «verificá esto», «chequeá antes de mandar» | `9. Sistema/skills/verificar/` |

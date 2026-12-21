@@ -53,7 +53,7 @@ está cada uno porque lo anota en `2. Recursos/enlaces.md` (nombre, para qué si
 ## Cómo se mantiene ordenado
 
 - `auditoria-semanal` busca archivos de trabajo que se colaron adentro y links rotos en `enlaces.md`.
-- `cierre-del-dia` escribe lo aprendido en su lugar y deja el `STATUS.md` y el mapa al día.
+- `cierre` escribe lo aprendido en su lugar y deja el `STATUS.md` y el mapa al día.
 - Nadie mueve ni renombra carpetas de trabajo desde la base. Si una se mueve, se actualiza el link.
 
 ## Más adelante

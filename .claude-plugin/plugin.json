@@ -1,6 +1,6 @@
 {
   "name": "company-brain",
-  "description": "Company Brain: una base de conocimiento en el Drive de la empresa para trabajar con Claude sin chats largos. Guarda solo el motor (reglas, estado, decisiones, skills, rutinas) y apunta a los archivos de trabajo. Trae un coach que le enseña al equipo a sumar sus skills, un mapa de la base, cierre del día, auditoría semanal, ordenar, verificar y WhatsApp por QR.",
+  "description": "Company Brain: una base de conocimiento en el Drive de la organización para trabajar con Claude sin chats largos. Guarda solo el motor (reglas, estado, decisiones, skills, rutinas) y apunta a los archivos de trabajo. Trae un coach que le enseña al equipo a sumar sus skills, un mapa de la base, cierre, auditoría semanal, ordenar, verificar y WhatsApp por QR.",
   "version": "0.1.0",
   "author": {
     "name": "brunogiel",

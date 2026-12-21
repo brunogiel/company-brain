@@ -1,15 +1,15 @@
 ---
-name: cierre-del-dia
+name: cierre
 description: >
   Al cerrar una conversación o el día, guarda lo durable en su lugar: decisiones al log del área,
   estado al STATUS, cómo se hace algo a conocimiento/, lo suelto al Inbox, y deja el mapa al día.
-  Usalo cuando alguien diga "cerrá el día", "documentá", "guardá lo que hicimos", "no perdamos
+  Usalo cuando alguien diga "chau", "cierre", "cerrá el día", "documentá", "guardá lo que hicimos", "no perdamos
   esto", "dejalo asentado". Buena candidata a rutina (lun a vie al final del día).
 estado: prueba
 prueba: 0/4
 ---
 
-# cierre-del-dia · que nada importante quede solo en el chat
+# cierre · que nada importante quede solo en el chat
 
 ## Qué es
 Una pasada de cierre que **rutea**: cada cosa que se decidió, cambió o aprendió va a UN lugar
