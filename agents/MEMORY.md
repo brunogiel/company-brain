@@ -22,14 +22,20 @@
 
 Newest first. One entry per decision: date, what was decided, why.
 
+- **2026-12-22 — Una tarea, una conversación nueva.** Un chat largo se llena; el contexto está en la base.
+  Propuesto en PR #6.
+- **2026-12-22 — El mapa lee archivos con BOM** (editores de Windows). Propuesto en PR #6.
+- **2026-12-22 — La base es la única memoria:** la plantilla apaga la memoria automática de Claude Code y las
+  reglas piden buscar antes de preguntar y decir de dónde sale cada dato. Hay una hoja de uso de una página
+  (`plantilla/COMO-USAR.md`). Propuesto en PR #6.
 - **2026-12-22 — Las decisiones del proyecto se registran acá**, con el template agéntico (OpenSpec,
   ADRs, `agents/`).
 - **2026-12-22 — Primero tiene que funcionar y evitar errores; las mejoras, después.**
 - **2026-12-22 — El mapa avisa CBU y CUIT escritos en la base** (archivo y línea, nunca el valor). Mira el
   formato, no el dígito verificador: puede marcar de más, pero no deja pasar un número mal tipeado.
   Propuesto en PR #6.
-- **2026-12-22 — El chequeo se limita a CBU y CUIT.** Son los que pueden costar plata; mails y teléfonos
-  quedan afuera para no llenar el mapa de avisos. Propuesto en PR #6.
+- **2026-12-22 — El chequeo mira CBU, CUIT y claves.** Mails y teléfonos quedan afuera para no llenar el
+  mapa de avisos. Propuesto en PR #6.
 - **2026-12-22 — Los datos se consultan, no se copian** (ADR-0003). Propuesto en PR #6.
 - **2026-12-22 — Skills en `.claude/skills/`** (ADR-0002). Propuesto en PR #6.
 - **2026-12-22 — `.claude/` de la raíz la cambia solo el dueño**, como `9. Sistema/`. Las skills de la base
