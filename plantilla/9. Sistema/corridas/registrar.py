@@ -40,7 +40,7 @@ def slug(texto):
 
 
 def norm(texto):
-    return unicodedata.normalize("NFC", texto).casefold()
+    return unicodedata.normalize("NFC", texto.replace("\\", "/")).casefold()
 
 
 def rutas_sensibles(raiz):
@@ -69,6 +69,9 @@ def filtrar_leyo(leyo, raiz):
 
 
 def main():
+    # Windows: captured output defaults to a legacy codepage that cannot print "⚠".
+    for salida in (sys.stdout, sys.stderr):
+        salida.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser()
     p.add_argument("--skill", required=True)
     p.add_argument("--quien", required=True, help="persona, o rutina:<nombre> si corrió sola")

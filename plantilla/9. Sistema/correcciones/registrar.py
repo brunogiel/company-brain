@@ -55,6 +55,9 @@ def celdas(fila):
 
 
 def main():
+    # Windows: captured output defaults to a legacy codepage that cannot print "⚠".
+    for salida in (sys.stdout, sys.stderr):
+        salida.reconfigure(encoding="utf-8", errors="replace")
     a = argparse.ArgumentParser()
     a.add_argument("--listar"); a.add_argument("--listar-todo", action="store_true")
     a.add_argument("--dueño", dest="dueno"); a.add_argument("--fallo"); a.add_argument("--donde", default="")

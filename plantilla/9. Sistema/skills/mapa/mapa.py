@@ -38,7 +38,7 @@ def fecha(path):
 
 
 def frontmatter(skill_md):
-    texto = skill_md.read_text(encoding="utf-8", errors="replace")
+    texto = skill_md.read_text(encoding="utf-8-sig", errors="replace")
     datos = {"name": skill_md.parent.name, "description": "", "estado": "", "prueba": "", "version": ""}
     m = re.match(r"^---\n(.*?)\n---", texto, re.S)
     if not m:
@@ -78,7 +78,7 @@ def leer_corridas(base):
     ultima, problemas = {}, []
     hace7 = (dt.datetime.now() - dt.timedelta(days=7)).isoformat()
     for f in sorted((base / SISTEMA / "corridas").glob("*.jsonl")):
-        for linea in f.read_text(encoding="utf-8", errors="replace").splitlines():
+        for linea in f.read_text(encoding="utf-8-sig", errors="replace").splitlines():
             try:
                 c = json.loads(linea)
             except ValueError:
@@ -99,7 +99,7 @@ def rutinas_en(carpeta):
     for f in sorted(carpeta.glob("*.md")):
         if f.name == "LEEME.md":
             continue
-        texto = f.read_text(encoding="utf-8", errors="replace")
+        texto = f.read_text(encoding="utf-8-sig", errors="replace")
         titulo = re.search(r"^#\s+(.+)$", texto, re.M)
 
         def campo(nombre):
@@ -151,7 +151,7 @@ def leer_enlaces(archivos):
     """Enlaces de uno o más enlaces*.md, agrupados por subtítulo. Marca filas sin link o sin completar."""
     grupos = {}
     for f in archivos:
-        texto = f.read_text(encoding="utf-8", errors="replace")
+        texto = f.read_text(encoding="utf-8-sig", errors="replace")
         for titulo, cab, filas in tablas_md(texto):
             low = [c.lower() for c in cab]
             ilink = next((k for k, c in enumerate(low) if "link" in c or "enlace" in c or "url" in c), None)
@@ -178,7 +178,7 @@ def archivos_enlaces(carpeta):
 
 
 def encabezado_nota(path):
-    texto = path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+    texto = path.read_text(encoding="utf-8-sig", errors="replace").replace("\r\n", "\n")
     m = re.match(r"^---\n(.*?)\n---", texto, re.S)
     datos = {}
     if m:
@@ -238,9 +238,39 @@ def contar_inbox(inbox):
     n = len([f for f in inbox.glob("*.md") if f.name != "INBOX.md"])
     lista = inbox / "INBOX.md"
     if lista.exists():
-        lineas = seccion_md(lista.read_text(encoding="utf-8", errors="replace"), "Lista").splitlines()
+        lineas = seccion_md(lista.read_text(encoding="utf-8-sig", errors="replace"), "Lista").splitlines()
         n += sum(l.startswith("- ") and "*(ejemplo)*" not in l for l in lineas)
     return n
+
+
+# CBU/CVU: 22 digits. CUIT/CUIL: 11 digits with a known prefix. No checksum on purpose: a mistyped number
+# copied into a note is just as unwanted.
+IDENTIFICADORES = (
+    ("CBU", re.compile(r"(?<![A-Za-z0-9])\d{8}[-. ]?\d{14}(?![A-Za-z0-9])")),
+    ("CUIT", re.compile(r"(?<![A-Za-z0-9])(?:20|23|24|27|30|33|34)[-. ]?\d{8}[-. ]?\d(?![A-Za-z0-9])")),
+    # Keys: well-known prefixes, 40 hex chars (Odoo API keys) or a labelled value that has a digit in it.
+    ("clave", re.compile(r"(?<![A-Za-z0-9])(?:sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}"
+                         r"|AIza[0-9A-Za-z_-]{35}|[0-9a-f]{40})(?![A-Za-z0-9])")),
+    ("clave", re.compile(r"(?i)(?:api[_ -]?key|token|secret|password|passwd|contraseña|clave)[\"']?\s*[:=]\s*[\"'`]?"
+                         r"(?=[^\s\"'`<>]*\d)[^\s\"'`<>]{8,}")),
+)
+
+
+def buscar_identificadores(base):
+    """Where a CBU, CUIT or key ended up in the base. Never returns the value itself."""
+    hallazgos = []
+    for f in sorted(base.rglob("*")):
+        rel = f.relative_to(base)
+        texto = f.suffix.lower() in (".md", ".txt", ".json", ".jsonl", ".csv", ".tsv", ".yml", ".yaml", ".env")
+        if (not f.is_file() or not (texto or f.name.startswith(".env"))
+                or ".git" in rel.parts or f.name == "mapa.md"):
+            continue
+        for n, linea in enumerate(f.read_text(encoding="utf-8-sig", errors="replace").splitlines(), 1):
+            for tipo, patron in IDENTIFICADORES:
+                hallazgo = f"{rel.as_posix()} · línea {n} · {tipo}"
+                if patron.search(linea) and hallazgo not in hallazgos:
+                    hallazgos.append(hallazgo)
+    return hallazgos
 
 
 def recorrer(base):
@@ -272,10 +302,11 @@ def recorrer(base):
     if recursos:
         sueltas = [f for f in recursos.glob("*.md") if f.name not in ("enlaces.md", "LEEME.md") and encabezado_nota(f)[1]]
         notas_recursos = leer_notas(sorted(sueltas) + notas_en(recursos / "conocimiento"), "2. Recursos", hoy)
-    extra = {"enlaces_recursos": enlaces_recursos, "notas_recursos": notas_recursos}
+    extra = {"enlaces_recursos": enlaces_recursos, "notas_recursos": notas_recursos,
+             "identificadores": buscar_identificadores(base)}
     sistema = skills_en(base / SISTEMA / "skills")
     rutinas_base = rutinas_en(base / SISTEMA / "rutinas")
-    colados = [str(f.relative_to(base)) for f in base.rglob("*")
+    colados = [f.relative_to(base).as_posix() for f in base.rglob("*")
                if f.is_file() and f.suffix.lower() in ARCHIVOS_DE_TRABAJO
                and not str(f.relative_to(base)).startswith(("3.", ".git"))]
     inbox = next((c for c in base.iterdir() if c.is_dir() and c.name.startswith("0.")), None)
@@ -294,7 +325,7 @@ def recorrer(base):
 
 
 def fila_skill(s, base):
-    ruta = os.path.relpath(s["ruta"], base)
+    ruta = Path(os.path.relpath(s["ruta"], base)).as_posix()
     estado = s["estado"] + (f" {s['prueba']}" if s["estado"] == "prueba" and s["prueba"] else "")
     return (f"| `{s['name']}` | {s['description']} | {s['version'] or '—'} | {estado or '-'} | {s['cambio']} | "
             f"{s.get('corrida', '-')} | `{ruta}/` |")
@@ -349,10 +380,12 @@ def escribir_md(base, areas, comunes, sistema, colados, pendientes_inbox, rutina
     l += ["## Rutinas de la base", ""] + (filas_rutinas(rutinas_base) if rutinas_base else ["Ninguna."]) + [""]
     l += ["## Alertas", ""]
     l += [f"- Archivos de trabajo adentro de la base: {len(colados)}"] + [f"  - `{c}`" for c in colados[:20]]
+    ids = extra["identificadores"]
+    l += [f"- CBU, CUIT o claves escritos en la base: {len(ids)}"] + [f"  - ⚠ `{h}`" for h in ids[:20]]
     l += [f"- Ítems en el Inbox: {pendientes_inbox}"]
     abiertas, reinc = 0, 0
     for f in (base / SISTEMA / "correcciones").glob("*.md"):
-        for linea in f.read_text(encoding="utf-8", errors="replace").splitlines():
+        for linea in f.read_text(encoding="utf-8-sig", errors="replace").splitlines():
             if re.match(r"^\| \d+ \|", linea) and linea.rstrip().endswith("| abierta |"):
                 abiertas += 1
                 reinc += "⚠ reincidente" in linea
@@ -435,6 +468,10 @@ def escribir_html(base, areas, comunes, sistema, colados, pendientes_inbox, ruti
     alerta = alerta_notas + alerta_corridas + (f'<p class="al">⚠ {len(colados)} archivo(s) de trabajo adentro de la base. Van afuera, con link.</p><ul class="col">'
               + "".join(f"<li>{e(c)}</li>" for c in colados[:20]) + "</ul>"
               if colados else '<p class="ok">✓ Ningún archivo de trabajo adentro de la base.</p>')
+    ids = extra["identificadores"]
+    if ids:
+        alerta = (f'<p class="al">⚠ {len(ids)} línea(s) con CBU, CUIT o claves. Se borran de la base: el dato vive en la planilla '
+                  f'o el sistema, y una clave que quedó escrita se cambia.</p><ul class="col">' + "".join(f"<li>{e(h)}</li>" for h in ids[:20]) + "</ul>") + alerta
     total = sum(len(a["skills"]) for a in areas) + len(comunes) + len(sistema)
     pagina = f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapa de la base</title>
@@ -470,7 +507,7 @@ def leer_personas(base, areas, rutinas_base):
     personas, accesos = [], []
     wp = base / SISTEMA / "working-preferences.md"
     if wp.exists():
-        for _, cab, filas in tablas_md(seccion_md(wp.read_text(encoding="utf-8", errors="replace"), "Personas y permisos")):
+        for _, cab, filas in tablas_md(seccion_md(wp.read_text(encoding="utf-8-sig", errors="replace"), "Personas y permisos")):
             if cab and cab[0].lower().startswith("persona"):
                 personas = [{"cab": cab, "fila": f + [""] * (len(cab) - len(f))} for f in filas]
                 cabecera = cab
@@ -478,7 +515,7 @@ def leer_personas(base, areas, rutinas_base):
         claude = Path(a["ruta"]) / "CLAUDE.md"
         if not claude.exists():
             continue
-        for _, cab, filas in tablas_md(seccion_md(claude.read_text(encoding="utf-8", errors="replace"), "Quién tiene acceso")):
+        for _, cab, filas in tablas_md(seccion_md(claude.read_text(encoding="utf-8-sig", errors="replace"), "Quién tiene acceso")):
             accesos.append({"area": a["nombre"], "cab": cab, "filas": [f + [""] * (len(cab) - len(f)) for f in filas]})
     cargo = {}
     for r in rutinas_base + [r for a in areas for r in a["rutinas"]]:
@@ -544,6 +581,9 @@ h2{{font-size:20px;margin:28px 0 6px}}h3{{font-size:16px;margin:16px 0 6px}}.m{{
 
 
 def main():
+    # Windows: captured output defaults to a legacy codepage that cannot print "⚠".
+    for salida in (sys.stdout, sys.stderr):
+        salida.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Genera el mapa de la base.")
     ap.add_argument("ruta", nargs="?", help="ruta de la base (por defecto, la que contiene este archivo)")
     ap.add_argument("--personas", action="store_true",
@@ -562,7 +602,8 @@ def main():
     areas, comunes, sistema, colados, inbox, rutinas_base, _, extra = datos
     notas = todas_las_notas(areas, extra)
     print(f"mapa: {len(areas)} áreas · {sum(len(a['skills']) for a in areas) + len(comunes) + len(sistema)} skills · "
-          f"{len(colados)} archivos de trabajo adentro · {inbox} en el Inbox · "
+          f"{len(colados)} archivos de trabajo adentro · {len(extra['identificadores'])} líneas con CBU, CUIT o claves · "
+          f"{inbox} en el Inbox · "
           f"{sum(n['vencida'] for n in notas)} notas vencidas · {sum(not n['fuente'] for n in notas)} sin fuente"
           + (f" · {sum(n['fecha_rara'] for n in notas)} con fecha que no se entiende (usar AAAA-MM-DD)" if any(n['fecha_rara'] for n in notas) else ""))
     print(escrito)
