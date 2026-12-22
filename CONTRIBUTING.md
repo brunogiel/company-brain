@@ -19,6 +19,8 @@ compartida. Un fork público con la plantilla completa publica tus datos.
    generados antes de commitear (están en `.gitignore`).
 5. La lección se edita en `docs/leccion/es/index.html` y se copia a la plantilla:
    `cp docs/leccion/es/index.html "plantilla/9. Sistema/leccion.html"`.
+6. Si decidís algo que otro va a querer entender, sumá una línea en `agents/MEMORY.md`; si es de fondo, un archivo en
+   `adr/`. Cómo llegás al cambio lo elegís vos: el repo no pide un método ni una herramienta.
 
 ## Estilo
 Castellano, claro, sin tecnicismos que no hagan falta. Una idea por oración. Cada skill sigue la
