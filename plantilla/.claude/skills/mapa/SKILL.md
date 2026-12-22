@@ -5,6 +5,7 @@ description: >
   con cada área, sus skills, rutinas y cuándo cambió cada cosa. Usalo cuando alguien diga "mapa",
   "mostrame la base", "qué skills hay", "qué tenemos armado", "actualizá el mapa". Lo corre también
   `cierre`.
+ambito: base
 version: 1.1
 estado: prueba
 prueba: 0/4
@@ -40,7 +41,7 @@ carpeta) y se vuelve a correr.
 
 ## Flujo
 1. **[DET]** Correr el script desde la base:
-   `python3 "9. Sistema/skills/mapa/mapa.py"`
+   `python3 ".claude/skills/mapa/mapa.py"`
    Escribe los dos archivos e imprime un resumen (áreas, skills, archivos de trabajo colados, Inbox, notas
    vencidas y sin fuente). Si el dueño pidió la vista de personas: agregar `--personas`.
 2. **[LAT]** Si pidieron verlo, o si lo pide el coach en la instalación, mostrar la página: abrir `9. Sistema/mapa.html` o, en Claude, publicarla

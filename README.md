@@ -51,19 +51,20 @@ de cada área. La guía completa: [`plantilla/9. Sistema/arquitectura.md`](plant
 ```
 <Organización> Brain/
 ├── CLAUDE.md                 el mapa y las reglas: Claude lo lee primero
+├── .claude/skills/           comunes y de la base: coach · mapa · crear-skill · cierre ·
+│                             auditoria-semanal · ordenar · verificar · whatsapp
 ├── 0. Inbox/                 lo que todavía no se decidió
 ├── 1. Áreas/
 │   └── Administración/       CLAUDE.md · STATUS.md · log-decisiones.md
 │       ├── conocimiento/     cómo se hace cada cosa (cada nota con fuente y fecha)
 │       ├── enlaces.md        dónde están sus archivos de trabajo
 │       ├── reuniones/        las minutas del área (opcional)
-│       ├── skills/           las recetas del área
+│       ├── .claude/skills/   las recetas del área
 │       └── rutinas/          lo que corre solo
 ├── 2. Recursos/
 │   ├── enlaces.md            lo que usan todas las áreas
 │   ├── conexiones.md         con qué se conecta Claude y con qué permiso
-│   ├── glosario.md
-│   └── skills/               las comunes: por ahora, la de WhatsApp por QR
+│   └── glosario.md
 ├── 3. Archivo/               chats viejos, plugins migrados
 └── 9. Sistema/               lo edita solo el dueño
     ├── working-preferences.md   cómo quiere trabajar el equipo
@@ -73,9 +74,7 @@ de cada área. La guía completa: [`plantilla/9. Sistema/arquitectura.md`](plant
     ├── rutinas/                 una ficha por rutina de la base
     ├── corridas/                quién corrió qué, cuándo, con qué versión y qué leyó
     ├── correcciones/            qué salió mal, por skill, y cuántas veces
-    ├── solo-dueño/              personas y permisos: solo la abre el dueño
-    └── skills/                  coach · mapa · crear-skill · cierre ·
-                                 auditoria-semanal · ordenar · verificar
+    └── solo-dueño/              personas y permisos: solo la abre el dueño
 ```
 
 ## Cómo funciona
@@ -100,6 +99,8 @@ Un ejemplo con el mail: Claude lee, la skill del área sigue sus reglas, arma el
   sus [términos](https://www.anthropic.com/legal/consumer-terms).
 - Una carpeta compartida que se sincronice en cada compu: Google Drive para escritorio, OneDrive o Dropbox.
   La carpeta tiene que estar disponible sin conexión en el disco, no solo en la nube.
+- [Python 3](https://www.python.org/downloads/) en cada compu: lo usan el mapa y los registros. En Windows el
+  comando es `py` o `python`.
 - Alguien con permiso para crear carpetas y compartirlas (el dueño de la base).
 - Tiempo: copiar la carpeta lleva minutos; la instalación completa con el coach (personas, áreas, enlaces,
   conexiones, mudar chats y la primera skill) lleva uno o dos días de trabajo, más una sesión con el equipo.

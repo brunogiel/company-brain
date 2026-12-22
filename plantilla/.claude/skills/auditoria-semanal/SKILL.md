@@ -2,9 +2,10 @@
 name: auditoria-semanal
 description: >
   Revisa la salud de la base y propone arreglos chicos; no toca nada sin OK. Busca archivos de
-  trabajo que se colaron adentro, links rotos, skills sin fila, áreas con el STATUS viejo, notas
+  trabajo que se colaron adentro, links rotos, skills sin descripción, áreas con el STATUS viejo, notas
   vencidas, reglas que se contradicen, Inbox sin cocinar y un CLAUDE.md que engorda. Usalo cuando alguien diga "auditá la base", "revisión
   semanal", "¿está todo ordenado?", "cómo está la base". Buena candidata a rutina (viernes).
+ambito: base
 version: 1.0
 estado: prueba
 prueba: 0/4
@@ -32,8 +33,8 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 2. **[DET] Links:** cada fila de `enlaces.md` tiene link; los que se pueden abrir, abren. Se revisa
    `2. Recursos/enlaces.md` (el común) y el `enlaces.md` de cada área (`1. Áreas/*/enlaces.md`);
    cada fila rota se le propone a su responsable.
-3. **[DET] Skills:** cada carpeta de `skills/` tiene fila en el `CLAUDE.md` raíz, y cada fila apunta a
-   una carpeta que existe. Skills a prueba con más de 30 días y menos de 3 usos.
+3. **[DET] Skills:** en cada `.claude/skills/` (raíz y áreas), cada `SKILL.md` tiene `name` igual al de su
+   carpeta, sin repetirse, y una `description` con las frases con que se pide. Skills a prueba con más de 30 días y menos de 3 usos.
 4. **[DET] Áreas:** `STATUS.md` sin tocar hace más de 14 días; áreas con `<...>` sin completar.
 5. **[DET] Rutinas:** cada archivo de rutina tiene dueño, suplente y estado; las marcadas ❌; las que no
    corrieron cuando debían (sin línea reciente en `9. Sistema/corridas/`); las de un dueño que ya no está en la tabla de personas.
@@ -65,7 +66,7 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 ## Cómo se ve un buen resultado
 ```
 ## ✅ Sano
-- Las 8 skills tienen fila y carpeta.
+- Las 8 skills tienen carpeta y `description`.
 
 ## ⚠️ Para arreglar
 - 🔴 «resumen-noviembre.xlsx» está en 1. Áreas/Administración/: moverlo a la carpeta de trabajo y anotar el link.

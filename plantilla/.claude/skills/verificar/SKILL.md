@@ -5,6 +5,7 @@ description: >
   (montos, fechas, CUIT, nombres, referencias, "ya está cargado/mandado"), contra la fuente y no
   contra la memoria. No reescribe: da un veredicto. Usalo cuando alguien diga "verificá esto",
   "chequeá antes de mandar", "¿estos números están bien?", "revisá que hiciste lo que pedí".
+ambito: base
 version: 1.0
 estado: prueba
 prueba: 0/4

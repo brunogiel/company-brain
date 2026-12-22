@@ -39,12 +39,12 @@ def fecha(path):
 
 def frontmatter(skill_md):
     texto = skill_md.read_text(encoding="utf-8", errors="replace")
-    datos = {"name": skill_md.parent.name, "description": "", "estado": "", "prueba": "", "version": ""}
+    datos = {"name": skill_md.parent.name, "description": "", "estado": "", "prueba": "", "version": "", "ambito": ""}
     m = re.match(r"^---\n(.*?)\n---", texto, re.S)
     if not m:
         return datos
     bloque = m.group(1)
-    for clave in ("name", "estado", "prueba", "version"):
+    for clave in ("name", "estado", "prueba", "version", "ambito"):
         mm = re.search(rf"^{clave}:\s*(.+)$", bloque, re.M)
         if mm:
             datos[clave] = mm.group(1).strip().strip("\"'")
@@ -260,22 +260,23 @@ def recorrer(base):
                 "enlaces": leer_enlaces(archivos_enlaces(area)),
                 "notas": leer_notas(conocimiento, area.name, hoy),
                 "status": fecha(status) if status.exists() else "sin STATUS",
-                "skills": skills_en(area / "skills"),
+                "skills": skills_en(area / ".claude" / "skills"),
                 "rutinas": rutinas,
                 "conocimiento": sorted(c.stem for c in (area / "conocimiento").glob("*.md")
                                        if c.name != "LEEME.md") if (area / "conocimiento").is_dir() else [],
             })
     recursos = next((c for c in base.iterdir() if c.is_dir() and c.name.startswith("2.")), None)
-    comunes = skills_en(recursos / "skills") if recursos else []
+    raiz = skills_en(base / ".claude" / "skills")
+    comunes = [s for s in raiz if s["ambito"] != "base"]
     enlaces_recursos = leer_enlaces([recursos / "enlaces.md"] if recursos and (recursos / "enlaces.md").exists() else [])
     notas_recursos = []
     if recursos:
         sueltas = [f for f in recursos.glob("*.md") if f.name not in ("enlaces.md", "LEEME.md") and encabezado_nota(f)[1]]
         notas_recursos = leer_notas(sorted(sueltas) + notas_en(recursos / "conocimiento"), "2. Recursos", hoy)
     extra = {"enlaces_recursos": enlaces_recursos, "notas_recursos": notas_recursos}
-    sistema = skills_en(base / SISTEMA / "skills")
+    sistema = [s for s in raiz if s["ambito"] == "base"]
     rutinas_base = rutinas_en(base / SISTEMA / "rutinas")
-    colados = [str(f.relative_to(base)) for f in base.rglob("*")
+    colados = [f.relative_to(base).as_posix() for f in base.rglob("*")
                if f.is_file() and f.suffix.lower() in ARCHIVOS_DE_TRABAJO
                and not str(f.relative_to(base)).startswith(("3.", ".git"))]
     inbox = next((c for c in base.iterdir() if c.is_dir() and c.name.startswith("0.")), None)
@@ -294,7 +295,7 @@ def recorrer(base):
 
 
 def fila_skill(s, base):
-    ruta = os.path.relpath(s["ruta"], base)
+    ruta = Path(os.path.relpath(s["ruta"], base)).as_posix()
     estado = s["estado"] + (f" {s['prueba']}" if s["estado"] == "prueba" and s["prueba"] else "")
     return (f"| `{s['name']}` | {s['description']} | {s['version'] or '—'} | {estado or '-'} | {s['cambio']} | "
             f"{s.get('corrida', '-')} | `{ruta}/` |")
@@ -323,7 +324,7 @@ def lineas_enlaces(grupos):
 
 def escribir_md(base, areas, comunes, sistema, colados, pendientes_inbox, rutinas_base, problemas, extra, hoy):
     l = [f"# Mapa de la base", "",
-         f"> Lo genera la skill `mapa` (`9. Sistema/skills/mapa/mapa.py`). No se edita a mano. Al {hoy}.", ""]
+         f"> Lo genera la skill `mapa` (`.claude/skills/mapa/mapa.py`). No se edita a mano. Al {hoy}.", ""]
     cab = ["| Skill | Qué hace | Versión | Estado | Último cambio | Última corrida | Dónde |", "|---|---|---|---|---|---|---|"]
     for a in areas:
         l += [f"## {a['nombre']}", "", f"- STATUS: {a['status']}",
@@ -343,9 +344,9 @@ def escribir_md(base, areas, comunes, sistema, colados, pendientes_inbox, rutina
         l += ["### 2. Recursos (lo común)"] + lineas_enlaces(extra["enlaces_recursos"]) + [""]
     if not hay:
         l += ["Ningún `enlaces.md` todavía.", ""]
-    l += ["## Skills comunes (2. Recursos)", ""]
+    l += ["## Skills comunes", ""]
     l += (cab + [fila_skill(s, base) for s in comunes] + [""]) if comunes else ["Ninguna.", ""]
-    l += ["## Skills de la base (9. Sistema)", ""] + cab + [fila_skill(s, base) for s in sistema] + [""]
+    l += ["## Skills de la base", ""] + cab + [fila_skill(s, base) for s in sistema] + [""]
     l += ["## Rutinas de la base", ""] + (filas_rutinas(rutinas_base) if rutinas_base else ["Ninguna."]) + [""]
     l += ["## Alertas", ""]
     l += [f"- Archivos de trabajo adentro de la base: {len(colados)}"] + [f"  - `{c}`" for c in colados[:20]]
@@ -544,6 +545,9 @@ h2{{font-size:20px;margin:28px 0 6px}}h3{{font-size:16px;margin:16px 0 6px}}.m{{
 
 
 def main():
+    # Windows: captured output defaults to a legacy codepage that cannot print "⚠".
+    for salida in (sys.stdout, sys.stderr):
+        salida.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Genera el mapa de la base.")
     ap.add_argument("ruta", nargs="?", help="ruta de la base (por defecto, la que contiene este archivo)")
     ap.add_argument("--personas", action="store_true",

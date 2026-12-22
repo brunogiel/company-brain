@@ -15,7 +15,7 @@ compartida. Un fork público con la plantilla completa publica tus datos.
 2. Si el cambio toca una skill, sube su versión en el `CHANGELOG.md`.
 3. Si cambia la estructura de carpetas, se actualizan juntos: `README.md`, `plantilla/CLAUDE.md`,
    `plantilla/9. Sistema/arquitectura.md` y el `coach`.
-4. Corré `python3 "plantilla/9. Sistema/skills/mapa/mapa.py" plantilla` y descartá los `mapa.*`
+4. Corré `python3 "plantilla/.claude/skills/mapa/mapa.py" plantilla` y descartá los `mapa.*`
    generados antes de commitear (están en `.gitignore`).
 5. La lección se edita en `docs/leccion/es/index.html` y se copia a la plantilla:
    `cp docs/leccion/es/index.html "plantilla/9. Sistema/leccion.html"`.

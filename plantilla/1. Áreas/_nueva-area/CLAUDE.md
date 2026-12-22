@@ -28,9 +28,8 @@ El permiso real lo pone el Drive, no esta tabla.
 | `<nombre>` | `<editar o leer>` |
 
 ## Skills del área
-| Si alguien dice… | Skill | Estado |
-|---|---|---|
-| `<frase real>` | `skills/<skill>/` | prueba |
+Una carpeta por skill en `.claude/skills/` de esta área. Claude las descubre por su `description`; no
+hay tabla que mantener. La vista con estado y última corrida la arma la skill `mapa`.
 
 ## Rutinas del área
 Un archivo por rutina en `rutinas/`. La vista de todas las rutinas de la base la arma la skill `mapa`.

@@ -31,7 +31,7 @@ pregunta lo simple y anota lo demás. Al llegar a N/N propone aprobarla.
 
 ## Regla dura
 **Lo que cambia algo que alguien ve o eligió no se aplica sin preguntar.** Si la skill vive en
-`2. Recursos/skills/`, cualquier cambio necesita el OK del dueño de la carpeta. Si nadie puede
+`.claude/skills/`, cualquier cambio necesita el OK del dueño de la carpeta. Si nadie puede
 responder (la corrida fue de una rutina), todo va al Inbox y nada se edita.
 
 ## Flujo
@@ -50,8 +50,8 @@ responder (la corrida fue de una rutina), todo va al Inbox y nada se edita.
 6. **[LAT]** Si llegó a `N/N` y las dos últimas corridas no trajeron nada que no fuera obvio,
    preguntar al dueño del área si la aprueba (`estado: aprobado`). Si siguen apareciendo cosas, se
    queda a prueba y se avisa por qué.
-7. **[DET]** Si pasaron 30 días y no llegó a 3 usos, la prueba falló: se propone sacar su fila del
-   `CLAUDE.md` raíz (la carpeta queda). Lo decide el dueño.
+7. **[DET]** Si pasaron 30 días y no llegó a 3 usos, la prueba falló: se propone archivarla (su carpeta pasa de
+   `.claude/skills/` a `3. Archivo/`). Lo decide el dueño.
 
 ## Cómo se ve un buen resultado
 ```

@@ -6,6 +6,7 @@ description: >
   ahora", "cómo sigo", "cómo pido un cambio", "instalá la base", "armá un área nueva", "migrá
   este chat", o la primera vez que alguien abre la carpeta. También guía la instalación inicial.
   No hace todo de una: explica, propone una cosa y la hace solo con OK.
+ambito: base
 version: 1.1
 estado: prueba
 prueba: 0/4
@@ -142,8 +143,8 @@ A la persona no se le nombran reglas ni archivos internos si no los necesita.
   personas que no hacen falta, claves y datos personales**. Recién ahí va a `conocimiento/<tema>.md`.
   El chat viejo no se exporta: se renombra con «(archivado)» y se deja de usar.
   Se prueba en una conversación nueva: si sale igual o mejor, el chat pasa a `3. Archivo/`.
-- **Un plugin o proyecto de Claude:** cada skill del plugin se copia tal cual a `skills/<nombre>/`
-  del área; las instrucciones del proyecto van al `CLAUDE.md` del área; los archivos de trabajo se
+- **Un plugin o proyecto de Claude:** cada skill del plugin se copia tal cual a
+  `1. Áreas/<área>/.claude/skills/<nombre>/`; las instrucciones del proyecto van al `CLAUDE.md` del área; los archivos de trabajo se
   quedan donde están y van a `enlaces.md`. Cuando todo anda desde la base, el plugin se archiva.
 
 ## Modo 2 · Uso diario (lo usa el equipo)
