@@ -4,8 +4,7 @@ description: >
   Arma una skill nueva con el equipo, con la anatomía que funciona, y la deja disparando. Usalo
   cuando alguien diga "armemos una skill", "creá una skill", "quiero automatizar X", "esto lo hago
   siempre", "convertí esto en skill", "que Claude haga esto solo".
-ambito: base
-version: 1.1
+version: 1.0
 estado: prueba
 prueba: 0/4
 ---
@@ -18,13 +17,12 @@ Esta skill arma una nueva con quien hace la tarea, sin inventar: parte de cómo 
 
 ## Qué lee y escribe
 - **Lee:** `9. Sistema/arquitectura.md`, el `CLAUDE.md` del área y su `conocimiento/`.
-- **Escribe:** `<carpeta de skills>/<nombre>/SKILL.md` (y su script si hace falta) y una entrada en el
-  `log-decisiones.md` del área.
+- **Escribe:** `<carpeta de skills>/<nombre>/SKILL.md` (y su script si hace falta), la fila en el
+  `CLAUDE.md` raíz y en el `CLAUDE.md` del área, y una entrada en el `log-decisiones.md` del área.
 
 ## Regla dura
-**La `description` es lo único que Claude ve antes de usar la skill**: dice qué hace y con qué frases
-reales se pide. El `name` es igual al de la carpeta y no se repite entre áreas. El último paso siempre es
-probar que dispara.
+**Una skill sin fila en el `CLAUDE.md` raíz no existe**: Claude la encuentra por la tabla, no por la
+carpeta. El último paso siempre es sumar la fila.
 
 ## Versión
 La skill nace con `version: 1.0`. Cada cambio sube la versión y se anota en el `log-decisiones.md` del área:
@@ -33,7 +31,7 @@ La corrida registra con qué versión corrió (`--version`).
 
 ## Una regla vive en una sola nota
 La skill **no copia reglas**: linkea la nota de `conocimiento/` donde vive la regla («el plazo está en
-[plazos](../../../conocimiento/plazos.md)»). Así cambiar una regla es cambiar un archivo. Si la regla no está
+[plazos](../../conocimiento/plazos.md)»). Así cambiar una regla es cambiar un archivo. Si la regla no está
 en ninguna nota, primero se escribe la nota (con `fuente:` y `validado:`) y después la skill la linkea.
 
 ## Antes de empezar: la regla de 3
@@ -43,7 +41,7 @@ en ninguna nota, primero se escribe la nota (con `fuente:` y `validado:`) y desp
 ## Flujo
 1. **[LAT] Qué resuelve**, en palabras del trabajo («arma el aviso de pago y lo suma a la planilla»).
 2. **[LAT] Las frases reales** con las que la van a pedir. Son las que la hacen disparar.
-3. **[LAT] Dónde vive:** de un área → `1. Áreas/<área>/.claude/skills/`; común a varias → `.claude/skills/`.
+3. **[LAT] Dónde vive:** de un área → `1. Áreas/<área>/skills/`; común a varias → `2. Recursos/skills/`.
 4. **[LAT] Los pasos**, marcados **[DET]** (mecánico: siempre igual, ideal un script) o **[LAT]** (criterio).
    Contar, sumar o cruzar muchas filas es DET: va en un script, no se le pide al modelo.
 5. **[LAT] Qué lee y qué escribe**, con el link de cada archivo de trabajo (de `enlaces.md`).
@@ -56,9 +54,9 @@ en ninguna nota, primero se escribe la nota (con `fuente:` y `validado:`) y desp
 9. **[DET] Escribir el `SKILL.md`** con la plantilla de abajo, `version: 1.0`, `estado: prueba` y `prueba: 0/N`
    (N = 3 si es simple · 4 si tiene script o la usa una rutina · 5 si toca algo de afuera).
    Las reglas se linkean a su nota de `conocimiento/`, no se copian.
-10. **[DET] Anotarla** en el `log-decisiones.md` del área. Una skill común (`.claude/skills/`) la aprueba el
-    dueño: si quien la arma no es el dueño, queda propuesta en `0. Inbox/`. Si el área es nueva o la skill
-    abre un tema nuevo, proponer sumarlo a «Qué se le pide» en el `CLAUDE.md` raíz.
+10. **[DET] Sumar la fila** en el `CLAUDE.md` del área y anotar en su log. La fila del `CLAUDE.md` raíz (y una
+    skill común en `2. Recursos/skills/`) las aprueba el dueño: si quien la arma no es el dueño, quedan
+    propuestas en `0. Inbox/`.
 11. **[LAT] Probarla** con los casos del paso 7 en una conversación nueva. Antes de darla por hecha,
     preguntá «¿cuándo usarías esta skill?»: si la respuesta no matchea las frases reales, ajustá el `description`.
 
@@ -119,7 +117,7 @@ Corridas: (una línea por uso real: fecha, qué salió, qué se corrigió)
 ## Período de prueba (cómo se mueve)
 - Cada uso real suma uno (`1/N`, `2/N`…); las corridas se ven en `9. Sistema/corridas/`. Lo obvio se corrige solo; lo demás se pregunta.
 - Llega a `N/N` sin sorpresas en las dos últimas → `estado: aprobado`, con el OK de quien la usa.
-- Si en 30 días no llegó a 3 usos, no se usa: se mueve a `3. Archivo/`.
+- Si en 30 días no llegó a 3 usos, no se usa: sale de la tabla del `CLAUDE.md` (la carpeta queda).
 - Recién aprobada, puede pasar a rutina: su propio archivo en `rutinas/` del área (ver el `LEEME.md` de esa carpeta).
 
 ## Errores que evita
@@ -134,7 +132,7 @@ Corridas: (una línea por uso real: fecha, qué salió, qué se corrigió)
 
 ## Señales de que salió bien
 - [ ] La skill dispara con las frases reales.
-- [ ] El `name` es igual al de la carpeta y no está repetido.
+- [ ] Tiene su fila en el `CLAUDE.md` raíz y en el del área.
 - [ ] Los pasos están marcados DET/LAT y lo que produce queda afuera de la base.
 - [ ] Nace con `version: 1.0`, `estado: prueba` y un N elegido a propósito.
 - [ ] Ninguna regla está copiada: cada una linkea su nota de `conocimiento/`.

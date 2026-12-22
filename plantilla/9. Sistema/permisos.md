@@ -35,7 +35,7 @@ trabajan: en ese caso no la ven, ni la leen.
    cada persona anota ahí sus corridas. El Drive permite dar más acceso a una subcarpeta que a la de arriba.
 3. `9. Sistema/solo-dueño/` con acceso limitado: solo el dueño la abre.
 4. Cada carpeta de `1. Áreas/` se comparte según su tabla «Quién tiene acceso».
-5. `2. Recursos/`, `.claude/` (skills comunes y de la base) y el `CLAUDE.md` raíz: los edita el dueño.
+5. `2. Recursos/` y el `CLAUDE.md` raíz: los edita el dueño.
 6. Si la base vive en una unidad compartida, cada persona marca la carpeta como «disponible sin conexión» en
    Drive para escritorio. Así Claude la lee siempre.
 

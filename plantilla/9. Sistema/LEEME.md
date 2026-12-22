@@ -1,7 +1,7 @@
 # 9. Sistema · no se edita a mano
 
 Esta carpeta hace andar la base: cómo trabaja Claude con el equipo, qué va adentro y qué afuera,
-qué corre solo y sus registros. Las skills que la mantienen están en `.claude/skills/`.
+qué corre solo y las skills que mantienen todo ordenado.
 
 **No la edites a mano.** La edita solo el dueño, salvo `corridas/` y `correcciones/`, donde cada persona anota lo suyo. Si algo de acá tiene que cambiar, pedíselo a Claude («cambiá cómo
 confirmás antes de mandar un mail»). Claude lo cambia, si quien lo pide tiene permiso, y lo anota.
@@ -12,6 +12,7 @@ confirmás antes de mandar un mail»). Claude lo cambia, si quien lo pide tiene 
 | `arquitectura.md` | Qué va en la base y qué queda en el Drive de trabajo |
 | `mapa.md` y `mapa.html` | La base de un vistazo (los genera la skill `mapa`) |
 | `leccion.html` | La explicación completa, con dibujos, para leer en el navegador |
+| `skills/` | coach, mapa, crear-skill, cierre, auditoria-semanal, ordenar, verificar |
 | `rutinas/` | Un archivo por rutina de mantenimiento (las de cada área viven en su carpeta) |
 | `datos-sensibles.md` | Qué información puede pasar por Claude, área por área |
 | `uso.md` | Si la base se usa: una fila por semana |

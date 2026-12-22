@@ -1,9 +1,8 @@
 # Changelog
 
 ## 0.4.0 · 2026-12-22
-- **Las skills se descubren solas:** pasan a `.claude/skills/` (comunes y de la base) y a
-  `1. Áreas/<área>/.claude/skills/`. Se va la tabla «frase → skill» del `CLAUDE.md`: alcanza con la
-  `description`, y un área suma skills sin esperar al dueño. Las de la base llevan `ambito: base`.
+- **Windows:** los scripts escriben en UTF-8 (listar correcciones fallaba con «⚠»), las rutas con `\` ya no
+  esquivan el filtro de archivos reservados del registro, y se avisa que el comando es `py` o `python`.
 - **CBU, CUIT y claves:** el mapa avisa en qué archivo y línea quedó uno escrito, sin repetirlo. Regla nueva: los
   datos se consultan en su planilla o sistema y no se copian a la base.
 - **Una sola memoria:** `.claude/settings.json` apaga la memoria automática de Claude Code. Regla nueva:
@@ -12,10 +11,6 @@
   la memoria de Claude quede apagada.
 - **Una tarea, una conversación:** Claude propone abrir una nueva cuando cambia la tarea o el chat es largo.
 - El mapa lee archivos guardados con BOM (algunos editores de Windows) sin perder su descripción.
-- **Windows:** los scripts escriben en UTF-8 (listar correcciones fallaba con «⚠»), las rutas con `\` ya no
-  esquivan el filtro de archivos reservados del registro, y se avisa que el comando es `py` o `python`.
-- **Para una base ya instalada:** mover cada carpeta de skill a su lugar nuevo, sumar `ambito: base` a las de
-  la base, borrar la tabla de Skills del `CLAUDE.md` y limitar `.claude/` en el Drive como `9. Sistema/`.
 
 ## 0.3.1 · 2026-12-21
 Sale de probar la base con cinco organizaciones inventadas.

@@ -319,11 +319,10 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px;color:v
 │   │   ├── conocimiento/    cómo se hace cada cosa
 │   │   ├── enlaces.md       dónde están sus archivos de trabajo (0.3.0)
 │   │   ├── reuniones/       las minutas del área (opcional, 0.3.0)
-│   │   ├── .claude/skills/  las recetas del área
+│   │   ├── skills/          las recetas del área
 │   │   └── rutinas/         lo que corre solo
 │   └── Atención/            otra área, con las mismas piezas
-├── .claude/skills/          skills comunes y de la base
-├── 2. Recursos/             enlaces comunes · conexiones · glosario
+├── 2. Recursos/             enlaces comunes · conexiones · glosario · skills comunes
 ├── 3. Archivo/              chats viejos, recetas retiradas
 └── 9. Sistema/              no se toca a mano</pre>
 <p>Las áreas las elige cada organización. Se arranca con una sola, la que más usa Claude hoy, y se suman otras cuando hace falta: la carpeta <code>_nueva-area</code> es el molde.</p>
@@ -352,7 +351,7 @@ Se le avisa al cliente el mismo día. El mail sale con la plantilla «cheque rec
 | Pedro   | leer           |</pre>
 <p>La tabla de acceso es un reflejo de lo que dice el Drive, para que cualquiera sepa quién trabaja en el área sin abrir la configuración. El permiso real lo pone el Drive.</p>
 <h3>Por qué «9. Sistema» y no una carpeta oculta</h3>
-<p>Lo que hace andar la base (cómo trabaja Claude con el equipo, qué va adentro y qué afuera, los registros) no lo tiene que tocar el equipo. Ocultar la carpeta con un punto adelante funciona en la Mac, pero no en Windows ni en la web de Drive. Numerada al final se ve igual en todos lados y queda al fondo. Un <code>LEEME.md</code> y una regla del <code>CLAUDE.md</code> frenan a quien quiera tocarla: los cambios se le piden a Claude.</p>
+<p>Lo que hace andar la base (cómo trabaja Claude con el equipo, qué va adentro y qué afuera, las skills de mantenimiento) no lo tiene que tocar el equipo. Ocultar la carpeta con un punto adelante funciona en la Mac, pero no en Windows ni en la web de Drive. Numerada al final se ve igual en todos lados y queda al fondo. Un <code>LEEME.md</code> y una regla del <code>CLAUDE.md</code> frenan a quien quiera tocarla: los cambios se le piden a Claude.</p>
 </section>
 
 <section id="skills">
@@ -360,11 +359,11 @@ Se le avisa al cliente el mismo día. El mail sale con la plantilla «cheque rec
 <p>Una skill es un archivo <code>SKILL.md</code>: qué tarea resuelve, con qué frases se pide, qué pasos sigue, qué lee y qué escribe. Es el formato de Agent Skills de Anthropic. <b>La skill es legible:</b> cualquiera del equipo la abre, entiende qué hace y pide un cambio.</p>
 <table>
 <tr><th>Dónde vive</th><th>Qué skills</th><th>Ejemplo</th></tr>
-<tr><td><code>1. Áreas/&lt;área&gt;/.claude/skills/</code></td><td>Las de un área</td><td>responder una consulta frecuente, armar el informe semanal</td></tr>
-<tr><td><code>.claude/skills/</code></td><td>Las comunes</td><td>WhatsApp por QR; acá se suman las que conectan con los sistemas de la organización</td></tr>
-<tr><td><code>.claude/skills/</code> (<code>ambito: base</code>)</td><td>Las que mantienen la base</td><td>coach, mapa, crear-skill</td></tr>
+<tr><td><code>1. Áreas/&lt;área&gt;/skills/</code></td><td>Las de un área</td><td>responder una consulta frecuente, armar el informe semanal</td></tr>
+<tr><td><code>2. Recursos/skills/</code></td><td>Las comunes</td><td>WhatsApp por QR; acá se suman las que conectan con los sistemas de la organización</td></tr>
+<tr><td><code>9. Sistema/skills/</code></td><td>Las que mantienen la base</td><td>coach, mapa, crear-skill</td></tr>
 </table>
-<p>Toda skill nace <b>a prueba</b>: sube de <code>0/N</code> a <code>N/N</code> con usos reales y se aprueba recién ahí. Si en 30 días no se usó tres veces, se archiva: una skill que nadie usa estorba.</p>
+<p>Toda skill nace <b>a prueba</b>: sube de <code>0/N</code> a <code>N/N</code> con usos reales y se aprueba recién ahí. Si en 30 días no se usó tres veces, sale de la tabla: una skill que nadie usa estorba.</p>
 <p>Cada vez que una skill termina, Claude deja una línea en el <b>registro de corridas</b> (<code>9. Sistema/corridas/</code>): quién la corrió, cuándo, cómo salió y qué problemas encontró. Así cualquiera puede contestar «¿corrió anoche?» o «¿quién cambió esto?» sin preguntar.</p>
 <p>Desde la 0.3.0, cada línea anota también <b>con qué versión de la skill corrió</b> y <b>qué archivos leyó</b>. Así, ante una respuesta rara, se puede ver si usó una nota vencida o una versión vieja de la receta. El campo no anota nada de <code>solo-dueño/</code> ni de archivos con datos sensibles. <span class="nuevo">nuevo en 0.3.0</span></p>
 <pre>{"cuando": "2026-03-12T18:40", "skill": "responder-consulta", "version": "1.3",

@@ -15,14 +15,14 @@ cambios los aplica una persona, con el OK del dueño.
 (revisa la estructura). Mira qué cambió hoy y lo cuenta.
 
 ## Instalar
-1. Copiá cada carpeta (`evaluar-skill/`, `retro/`, `dreaming/`, `prompts/`) a `.claude/skills/`.
-2. Ajustá la `description` de cada una con las frases reales del equipo.
+1. Copiá cada carpeta (`evaluar-skill/`, `retro/`, `dreaming/`, `prompts/`) a `2. Recursos/skills/`.
+2. Sumá una fila por skill en la tabla «Skills» del `CLAUDE.md` raíz, con frases reales del equipo.
 3. Para `dreaming` como rutina, además:
    - escribí su ficha (horario, qué lee, quién la prendió) en `9. Sistema/rutinas/`;
    - con el estado **⏸** en ese mismo archivo (una rutina, un archivo; no hay lista aparte);
    - programala como tarea en Claude solo cuando haya corrido varias veces a mano y el dueño la prenda;
    - las conexiones que use son de solo lectura.
-4. Todo esto toca `.claude/` y `9. Sistema/`: **hace falta el OK del dueño**.
+4. Todo esto toca el `CLAUDE.md` raíz, `2. Recursos/` y `9. Sistema/`: **hace falta el OK del dueño**.
    Si lo pide otra persona, queda como propuesta en `0. Inbox/`.
 
 ## Reglas que ya traen

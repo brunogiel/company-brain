@@ -5,7 +5,6 @@ description: >
   archivos de trabajo que se colaron en la base y cosas sin lugar, y arma un plan. Nunca borra y
   no mueve nada sin OK. Usalo cuando alguien diga "ordená esta carpeta", "limpiá X", "hay un lío
   en la carpeta de facturas", "qué sobra acá", o cuando la auditoria-semanal marque desorden.
-ambito: base
 version: 1.0
 estado: prueba
 prueba: 0/4

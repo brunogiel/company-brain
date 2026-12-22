@@ -10,7 +10,8 @@
   "repository": "https://github.com/brunogiel/company-brain",
   "license": "MIT",
   "skills": [
-    "./plantilla/.claude/skills/"
+    "./plantilla/9. Sistema/skills/",
+    "./plantilla/2. Recursos/skills/"
   ],
   "keywords": [
     "company-brain",

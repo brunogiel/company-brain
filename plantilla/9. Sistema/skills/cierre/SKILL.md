@@ -5,7 +5,6 @@ description: >
   estado al STATUS, cómo se hace algo a conocimiento/, lo suelto al Inbox, y deja el mapa al día.
   Usalo cuando alguien diga "chau", "cierre", "cerrá el día", "documentá", "guardá lo que hicimos", "no perdamos
   esto", "dejalo asentado". Buena candidata a rutina (lun a vie al final del día).
-ambito: base
 version: 1.2
 estado: prueba
 prueba: 0/4

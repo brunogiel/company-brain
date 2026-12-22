@@ -16,10 +16,10 @@ grabaciones quedan **afuera** de la base, con su link. Adentro va la minuta (tex
 Orden típico: `transcribir`, después `minutas`; `panel` aparte, antes de mandar algo importante.
 
 ## Instalar
-1. Copiá las carpetas `transcribir/`, `minutas/` y `panel/` a `.claude/skills/`
-   (o a `1. Áreas/<área>/.claude/skills/` si solo las usa un área).
-2. Ajustá la `description` de cada una con las frases reales del equipo: con eso Claude la descubre.
-3. `.claude/skills/` de la raíz la cambia solo el dueño: pedile el OK, o dejá la propuesta en `0. Inbox/`.
+1. Copiá las carpetas `transcribir/`, `minutas/` y `panel/` a `2. Recursos/skills/`
+   (o a `1. Áreas/<área>/skills/` si solo las usa un área).
+2. Sumá una fila por skill en la tabla **Skills** del `CLAUDE.md` raíz. Sin fila, no se disparan.
+3. Ese `CLAUDE.md` y `2. Recursos/` los cambia solo el dueño: pedile el OK, o dejá la propuesta en `0. Inbox/`.
 4. Anotá en el `enlaces.md` del área la carpeta de trabajo donde van las transcripciones, y creá `reuniones/` en el área si va a guardar minutas.
 5. Cada skill nace con `estado: prueba`. Pasa a aprobada cuando llega a `N/N` usos sin sorpresas.
 

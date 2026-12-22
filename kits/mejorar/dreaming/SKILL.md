@@ -26,7 +26,7 @@ responsable se va, el suplente la vuelve a programar desde su cuenta.
 | Skill | Quién la dispara | Qué hace |
 |---|---|---|
 | `cierre` | una persona, al terminar su día | rutea decisiones al log y el saber a `conocimiento/` |
-| `auditoria-semanal` | viernes | revisa la salud de la estructura: links, skills sin descripción, archivos fuera de lugar |
+| `auditoria-semanal` | viernes | revisa la salud de la estructura: links, skills sin fila, archivos fuera de lugar |
 | `dreaming` | la noche, sola | solo resume el día en el `STATUS.md` y propone al Inbox |
 
 Si `cierre` ya corrió hoy, `dreaming` suma solo lo que `cierre` no cubrió. Si está en conflicto

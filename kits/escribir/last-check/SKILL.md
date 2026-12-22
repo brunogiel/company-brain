@@ -18,8 +18,8 @@ las frases (suenan a máquina) y los datos (un número que no cierra). Esta skil
 y junta el resultado. No arregla nada sola: marca y propone.
 
 ## Qué lee y escribe
-- **Lee:** la pieza (archivo, link o texto pegado), la skill `anti-slop` (`.claude/skills/anti-slop/`),
-  la skill base `verificar` (`.claude/skills/verificar/`) y `2. Recursos/voz.md` si existe.
+- **Lee:** la pieza (archivo, link o texto pegado), la skill `anti-slop` (`2. Recursos/skills/anti-slop/`),
+  la skill base `verificar` (`9. Sistema/skills/verificar/`) y `2. Recursos/voz.md` si existe.
   Las fuentes de los datos, con los links del `enlaces.md` del área (y de `2. Recursos/enlaces.md`).
 - **Escribe:** nada sobre la pieza. El informe va a la conversación. Si hace falta una versión
   corregida, queda como archivo nuevo al lado, afuera de la base, con su link en `enlaces.md`.

@@ -36,7 +36,7 @@ todas las áreas va en `2. Recursos/enlaces.md`.
 | Qué está pendiente hoy | ✅ `STATUS.md` del área | Es estado |
 | Una decisión con su porqué | ✅ `log-decisiones.md` del área | Es historia |
 | Reglas de una tarea, casos raros, cómo se hace en un sistema | ✅ `conocimiento/` del área | Es saber |
-| Una skill y su script | ✅ `.claude/skills/<skill>/` (raíz o área) | Es cómo se trabaja |
+| Una skill y su script | ✅ `skills/<skill>/` | Es cómo se trabaja |
 | Qué corre solo y cuándo | ✅ un archivo por rutina en `rutinas/` del área o de `9. Sistema/` | Es cómo se trabaja |
 | Dónde está cada planilla o carpeta de trabajo | ✅ `enlaces.md` del área (lo común, en `2. Recursos/enlaces.md`) | Es puntero |
 | La minuta de una reunión del área | ✅ `reuniones/` del área (la grabación y la transcripción, afuera con link) | Es fuente |
