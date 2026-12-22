@@ -28,8 +28,16 @@ Newest first. One entry per decision: date, what was decided, why.
 - **2026-12-22 — El mapa avisa CBU y CUIT escritos en la base** (archivo y línea, nunca el valor). Mira el
   formato, no el dígito verificador: puede marcar de más, pero no deja pasar un número mal tipeado.
   Propuesto en PR #6.
+- **2026-12-22 — El chequeo se limita a CBU y CUIT.** Son los que pueden costar plata; mails y teléfonos
+  quedan afuera para no llenar el mapa de avisos. Propuesto en PR #6.
 - **2026-12-22 — Los datos se consultan, no se copian** (ADR-0003). Propuesto en PR #6.
 - **2026-12-22 — Skills en `.claude/skills/`** (ADR-0002). Propuesto en PR #6.
+- **2026-12-22 — `.claude/` de la raíz la cambia solo el dueño**, como `9. Sistema/`. Las skills de la base
+  se distinguen de las comunes con `ambito: base`. Propuesto en PR #6.
+- **2026-12-22 — Windows se soporta:** los scripts escriben en UTF-8 y los comandos avisan que es `py` o
+  `python`. Propuesto en PR #6.
+- **2026-12-22 — La instalación se hace de la forma más simple posible:** directo en el Drive de la
+  organización, con su cuenta de Claude, sin armar la carpeta aparte.
 
 ---
 
