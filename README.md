@@ -121,6 +121,18 @@ Un ejemplo con el mail: Claude lee, la skill del área sigue sus reglas, arma el
 - Pedís algo de un área («¿qué está pendiente en Administración?») y contesta leyendo su `STATUS.md`.
 - Corrés la skill `mapa` y lista las 8 skills sin archivos de trabajo adentro.
 
+### La memoria de Claude, apagada
+La base es la única memoria. La memoria automática de Claude Code se guarda en cada compu, fuera de la carpeta:
+cada persona terminaría con un Claude que sabe cosas distintas.
+- La plantilla la apaga con `.claude/settings.json`. Al copiarla, revisá que esa carpeta haya llegado (empieza
+  con punto y el Finder de Mac la oculta).
+- En cada compu, después de la primera conversación, mirá en la carpeta personal `.claude/projects/` (en Windows,
+  `%USERPROFILE%\.claude\projects\`): el proyecto de la base no tiene que tener una subcarpeta `memory/`. Si la
+  tiene, apagá la memoria en la configuración de Claude Code de esa compu y borrá la subcarpeta.
+- Si además usan el chat de claude.ai, su memoria se apaga aparte, en la configuración de la cuenta.
+
+Para el equipo hay una página con el uso diario: [`plantilla/COMO-USAR.md`](plantilla/COMO-USAR.md).
+
 Si Claude no reconoce la base, revisá que la conversación esté abierta en la carpeta `<Organización> Brain` y no en una subcarpeta.
 
 También anda en Codex y otros asistentes: `AGENTS.md` apunta al mismo `CLAUDE.md`.

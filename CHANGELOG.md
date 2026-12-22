@@ -8,6 +8,8 @@
   datos se consultan en su planilla o sistema y no se copian a la base.
 - **Una sola memoria:** `.claude/settings.json` apaga la memoria automática de Claude Code. Regla nueva:
   buscar antes de preguntar, decir de dónde sale cada dato y no inventar.
+- **Guía de uso:** `COMO-USAR.md`, una página para el equipo. El README y el coach explican cómo revisar que
+  la memoria de Claude quede apagada.
 - **Windows:** los scripts escriben en UTF-8 (listar correcciones fallaba con «⚠»), las rutas con `\` ya no
   esquivan el filtro de archivos reservados del registro, y se avisa que el comando es `py` o `python`.
 - **Para una base ya instalada:** mover cada carpeta de skill a su lugar nuevo, sumar `ambito: base` a las de

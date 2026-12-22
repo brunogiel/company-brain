@@ -99,6 +99,10 @@ A la persona no se le nombran reglas ni archivos internos si no los necesita.
    - ¿Quiénes la usan, con qué rol, qué áreas trabajan y si editan o solo leen?
 1. **[DET]** Copiar la carpeta `plantilla/` del repo a la carpeta compartida de la organización como
    `<Organización> Brain`. El dueño la comparte según el paso cero: edición o lectura.
+   Revisar que `.claude/` haya llegado, con su `settings.json`: apaga la memoria automática de Claude Code, para
+   que la base sea la única memoria. En cada compu, después de la primera conversación, comprobar que el proyecto
+   de la base en `.claude/projects/` (carpeta personal) no tenga `memory/`. Si usan el chat de claude.ai, su
+   memoria se apaga aparte, en la configuración de la cuenta.
 2. **[LAT]** Completar el `CLAUDE.md` raíz con el dueño: qué hace la organización, quién es quién, dueño
    y suplente, áreas activas.
 3. **[LAT]** Completar `9. Sistema/working-preferences.md`: idioma, tono, qué nunca sale sin OK y la
@@ -132,6 +136,7 @@ A la persona no se le nombran reglas ni archivos internos si no los necesita.
       la tabla solo lo refleja;
     - correr `mapa --personas` para armar la vista de personas y permisos, y mostrársela al dueño.
 12. **[LAT] Traspaso**, antes de irse:
+    - quien va a usar la base leyó `COMO-USAR.md` y abrió una conversación nueva por su cuenta;
     - el dueño y el suplente saben aprobar un cambio y deshacerlo;
     - cada rutina tiene su archivo con dueño y suplente (todo arranca ⏸), y el `mapa` muestra cuáles quedaron prendidas;
     - una sesión corta en la que el equipo usa la base sin quien instaló;
