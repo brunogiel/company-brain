@@ -243,17 +243,52 @@ def contar_inbox(inbox):
     return n
 
 
-# CBU/CVU: 22 digits. CUIT/CUIL: 11 digits with a known prefix. No checksum on purpose: a mistyped number
-# copied into a note is just as unwanted.
-IDENTIFICADORES = (
-    ("CBU", re.compile(r"(?<![A-Za-z0-9])\d{8}[-. ]?\d{14}(?![A-Za-z0-9])")),
-    ("CUIT", re.compile(r"(?<![A-Za-z0-9])(?:20|23|24|27|30|33|34)[-. ]?\d{8}[-. ]?\d(?![A-Za-z0-9])")),
-    # Keys: well-known prefixes, 40 hex chars (Odoo API keys) or a labelled value that has a digit in it.
-    ("clave", re.compile(r"(?<![A-Za-z0-9])(?:sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}"
-                         r"|AIza[0-9A-Za-z_-]{35}|[0-9a-f]{40})(?![A-Za-z0-9])")),
-    ("clave", re.compile(r"(?i)(?:api[_ -]?key|token|secret|password|passwd|contraseña|clave)[\"']?\s*[:=]\s*[\"'`]?"
-                         r"(?=[^\s\"'`<>]*\d)[^\s\"'`<>]{8,}")),
+# CBU/CVU: 22 digits, however they are grouped (see tiene_cbu). CUIT/CUIL: 11 digits with a known prefix.
+# No checksum on purpose: a mistyped number copied into a note is just as unwanted.
+CORRIDA_DE_CIFRAS = re.compile(r"(?<![A-Za-z0-9])\d+(?:[-. \u00a0]\d+)*(?![A-Za-z0-9])")
+CUIT = re.compile(r"(?<![A-Za-z0-9])(?:20|23|24|27|30|33|34)[-. ]?\d{8}[-. ]?\d(?![A-Za-z0-9])")
+
+# "clave de Odoo:", "**Clave:**", "la clave de Odoo es": up to four words between the label and the value.
+_ETIQUETA = r"(?:api[_ -]?key|token|secret|password|passwd|contrase[ñn]a|clave)"
+_PALABRAS = r"(?:[ \t]+[^\s:=|.,;()]+){0,4}?"
+_IGUAL = r"[\"'`*_]*\s*[:=][\s\"'`*_]*"
+_NO_ES_VALOR = r"(?!https?://|\[|[${]|[*•.xX_-]{8})"
+_MEZCLA = r"(?:(?=[^\s\"'`<>]*\d)(?=[^\s\"'`<>]*[a-z])[^\s\"'`<>]{8,}|\d{8,}(?![\d.,/-]))"
+CLAVES = (
+    # Well-known prefixes and 40 hex chars (Odoo API keys).
+    re.compile(r"(?<![A-Za-z0-9])(?:sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}"
+               r"|AIza[0-9A-Za-z_-]{35}|[0-9a-f]{40})(?![A-Za-z0-9])"),
+    # Label right before the value, which has a digit in it.
+    re.compile(rf"(?i){_ETIQUETA}{_IGUAL}(?=[^\s\"'`<>]*\d)[^\s\"'`<>]{{8,}}"),
+    # Words in between, or "es" instead of a colon: the value mixes letters and digits, or is one long number.
+    re.compile(rf"(?i)(?<![a-zñ]){_ETIQUETA}{_PALABRAS}(?:{_IGUAL}|[ \t]+(?:es|is)[ \t]+[\"'`*_]*){_NO_ES_VALOR}{_MEZCLA}"),
+    # No digits: a single word closing the line or the cell. "clave" only as a noun, not "palabra clave: ...".
+    re.compile(rf"(?i)(?:(?<![a-zñ])(?:password|passwd|contrase[ñn]a)|(?:^[\s>*_#\d.)-]*|[,;·/|(]\s*|\b(?:la|su|mi|tu|una|y|nueva)\s+)"
+               rf"[*_]*clave){_PALABRAS}{_IGUAL}{_NO_ES_VALOR}"
+               r"(?!pedir|pregunt|consult|compartid|pendient|guardad|obligatori|requer|requir|ningun)"
+               r"[^\s\"'`<>|]{8,}(?:[\"'`*_]*\s*(?:$|[·|/)])|[\"']\s*[,}])"),
 )
+
+
+def tiene_cbu(linea):
+    """22 digits together or in up to six groups (4-4-4-4-4-2, 8-14, 12-10...). Six leaves out dates and amounts."""
+    for corrida in CORRIDA_DE_CIFRAS.finditer(linea):
+        largos = [len(g) for g in re.split(r"\D", corrida.group(0))]
+        if any(sum(largos[i:j]) == 22 for i in range(len(largos)) for j in range(i + 1, min(i + 6, len(largos)) + 1)):
+            return True
+    return False
+
+
+def tipos_en(linea):
+    """Which kinds of identifier a line holds. Never the value."""
+    tipos = []
+    if tiene_cbu(linea):
+        tipos.append("CBU")
+    if CUIT.search(linea):
+        tipos.append("CUIT")
+    if any(patron.search(linea) for patron in CLAVES):
+        tipos.append("clave")
+    return tipos
 
 
 def buscar_identificadores(base):
@@ -266,10 +301,7 @@ def buscar_identificadores(base):
                 or ".git" in rel.parts or f.name == "mapa.md"):
             continue
         for n, linea in enumerate(f.read_text(encoding="utf-8-sig", errors="replace").splitlines(), 1):
-            for tipo, patron in IDENTIFICADORES:
-                hallazgo = f"{rel.as_posix()} · línea {n} · {tipo}"
-                if patron.search(linea) and hallazgo not in hallazgos:
-                    hallazgos.append(hallazgo)
+            hallazgos += [f"{rel.as_posix()} · línea {n} · {tipo}" for tipo in tipos_en(linea)]
     return hallazgos
 
 

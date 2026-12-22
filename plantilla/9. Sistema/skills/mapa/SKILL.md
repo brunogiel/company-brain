@@ -5,7 +5,7 @@ description: >
   con cada área, sus skills, rutinas y cuándo cambió cada cosa. Usalo cuando alguien diga "mapa",
   "mostrame la base", "qué skills hay", "qué tenemos armado", "actualizá el mapa". Lo corre también
   `cierre`.
-version: 1.2
+version: 1.3
 estado: prueba
 prueba: 0/4
 ---
@@ -31,7 +31,8 @@ para mirar.
 - **Notas vencidas:** las notas con `validado` y `revisar cada` que pasaron su plazo, en amarillo, y cuántas
   notas no tienen `fuente:`.
 - **CBU, CUIT y claves:** archivo y línea donde quedó uno escrito, sin repetir el valor. Puede marcar de más (el CUIT
-  de la propia organización, un número de once cifras que no es CUIT) y no reconoce toda clave posible: lo decide una persona.
+  de la propia organización, un número de once cifras que no es CUIT, dos teléfonos seguidos) y no reconoce toda clave
+  posible: una de menos de ocho caracteres, o «la clave es» seguido de una palabra sin números, no la ve. Lo decide una persona.
 - **Personas y permisos:** solo con `--personas`, y solo para el dueño. Junta la tabla de personas de
   `working-preferences.md`, las tablas «Quién tiene acceso» de cada área y las rutinas que tiene a cargo cada
   persona. El mapa común no incluye personas.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 · 2026-12-22
+- **`mapa` 1.3, se le escapaban CBU y claves:** ahora también avisa un CBU escrito en grupos (4-4-4-4-4-2, 12-10
+  y otros), una clave en negrita (`**Clave:** ...`), una con palabras en el medio («la clave de `<sistema>` es ...»)
+  y una de una sola palabra sin números. Sigue sin repetir el valor.
+
 ## 0.4.0 · 2026-12-22
 - **Windows:** los scripts escriben en UTF-8 (listar correcciones fallaba con «⚠»), las rutas con `\` ya no
   esquivan el filtro de archivos reservados del registro, y se avisa que el comando es `py` o `python`.
