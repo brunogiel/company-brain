@@ -243,6 +243,29 @@ def contar_inbox(inbox):
     return n
 
 
+# CBU/CVU: 22 digits. CUIT/CUIL: 11 digits with a known prefix. No checksum on purpose: a mistyped number
+# copied into a note is just as unwanted.
+IDENTIFICADORES = (
+    ("CBU", re.compile(r"(?<![A-Za-z0-9])\d{8}[-. ]?\d{14}(?![A-Za-z0-9])")),
+    ("CUIT", re.compile(r"(?<![A-Za-z0-9])(?:20|23|24|27|30|33|34)[-. ]?\d{8}[-. ]?\d(?![A-Za-z0-9])")),
+)
+
+
+def buscar_identificadores(base):
+    """Where a CBU or CUIT ended up in the base. Never returns the value itself."""
+    hallazgos = []
+    for f in sorted(base.rglob("*")):
+        rel = f.relative_to(base)
+        if (not f.is_file() or f.suffix.lower() not in (".md", ".txt", ".json", ".jsonl", ".csv", ".tsv")
+                or ".git" in rel.parts or f.name == "mapa.md"):
+            continue
+        for n, linea in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            for tipo, patron in IDENTIFICADORES:
+                if patron.search(linea):
+                    hallazgos.append(f"{rel.as_posix()} · línea {n} · {tipo}")
+    return hallazgos
+
+
 def recorrer(base):
     areas = []
     hoy = dt.date.today()
@@ -273,7 +296,8 @@ def recorrer(base):
     if recursos:
         sueltas = [f for f in recursos.glob("*.md") if f.name not in ("enlaces.md", "LEEME.md") and encabezado_nota(f)[1]]
         notas_recursos = leer_notas(sorted(sueltas) + notas_en(recursos / "conocimiento"), "2. Recursos", hoy)
-    extra = {"enlaces_recursos": enlaces_recursos, "notas_recursos": notas_recursos}
+    extra = {"enlaces_recursos": enlaces_recursos, "notas_recursos": notas_recursos,
+             "identificadores": buscar_identificadores(base)}
     sistema = [s for s in raiz if s["ambito"] == "base"]
     rutinas_base = rutinas_en(base / SISTEMA / "rutinas")
     colados = [f.relative_to(base).as_posix() for f in base.rglob("*")
@@ -350,6 +374,8 @@ def escribir_md(base, areas, comunes, sistema, colados, pendientes_inbox, rutina
     l += ["## Rutinas de la base", ""] + (filas_rutinas(rutinas_base) if rutinas_base else ["Ninguna."]) + [""]
     l += ["## Alertas", ""]
     l += [f"- Archivos de trabajo adentro de la base: {len(colados)}"] + [f"  - `{c}`" for c in colados[:20]]
+    ids = extra["identificadores"]
+    l += [f"- CBU o CUIT escritos en la base: {len(ids)}"] + [f"  - ⚠ `{h}`" for h in ids[:20]]
     l += [f"- Ítems en el Inbox: {pendientes_inbox}"]
     abiertas, reinc = 0, 0
     for f in (base / SISTEMA / "correcciones").glob("*.md"):
@@ -436,6 +462,10 @@ def escribir_html(base, areas, comunes, sistema, colados, pendientes_inbox, ruti
     alerta = alerta_notas + alerta_corridas + (f'<p class="al">⚠ {len(colados)} archivo(s) de trabajo adentro de la base. Van afuera, con link.</p><ul class="col">'
               + "".join(f"<li>{e(c)}</li>" for c in colados[:20]) + "</ul>"
               if colados else '<p class="ok">✓ Ningún archivo de trabajo adentro de la base.</p>')
+    ids = extra["identificadores"]
+    if ids:
+        alerta = (f'<p class="al">⚠ {len(ids)} línea(s) con CBU o CUIT. Se borran de la base: el dato vive en la planilla '
+                  f'o el sistema.</p><ul class="col">' + "".join(f"<li>{e(h)}</li>" for h in ids[:20]) + "</ul>") + alerta
     total = sum(len(a["skills"]) for a in areas) + len(comunes) + len(sistema)
     pagina = f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapa de la base</title>
@@ -566,7 +596,8 @@ def main():
     areas, comunes, sistema, colados, inbox, rutinas_base, _, extra = datos
     notas = todas_las_notas(areas, extra)
     print(f"mapa: {len(areas)} áreas · {sum(len(a['skills']) for a in areas) + len(comunes) + len(sistema)} skills · "
-          f"{len(colados)} archivos de trabajo adentro · {inbox} en el Inbox · "
+          f"{len(colados)} archivos de trabajo adentro · {len(extra['identificadores'])} líneas con CBU o CUIT · "
+          f"{inbox} en el Inbox · "
           f"{sum(n['vencida'] for n in notas)} notas vencidas · {sum(not n['fuente'] for n in notas)} sin fuente"
           + (f" · {sum(n['fecha_rara'] for n in notas)} con fecha que no se entiende (usar AAAA-MM-DD)" if any(n['fecha_rara'] for n in notas) else ""))
     print(escrito)

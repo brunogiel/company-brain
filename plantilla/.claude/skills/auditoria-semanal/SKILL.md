@@ -6,7 +6,7 @@ description: >
   vencidas, reglas que se contradicen, Inbox sin cocinar y un CLAUDE.md que engorda. Usalo cuando alguien diga "auditá la base", "revisión
   semanal", "¿está todo ordenado?", "cómo está la base". Buena candidata a rutina (viernes).
 ambito: base
-version: 1.0
+version: 1.1
 estado: prueba
 prueba: 0/4
 ---
@@ -30,6 +30,7 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
 ## Chequeos
 1. **[DET] La muralla:** archivos que no deberían estar adentro (`.xlsx`, `.csv`, `.pdf`, imágenes,
    exports, Google Sheets o Docs). Cada uno se propone mover a su carpeta de trabajo + link en `enlaces.md`.
+   Y los CBU o CUIT que marque la skill `mapa`: van primero en el reporte, y se propone borrarlos.
 2. **[DET] Links:** cada fila de `enlaces.md` tiene link; los que se pueden abrir, abren. Se revisa
    `2. Recursos/enlaces.md` (el común) y el `enlaces.md` de cada área (`1. Áreas/*/enlaces.md`);
    cada fila rota se le propone a su responsable.

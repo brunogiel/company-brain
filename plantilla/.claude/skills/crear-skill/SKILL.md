@@ -5,7 +5,7 @@ description: >
   cuando alguien diga "armemos una skill", "creá una skill", "quiero automatizar X", "esto lo hago
   siempre", "convertí esto en skill", "que Claude haga esto solo".
 ambito: base
-version: 1.0
+version: 1.1
 estado: prueba
 prueba: 0/4
 ---

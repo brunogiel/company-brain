@@ -7,7 +7,7 @@ description: >
   este chat", o la primera vez que alguien abre la carpeta. También guía la instalación inicial.
   No hace todo de una: explica, propone una cosa y la hace solo con OK.
 ambito: base
-version: 1.1
+version: 1.2
 estado: prueba
 prueba: 0/4
 ---

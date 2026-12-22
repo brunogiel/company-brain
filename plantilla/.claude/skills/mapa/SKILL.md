@@ -6,7 +6,7 @@ description: >
   "mostrame la base", "qué skills hay", "qué tenemos armado", "actualizá el mapa". Lo corre también
   `cierre`.
 ambito: base
-version: 1.1
+version: 1.2
 estado: prueba
 prueba: 0/4
 ---
@@ -21,7 +21,7 @@ para mirar.
 ## Qué lee y escribe
 - **Lee:** nombres, fechas y el encabezado de cada `SKILL.md` (con su `version:`); los `enlaces.md` de cada
   área y `2. Recursos/enlaces.md`; el encabezado (`fuente`, `validado`, `revisar cada`) de las notas de
-  `conocimiento/`. Nunca abre archivos de trabajo.
+  `conocimiento/`; y el texto de la base, para buscar CBU o CUIT. Nunca abre archivos de trabajo fuera de la base.
 - **Escribe:** `9. Sistema/mapa.md` y `9. Sistema/mapa.html`. Con `--personas`, también
   `9. Sistema/solo-dueño/personas.md` y `personas.html`. Nada más.
 
@@ -31,6 +31,8 @@ para mirar.
   filas sin link o con un `<...>` sin completar.
 - **Notas vencidas:** las notas con `validado` y `revisar cada` que pasaron su plazo, en amarillo, y cuántas
   notas no tienen `fuente:`.
+- **CBU y CUIT:** archivo y línea donde quedó uno escrito, sin repetir el número. Puede marcar de más (el CUIT
+  de la propia organización, un número de once cifras que no es CUIT): lo decide una persona.
 - **Personas y permisos:** solo con `--personas`, y solo para el dueño. Junta la tabla de personas de
   `working-preferences.md`, las tablas «Quién tiene acceso» de cada área y las rutinas que tiene a cargo cada
   persona. El mapa común no incluye personas.
@@ -48,10 +50,11 @@ carpeta) y se vuelve a correr.
    como artefacto para compartir el link con el dueño. Si ya existe ese artefacto, se actualiza el mismo.
 3. **[LAT]** Si el resumen marca archivos de trabajo adentro de la base, decirlo y proponer moverlos
    (no se mueven sin OK).
+4. **[LAT]** Si marca CBU o CUIT, decir dónde sin repetir el número y proponer borrarlo (con OK).
 
 ## Cómo se ve un buen resultado
 ```
-mapa: 2 áreas · 10 skills · 0 archivos de trabajo adentro · 3 en el Inbox · 1 notas vencidas · 0 sin fuente
+mapa: 2 áreas · 10 skills · 0 archivos de trabajo adentro · 0 líneas con CBU o CUIT · 3 en el Inbox · 1 notas vencidas · 0 sin fuente
 escrito: .../9. Sistema/mapa.md y mapa.html
 ```
 

@@ -6,7 +6,7 @@ description: >
   Usalo cuando alguien diga "chau", "cierre", "cerrá el día", "documentá", "guardá lo que hicimos", "no perdamos
   esto", "dejalo asentado". Buena candidata a rutina (lun a vie al final del día).
 ambito: base
-version: 1.1
+version: 1.2
 estado: prueba
 prueba: 0/4
 ---
@@ -28,6 +28,7 @@ de la base, para que la próxima conversación la encuentre sola.
   cambió en el medio, suma su entrada sin pisar la otra. Los logs solo se agregan, nunca se reescriben.
 - **Nunca copia un archivo de trabajo a la base.** Si apareció una planilla o carpeta nueva, anota su
 link en el `enlaces.md` del área (en `2. Recursos/enlaces.md` si la usan todas) y listo.
+- **Tampoco copia datos de la fuente** (saldos, montos, CBU, CUIT): anota dónde consultarlos, no el valor.
 - **Una regla vive en una sola nota.** Si la regla ya existe en una nota de `conocimiento/`, se actualiza esa
 nota (y su `validado`); no se escribe en otro lado.
 

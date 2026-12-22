@@ -4,6 +4,8 @@
 - **Las skills se descubren solas:** pasan a `.claude/skills/` (comunes y de la base) y a
   `1. Áreas/<área>/.claude/skills/`. Se va la tabla «frase → skill» del `CLAUDE.md`: alcanza con la
   `description`, y un área suma skills sin esperar al dueño. Las de la base llevan `ambito: base`.
+- **CBU y CUIT:** el mapa avisa en qué archivo y línea quedó uno escrito, sin repetirlo. Regla nueva: los
+  datos se consultan en su planilla o sistema y no se copian a la base.
 - **Windows:** los scripts escriben en UTF-8 (listar correcciones fallaba con «⚠»), las rutas con `\` ya no
   esquivan el filtro de archivos reservados del registro, y se avisa que el comando es `py` o `python`.
 - **Para una base ya instalada:** mover cada carpeta de skill a su lugar nuevo, sumar `ambito: base` a las de
