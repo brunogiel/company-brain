@@ -12,7 +12,7 @@
 
 ## Project state
 
-- **Status (2026-12-22):** v0.3.1 en `main`. PR #6 (skills nativas, Windows, chequeo de CBU/CUIT) espera
+- **Status (2026-12-22):** v0.3.1 en `main`. PR #6 (Windows, chequeos de CBU, CUIT y claves, guía de uso) espera
   revisión.
 - **Specs:** `openspec/specs/` está vacío; se llena con cada cambio nuevo.
 
@@ -22,6 +22,9 @@
 
 Newest first. One entry per decision: date, what was decided, why.
 
+- **2026-12-22 — Las skills quedan en carpetas visibles** (`9. Sistema/skills/`, `2. Recursos/skills/`, cada
+  área), con la tabla en `CLAUDE.md`. Reemplaza las dos entradas de abajo sobre `.claude/` (ADR-0002
+  rechazado). En `.claude/` de la plantilla queda solo `settings.json`. Propuesto en PR #6.
 - **2026-12-22 — Una tarea, una conversación nueva.** Un chat largo se llena; el contexto está en la base.
   Propuesto en PR #6.
 - **2026-12-22 — El mapa lee archivos con BOM** (editores de Windows). Propuesto en PR #6.
@@ -50,7 +53,7 @@ Newest first. One entry per decision: date, what was decided, why.
 ## Operational / infra facts
 
 - El uso previsto incluye Windows con la carpeta compartida sincronizada en cada compu.
-- Sin probar todavía: la app de escritorio en Windows y la sincronización de las carpetas `.claude/`.
+- Sin probar todavía: la app de escritorio en Windows y la sincronización de `.claude/settings.json`.
 - `.claude/skills/plan` y `review-plan` son symlinks a `.agents/`; en Windows hace falta
   `core.symlinks=true`.
 
