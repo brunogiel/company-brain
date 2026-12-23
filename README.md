@@ -68,6 +68,7 @@ de cada área. La guía completa: [`plantilla/9. Sistema/arquitectura.md`](plant
 └── 9. Sistema/               lo edita solo el dueño
     ├── working-preferences.md   cómo quiere trabajar el equipo
     ├── leccion.html             la explicación con dibujos
+    ├── faq.md                   las dudas de todos los días, que contesta el coach
     ├── arquitectura.md          qué va adentro y qué afuera
     ├── permisos.md              quién ve y quién cambia qué, según el plan del Drive
     ├── rutinas/                 una ficha por rutina de la base

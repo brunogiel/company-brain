@@ -21,4 +21,5 @@ Pedí «armemos una skill para esto». Es una receta que después usa cualquiera
 - CBU, CUIT, montos, claves: se consultan en la planilla o el sistema cada vez. No pidas que los recuerde.
 
 ## Si no sabés cómo seguir
-Escribí **«coach»**.
+Escribí **«coach»** o preguntale directamente: «¿puedo cerrar este chat?». Las dudas más comunes están en
+`9. Sistema/faq.md`.

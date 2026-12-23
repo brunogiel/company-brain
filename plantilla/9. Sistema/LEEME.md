@@ -15,6 +15,7 @@ confirmás antes de mandar un mail»). Claude lo cambia, si quien lo pide tiene 
 | `skills/` | coach, mapa, crear-skill, cierre, auditoria-semanal, ordenar, verificar |
 | `rutinas/` | Un archivo por rutina de mantenimiento (las de cada área viven en su carpeta) |
 | `datos-sensibles.md` | Qué información puede pasar por Claude, área por área |
+| `faq.md` | Preguntas frecuentes: lo que contesta el coach |
 | `uso.md` | Si la base se usa: una fila por semana |
 | `corridas/` | El registro de corridas: quién corrió qué, cuándo y cómo salió |
 | `correcciones/` | Lo que salió mal, por skill o área, y cuántas veces pasó |

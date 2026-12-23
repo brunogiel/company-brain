@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0 · 2026-12-23
+- **Preguntas frecuentes** (`9. Sistema/faq.md`): 33 dudas de todos los días con respuesta corta: cerrar y archivar
+  un chat, que algo quede como regla, el cartel de permiso, el límite de uso, una cuenta por persona.
+- **`coach` 1.3:** busca primero en el FAQ. Si no está, contesta con lo que hay en la base y anota la pregunta en
+  `0. Inbox/`, sin datos personales.
+- **El `CLAUDE.md` raíz manda al FAQ** ante cualquier duda de uso, aunque nadie escriba «coach». Sin esa regla, Claude
+  contestaba de memoria y a veces mal (por ejemplo, que archivar borra el chat).
+- **`auditoria-semanal` 1.2:** junta las preguntas sin respuesta y propone cuáles sumar al FAQ. Decide el dueño.
+- **Permisos:** `0. Inbox/` se comparte con edición para todo el equipo. Antes, la propuesta de alguien con permiso
+  de Lector quedaba en su compu y no le llegaba a nadie. Si ya ordenaste los permisos, cambialo en el Drive.
+
 ## 0.4.1 · 2026-12-22
 - **`mapa` 1.3, se le escapaban CBU y claves:** ahora también avisa un CBU escrito en grupos (4-4-4-4-4-2, 12-10
   y otros), una clave en negrita (`**Clave:** ...`), una con palabras en el medio («la clave de `<sistema>` es ...»)
