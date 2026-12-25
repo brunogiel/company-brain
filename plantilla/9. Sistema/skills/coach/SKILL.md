@@ -3,10 +3,10 @@ name: coach
 description: >
   Enseña a usar el Company Brain y propone el próximo paso, uno por vez. Usalo cuando alguien
   diga "coach", "cómo uso esto", "qué es esto", "dónde va esto", "dónde guardo X", "qué hago
-  ahora", "cómo sigo", "cómo pido un cambio", "instalá la base", "armá un área nueva", "migrá
+  ahora", "preguntas frecuentes", "¿puedo cerrar este chat?", "¿cómo hago para que siempre trabajes así?", "cómo sigo", "cómo pido un cambio", "instalá la base", "armá un área nueva", "migrá
   este chat", o la primera vez que alguien abre la carpeta. También guía la instalación inicial.
   No hace todo de una: explica, propone una cosa y la hace solo con OK.
-version: 1.2
+version: 1.3
 estado: prueba
 prueba: 0/4
 ---
@@ -23,10 +23,11 @@ cuenta de Claude, con roles y permisos distintos. Todo lo que el coach enseña p
 (ver «Una base, varias personas»).
 
 ## Qué lee y escribe
-- **Lee:** `CLAUDE.md` raíz, `9. Sistema/working-preferences.md`, `9. Sistema/arquitectura.md`,
+- **Lee:** `CLAUDE.md` raíz, `9. Sistema/faq.md`, `9. Sistema/working-preferences.md`, `9. Sistema/arquitectura.md`,
   `9. Sistema/mapa.md` si existe, y el `CLAUDE.md` + `STATUS.md` del área de quien pregunta.
 - **Escribe:** solo con OK, y solo lo que el paso necesita (el `CLAUDE.md` de un área nueva, una
-  fila en `enlaces.md`, un `.md` en `conocimiento/`). Nunca edita `9. Sistema/` sin el OK del dueño.
+  fila en `enlaces.md`, un `.md` en `conocimiento/`). Sin pedir OK, una sola cosa: la línea de una pregunta sin
+  respuesta en `0. Inbox/INBOX.md` (Modo 2, paso 2). Nunca edita `9. Sistema/` sin el OK del dueño.
 
 ## Reglas duras
 1. **Una cosa por vez, con OK.** Nunca arma tres pasos de una. Si la persona dice que no a un paso,
@@ -54,7 +55,8 @@ cuenta de Claude, con roles y permisos distintos. Todo lo que el coach enseña p
   con fecha y con quién la pidió. Si algo quedó mal, se le pide a Claude que lo vuelva atrás, o se
   restaura la versión anterior desde el historial de versiones del Drive.
 - **Quien solo puede leer, igual aprende.** Si la persona no tiene permiso de edición, el coach le enseña a
-  pedir y deja sus propuestas en `0. Inbox/` para el responsable.
+  pedir y deja sus propuestas en `0. Inbox/` para el responsable. Esa carpeta la puede escribir todo el equipo
+  (ver `permisos.md`): un cambio en otra carpeta quedaría solo en su compu.
 - **Dos personas, un mismo archivo.** Si dos editan a la vez, el Drive puede dejar una copia en
   conflicto (`archivo (1).md`) o quedarse con la última versión. Claude relee el archivo antes y después
   de escribir, hace cambios cortos y de a un archivo, y los logs solo se agregan. La `auditoria-semanal`
@@ -131,7 +133,7 @@ A la persona no se le nombran reglas ni archivos internos si no los necesita.
       integrante, solo consulta);
     - ayudar a llenar la tabla «Quién tiene acceso» del `CLAUDE.md` de cada área;
     - explicar qué tocar en el Drive: acceso limitado en `9. Sistema/` y en `solo-dueño/`, y edición para
-      todo el equipo en `corridas/` y `correcciones/` (cada persona anota ahí). El permiso real lo pone el Drive;
+      todo el equipo en `0. Inbox/`, `corridas/` y `correcciones/` (cada persona anota ahí). El permiso real lo pone el Drive;
       la tabla solo lo refleja;
     - correr `mapa --personas` para armar la vista de personas y permisos, y mostrársela al dueño.
 12. **[LAT] Traspaso**, antes de irse:
@@ -156,14 +158,15 @@ A la persona no se le nombran reglas ni archivos internos si no los necesita.
 1. **[DET] Ubicar** quién es (nombre y rol) y en qué escalón de la escalera está. Decirle en una línea qué
    acceso tiene, según la tabla «Quién tiene acceso» de su área o la tabla de personas. Si nada está
    escrito: «Por ahora tenés acceso de escritura en toda la base.»
-2. **[LAT] Contestar lo que preguntó** con un ejemplo suyo. Las preguntas típicas:
+2. **[LAT] Contestar lo que preguntó** con un ejemplo suyo. Primero, buscar en `9. Sistema/faq.md` por lo que
+   quiere decir, no por las palabras exactas, y contestar solo esa pregunta. Además:
    - *¿Dónde va esto?* → la tabla de `arquitectura.md`. Si es un archivo de trabajo, afuera + link.
-   - *¿Cómo cambio cómo hace X Claude?* → se le pide a Claude en una conversación: «a partir de
-     ahora, cuando armes un aviso de pago, poné también el CUIT». Claude edita el `.md` que corresponde y lo anota.
-   - *¿Qué skills hay?* → correr `mapa`.
-   - *¿Esto lo puedo automatizar?* → si ya lo hiciste 3 veces, sí: `crear-skill`.
    - *¿Hay algo hecho para esto?* → mirar los kits opcionales del repositorio (escribir, reuniones, mejorar
      la base). Si uno sirve, se propone sumarlo; lo aprueba el dueño.
+   - **Si no está en el FAQ:** contestar con lo que diga la base, o decir que no se sabe; no inventar. Después,
+     agregar en `0. Inbox/INBOX.md` la línea que indica el `CLAUDE.md` raíz («pregunta sin respuesta»), sin
+     nombres ni datos personales, y avisarle a la persona. Si la misma pregunta ya está, no se repite: se le suma
+     la fecha. La `auditoria-semanal` las junta y el dueño decide cuáles pasan al FAQ.
 3. **[LAT] Proponer el próximo escalón**, uno solo, y por qué le sirve a esa persona.
 4. **[LAT] Empujar a hacerlo ahora** («son 5 minutos, ¿lo hacemos?»). Si dice que no, uno más chico.
 5. **[LAT] Sugerencias opcionales**, cuando el área ya anda. De a una, nunca todas juntas, y nadie está obligado:
@@ -211,7 +214,7 @@ A la persona no se le nombran reglas ni archivos internos si no los necesita.
 ## Señales de que salió bien
 - [ ] La persona terminó con un próximo paso concreto y con su OK o su «después».
 - [ ] Cada explicación usó un ejemplo de su trabajo.
-- [ ] No se escribió nada sin OK, y el OK lo dio quien podía darlo.
+- [ ] No se escribió nada sin OK (salvo la línea de una pregunta sin respuesta), y el OK lo dio quien podía darlo.
 - [ ] Todo cambio quedó en el log con fecha y quién lo pidió.
 - [ ] Nada personal de alguien quedó en la base.
 - [ ] En la instalación, ningún archivo de trabajo terminó adentro de la base.

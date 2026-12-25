@@ -5,7 +5,7 @@ description: >
   trabajo que se colaron adentro, links rotos, skills sin fila, áreas con el STATUS viejo, notas
   vencidas, reglas que se contradicen, Inbox sin cocinar y un CLAUDE.md que engorda. Usalo cuando alguien diga "auditá la base", "revisión
   semanal", "¿está todo ordenado?", "cómo está la base". Buena candidata a rutina (viernes).
-version: 1.1
+version: 1.2
 estado: prueba
 prueba: 0/4
 ---
@@ -59,6 +59,8 @@ dueño elija. Es lo que evita que la base se desordene de a poco.
     Marcar (a) reglas que dicen lo contrario («a 30 días» en un lugar, «a 15» en otro) y (b) preguntas que
     alguien hizo y la base no pudo contestar (se sacan de `correcciones/` y de `0. Inbox/`). Cada hallazgo va
     al `0. Inbox/` como propuesta ⏳, con su origen (archivos y líneas), para que decida el responsable.
+    Las líneas «pregunta sin respuesta» que deja el coach se juntan aparte: cuántas veces apareció cada una y una
+    respuesta propuesta para `9. Sistema/faq.md`. La suma solo el dueño, con su OK.
 15. **[DET] Skills que copian una regla:** una skill que repite el texto de una regla de `conocimiento/` en
     vez de linkear su nota. Se propone reemplazar la copia por el link (y subir la versión de la skill).
 16. **[LAT]** Armar el reporte con el formato de abajo: 3 a 5 arreglos concretos, de a uno.

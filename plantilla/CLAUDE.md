@@ -12,6 +12,14 @@
 > acá solo se apunta a ellos.
 > ¿No sabés por dónde seguir? Escribí **«coach»**.
 
+**Claude: ante una pregunta sobre cómo usar Claude, la app, un chat o la base, lo primero es leer
+`9. Sistema/faq.md`, aunque creas saber la respuesta** (cerrar o compartir un chat, una ventana de permiso, un
+límite, guardar algo).
+- **Si está:** contestá con lo que dice ahí.
+- **Si no está** (una pregunta parecida no cuenta): 1) agregá en la lista de `0. Inbox/INBOX.md` la línea
+  `- AAAA-MM-DD · pregunta sin respuesta: «…» · dueño: el dueño de la base`, sin datos personales y sin pedir OK;
+  2) contestá lo que sepas con certeza y decí que no estaba en el FAQ y quedó anotada.
+
 ## Reglas de arranque (siempre)
 
 1. Leé este archivo y `9. Sistema/working-preferences.md` (cómo quiere trabajar el equipo).
@@ -80,7 +88,7 @@
 
 | Carpeta | Qué guarda |
 |---|---|
-| `0. Inbox/` | Ideas y pendientes sin decidir. |
+| `0. Inbox/` | Ideas, propuestas y pendientes sin decidir. La puede escribir todo el equipo. |
 | `1. Áreas/<área>/` | Cada área: `CLAUDE.md` (cómo trabaja), `STATUS.md` (hoy), `log-decisiones.md`, `enlaces.md` (dónde está cada archivo de trabajo), `conocimiento/` (notas con fuente y fecha), `reuniones/` (minutas, opcional), `skills/`, `rutinas/`. |
 | `2. Recursos/` | Lo que sirve a todas las áreas: `enlaces.md` (solo lo común: carpeta raíz, carpeta de cada área, tableros y calendarios compartidos), `conexiones.md` (con qué se conecta Claude), `glosario.md`, `skills/` comunes. |
 | `3. Archivo/` | Lo que ya no se usa: chats viejos exportados, skills retiradas, plugins migrados. |
@@ -98,7 +106,7 @@ Una skill sin fila acá no se dispara. La fila la agrega `crear-skill`.
 
 | Si alguien dice… | Skill |
 |---|---|
-| «coach», «cómo uso esto», «dónde va esto», «qué hago ahora» | `9. Sistema/skills/coach/` |
+| «coach», «cómo uso esto», «dónde va esto», «qué hago ahora», o una duda sobre cómo usar Claude o la base («¿puedo cerrar este chat?», «¿cómo hago para que siempre…?») | `9. Sistema/skills/coach/` |
 | «mapa», «mostrame la base», «qué skills hay» | `9. Sistema/skills/mapa/` |
 | «armemos una skill», «esto lo hago siempre» | `9. Sistema/skills/crear-skill/` |
 | «chau», «cierre», «cerrá el día», «documentá» | `9. Sistema/skills/cierre/` |

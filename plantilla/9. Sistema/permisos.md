@@ -23,7 +23,7 @@ Drive decide qué ve cada persona y qué se sincroniza.
 | Dueño de la base | Dueño de la carpeta | Administrador | Todo, incluido `9. Sistema` |
 | Responsable de un área | Editor en su área, Lector en el resto | Administrador de contenido en su área | Cambios en su área |
 | Integrante | Editor en su área, Lector en el resto | Colaborador en su área | Pedir y proponer |
-| Solo consulta | Lector | Lector | Preguntar |
+| Solo consulta | Lector (Editor solo en `0. Inbox/`) | Lector (Colaborador solo en `0. Inbox/`) | Preguntar y dejar propuestas en el Inbox |
 
 Un área con información delicada (sueldos, datos de clientes) puede no compartirse con quienes no la
 trabajan: en ese caso no la ven, ni la leen.
@@ -33,10 +33,13 @@ trabajan: en ese caso no la ven, ni la leen.
 1. `9. Sistema/` con acceso limitado: la edita solo el dueño y el resto la lee.
 2. Dentro de `9. Sistema/`, `corridas/` y `correcciones/` se comparten con **edición para todo el equipo**:
    cada persona anota ahí sus corridas. El Drive permite dar más acceso a una subcarpeta que a la de arriba.
-3. `9. Sistema/solo-dueño/` con acceso limitado: solo el dueño la abre.
-4. Cada carpeta de `1. Áreas/` se comparte según su tabla «Quién tiene acceso».
-5. `2. Recursos/` y el `CLAUDE.md` raíz: los edita el dueño.
-6. Si la base vive en una unidad compartida, cada persona marca la carpeta como «disponible sin conexión» en
+3. `0. Inbox/` también se comparte con **edición para todo el equipo**, incluso para quien en el resto solo lee.
+   Sin eso, la propuesta de un Lector queda en su compu y no le llega a nadie. Con cuentas de Gmail, quien edita
+   también puede borrar ahí: lo cubre el historial de versiones.
+4. `9. Sistema/solo-dueño/` con acceso limitado: solo el dueño la abre.
+5. Cada carpeta de `1. Áreas/` se comparte según su tabla «Quién tiene acceso».
+6. `2. Recursos/` y el `CLAUDE.md` raíz: los edita el dueño.
+7. Si la base vive en una unidad compartida, cada persona marca la carpeta como «disponible sin conexión» en
    Drive para escritorio. Así Claude la lee siempre.
 
 Después de cambiar permisos, se corre `mapa --personas` para actualizar la vista del dueño.
