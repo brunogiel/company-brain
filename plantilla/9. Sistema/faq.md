@@ -25,10 +25,6 @@ Abrí una conversación nueva y preguntá «¿qué está pendiente en mi área?�
 Casi siempre es la carpeta. Fijate que la conversación esté abierta en la carpeta principal de la base, no en
 una de adentro, y que esté disponible sin conexión en tu compu.
 
-### ¿Tengo que saber comandos o escribir un pedido perfecto?
-No. Pedí como a un compañero: qué necesitás y para qué, en dos líneas. Después corregí sobre la marcha. La
-palabra que conviene aprender es «cierre».
-
 ## Conversaciones
 
 ### ¿Sigo en este chat o abro otro?
@@ -101,19 +97,7 @@ Si se cargó en otro sistema, no toques nada más: se corrige en ese sistema, co
 Preguntá «¿de dónde sale este dato?»: tiene que nombrar la planilla o el sistema y la fecha. Antes de mandar
 algo, pedí «verificá esto». Si es plata, abrí vos la fuente.
 
-### Dice que está listo. ¿Le creo?
-Preguntá «¿lo hiciste o lo probaste?» y pedí que te muestre el resultado. Son dos cosas distintas, y Claude a
-veces contesta la primera.
-
-### ¿Qué le doy a Claude y qué sigo haciendo yo?
-Pensá cómo lo vas a revisar. Si hacerlo lleva tiempo y revisarlo es fácil, dáselo. Si revisarlo cuesta más que
-hacerlo, hacelo vos y pedile ayuda en una parte.
-
 ## Equipo y cuentas
-
-### ¿Usamos todos la misma cuenta de Claude?
-Una por persona. Los planes personales no permiten compartir el acceso. Además, quien comparte una cuenta
-comparte también los chats y el mail conectado.
 
 ### ¿Mi jefe puede ver lo que le pregunto a Claude?
 En la base queda registrado qué skill corriste y cómo salió, no tu conversación. En las cuentas de empresa, el

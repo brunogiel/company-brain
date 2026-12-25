@@ -1,8 +1,8 @@
 # Changelog
 
 ## 0.5.0 · 2026-12-23
-- **Preguntas frecuentes** (`9. Sistema/faq.md`): 33 dudas de todos los días con respuesta corta: cerrar y archivar
-  un chat, que algo quede como regla, el cartel de permiso, el límite de uso, una cuenta por persona.
+- **Preguntas frecuentes** (`9. Sistema/faq.md`): 29 dudas de todos los días con respuesta corta: cerrar y archivar
+  un chat, que algo quede como regla, el cartel de permiso, el límite de uso, el celular.
 - **`coach` 1.3:** busca primero en el FAQ. Si no está, contesta con lo que hay en la base y anota la pregunta en
   `0. Inbox/`, sin datos personales.
 - **El `CLAUDE.md` raíz manda al FAQ** ante cualquier duda de uso, aunque nadie escriba «coach». Sin esa regla, Claude
